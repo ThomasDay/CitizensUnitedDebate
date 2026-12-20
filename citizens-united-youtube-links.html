@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Has Citizens United Undermined Democracy? — Video Debate Guide</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #faf0e6;
+      color: #1a1a1a;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 28px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2b2b2b;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    header .subtitle {
+      font-size: 0.92rem;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    nav.tabs button {
+      background-color: #ece0d1;
+      color: #1a1a1a;
+      border: 2px solid #2b2b2b;
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    nav.tabs button:hover {
+      background-color: #dfd0bc;
+    }
+
+    nav.tabs button.active {
+      background-color: #1a1a1a;
+      color: #faf0e6;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .theme-panel {
+      display: none;
+      height: 100%;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .theme-panel.active {
+      display: grid;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid #2b2b2b;
+      border-radius: 8px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #cccccc;
+      padding-bottom: 10px;
+    }
+
+    .stance-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid #1a1a1a;
+    }
+
+    .badge-against {
+      background-color: #f8e5e5;
+      color: #5c0000;
+      border-color: #5c0000;
+    }
+
+    .badge-for {
+      background-color: #e5f2e8;
+      color: #0b4619;
+      border-color: #0b4619;
+    }
+
+    .speaker {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .time-box {
+      background-color: #faf0e6;
+      border-left: 4px solid #2b2b2b;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      color: #1a1a1a;
+    }
+
+    .summary {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: #1a1a1a;
+    }
+
+    .watch-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #dddddd;
+    }
+
+    .watch-btn {
+      display: block;
+      text-align: center;
+      background-color: #1a1a1a;
+      color: #faf0e6;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 6px;
+      border: 2px solid #1a1a1a;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .watch-btn:hover {
+      background-color: #3a3a3a;
+    }
+
+    .watch-btn-secondary {
+      background-color: #ece0d1;
+      color: #1a1a1a;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+    }
+
+    .watch-btn-secondary:hover {
+      background-color: #dfd0bc;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: #444444;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #444444;
+      margin-top: 12px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Has Citizens United Undermined Democracy?</h1>
+      <div class="subtitle">Open to Debate (2024) — Direct YouTube Links (No Embeds Required)</div>
+    </div>
+    <nav class="tabs" aria-label="Debate Themes">
+      <button class="active" onclick="showTheme('core', this)">1. Core Principle</button>
+      <button onclick="showTheme('darkmoney', this)">2. Transparency &amp; Dark Money</button>
+      <button onclick="showTheme('corruption', this)">3. Corruption &amp; Foreign Influence</button>
+      <button onclick="showTheme('voterpower', this)">4. Voter Power &amp; Outcomes</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- THEME 1: CORE PRINCIPLE -->
+    <section id="theme-core" class="theme-panel active">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-header">
+            <span class="speaker">Franchesca Procaccini</span>
+            <span class="stance-badge badge-against">Yes — Undermined</span>
+          </div>
+          <div class="time-box">
+            <strong>Start:</strong> 4:11 &nbsp;|&nbsp; <strong>Pause at:</strong> 5:24 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 13 sec
+          </div>
+          <p class="summary">
+            <strong>Democracy over absolute speech:</strong> When unlimited political spending conflicts with equal participation, democracy must take precedence because individual rights can only be protected inside a functioning democracy.
+          </p>
+        </div>
+        <div class="watch-actions">
+          <a class="watch-btn" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=251s" target="_blank" rel="noopener">
+            Watch on YouTube at 4:11 &rarr;
+          </a>
+          <div class="note">Opens in a new browser tab directly on YouTube. Pause manually at 5:24.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-header">
+            <span class="speaker">Floyd Abrams</span>
+            <span class="stance-badge badge-for">No — Protected Speech</span>
+          </div>
+          <div class="time-box">
+            <strong>Start:</strong> 5:42 &nbsp;|&nbsp; <strong>Pause at:</strong> 7:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 47 sec
+          </div>
+          <p class="summary">
+            <strong>Protecting political speech:</strong> Using the critical Hillary Clinton documentary that sparked the case, he argues that restricting advocacy for or against a candidate stifles the most vital form of First Amendment free speech.
+          </p>
+        </div>
+        <div class="watch-actions">
+          <a class="watch-btn" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=342s" target="_blank" rel="noopener">
+            Watch on YouTube at 5:42 &rarr;
+          </a>
+          <div class="note">Opens in a new browser tab directly on YouTube. Pause manually at 7:29.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 2: TRANSPARENCY & DARK MONEY -->
+    <section id="theme-darkmoney" class="theme-panel">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-header">
+            <span class="speaker">Ciara Torres-Spelliscy</span>
+            <span class="stance-badge badge-against">Yes — Undermined</span>
+          </div>
+          <div class="time-box">
+            <strong>Start:</strong> 9:40 &nbsp;|&nbsp; <strong>Pause at:</strong> 10:29 &nbsp;|&nbsp; <strong>Length:</strong> 49 sec
+          </div>
+          <p class="summary">
+            <strong>Over $2B in untraceable funds:</strong> Although the ruling itself is pro-disclosure, it has been widely misread as blessing secrecy—leaving voters in the dark about who funds federal political ads.
+          </p>
+        </div>
+        <div class="watch-actions">
+          <a class="watch-btn" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=580s" target="_blank" rel="noopener">
+            Watch on YouTube at 9:40 &rarr;
+          </a>
+          <div class="note">Opens in a new browser tab directly on YouTube. Pause manually at 10:29.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-header">
+            <span class="speaker">Floyd Abrams</span>
+            <span class="stance-badge badge-for">No — Protected Speech</span>
+          </div>
+          <div class="time-box">
+            <strong>Start:</strong> 7:54 &nbsp;|&nbsp; <strong>Pause at:</strong> 8:40 &nbsp;|&nbsp; <strong>Length:</strong> 46 sec
+          </div>
+          <p class="summary">
+            <strong>Fears didn't match reality:</strong> Looking back since the ruling, the predicted flood of big corporate money dominating and drowning out all other political speech never actually materialized.
+          </p>
+        </div>
+        <div class="watch-actions">
+          <a class="watch-btn" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=474s" target="_blank" rel="noopener">
+            Watch on YouTube at 7:54 &rarr;
+          </a>
+          <div class="note">Opens in a new browser tab directly on YouTube. Pause manually at 8:40.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 3: CORRUPTION & FOREIGN INFLUENCE -->
+    <section id="theme-corruption" class="theme-panel">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-header">
+            <span class="speaker">Ciara Torres-Spelliscy</span>
+            <span class="stance-badge badge-against">Yes — Undermined</span>
+          </div>
+          <div class="time-box">
+            <strong>Segment 1 (FirstEnergy):</strong> 11:08 to 11:58<br>
+            <strong>Segment 2 (Pras Michel / Foreign Money):</strong> 11:58 to 12:47
+          </div>
+          <p class="summary">
+            <strong>Real-world abuse:</strong> Cites the $60M FirstEnergy bribery scandal in Ohio and illegal foreign money funneled through corporate structures and straw donors into the 2012 U.S. election.
+          </p>
+        </div>
+        <div class="watch-actions">
+          <a class="watch-btn" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=668s" target="_blank" rel="noopener">
+            Watch Segment 1 (FirstEnergy) at 11:08 &rarr;
+          </a>
+          <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=718s" target="_blank" rel="noopener">
+            Jump to Segment 2 (Foreign Money) at 11:58 &rarr;
+          </a>
+          <div class="note">Segments run back-to-back from 11:08 to 12:47. Pause at 12:47.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-header">
+            <span class="speaker">Eric Wang</span>
+            <span class="stance-badge badge-for">No — Protected Speech</span>
+          </div>
+          <div class="time-box">
+            <strong>Start:</strong> 13:28 &nbsp;|&nbsp; <strong>Pause at:</strong> 14:58 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 30 sec
+          </div>
+          <p class="summary">
+            <strong>Spending isn't out of control:</strong> Compares the $16.4B spent on the 2020 election to the $17.3B spent on a single Super Bowl Sunday, arguing spending spikes follow high-stakes events (2008 crisis, 2020 pandemic), not just the ruling.
+          </p>
+        </div>
+        <div class="watch-actions">
+          <a class="watch-btn" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=808s" target="_blank" rel="noopener">
+            Watch on YouTube at 13:28 &rarr;
+          </a>
+          <div class="note">Opens in a new browser tab directly on YouTube. Pause manually at 14:58.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 4: VOTER POWER & OUTCOMES -->
+    <section id="theme-voterpower" class="theme-panel">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-header">
+            <span class="speaker">Franchesca Procaccini</span>
+            <span class="stance-badge badge-against">Yes — Undermined</span>
+          </div>
+          <div class="time-box">
+            <strong>Start:</strong> 4:00 &nbsp;|&nbsp; <strong>Pause at:</strong> 4:11 &nbsp;|&nbsp; <strong>Length:</strong> 11 sec
+          </div>
+          <p class="summary">
+            <strong>Crowding out average citizens:</strong> Unlimited spending creates unequal influence, granting mega-donors outsized access to elected officials and undermining "one person, one vote."
+          </p>
+        </div>
+        <div class="watch-actions">
+          <a class="watch-btn" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=240s" target="_blank" rel="noopener">
+            Watch on YouTube at 4:00 &rarr;
+          </a>
+          <div class="note">Opens in a new browser tab directly on YouTube. Pause manually at 4:11.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-header">
+            <span class="speaker">Eric Wang</span>
+            <span class="stance-badge badge-for">No — Protected Speech</span>
+          </div>
+          <div class="time-box">
+            <strong>Segment 1 (2016 Election):</strong> 14:58 to 15:36<br>
+            <strong>Segment 2 (Small Donors):</strong> 15:36 to 16:07
+          </div>
+          <p class="summary">
+            <strong>Money doesn't buy wins or cause polarization:</strong> Donald Trump won in 2016 despite being outspent 2-to-1 by Hillary Clinton, and today's polarization is actually driven by small-dollar donors funding ideologically extreme candidates.
+          </p>
+        </div>
+        <div class="watch-actions">
+          <a class="watch-btn" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=898s" target="_blank" rel="noopener">
+            Watch Segment 1 (2016 Spending) at 14:58 &rarr;
+          </a>
+          <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=936s" target="_blank" rel="noopener">
+            Jump to Segment 2 (Small Donors) at 15:36 &rarr;
+          </a>
+          <div class="note">Segments run back-to-back from 14:58 to 16:07. Pause at 16:07.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Source: Open to Debate — "Has Citizens United Undermined Democracy?" (Recorded Feb 21, 2024) | All buttons link directly to YouTube to avoid embed/Error 153 restrictions.
+  </footer>
+
+  <script>
+    function showTheme(themeId, btn) {
+      document.querySelectorAll('.theme-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      document.getElementById('theme-' + themeId).classList.add('active');
+
+      document.querySelectorAll('nav.tabs button').forEach(b => {
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
