@@ -3,18 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Video Player - video_1.mp4</title>
+  <title>Video Player — Citizens United &amp; Democracy</title>
   <style>
-    :root {
-      --bg-color: #0f172a;
-      --frame-bg: #1e293b;
-      --frame-border: #334155;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --text-primary: #f8fafc;
-      --text-muted: #94a3b8;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -22,238 +12,180 @@
     }
 
     body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      background-color: #f0f2f5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text-primary);
+      color: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
       padding: 24px;
     }
 
-    .player-frame {
+    .page-wrapper {
       width: 100%;
-      max-width: 920px;
-      background: var(--frame-bg);
-      border: 1px solid var(--frame-border);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow:
-        0 25px 50px -12px rgba(0, 0, 0, 0.65),
-        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-    }
-
-    .player-header {
+      max-width: 860px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding: 0 4px;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    .player-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      color: var(--text-primary);
-    }
-
-    .player-badge {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .video-wrapper {
-      position: relative;
-      width: 100%;
-      background: #000;
+    /* Sleek black frame around the video and controls */
+    .video-frame {
+      background-color: #000000;
+      border: 14px solid #000000;
       border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-frame:fullscreen {
+      border: none;
+      border-radius: 0;
+      justify-content: center;
+      background-color: #000000;
+    }
+
+    .video-frame:fullscreen video {
+      max-height: calc(100vh - 70px);
+      width: 100%;
     }
 
     video {
-      display: block;
       width: 100%;
-      height: auto;
-      max-height: 70vh;
+      display: block;
+      background-color: #000000;
+      border-radius: 4px;
       cursor: pointer;
     }
 
+    /* Custom Controls Bar */
     .controls {
-      margin-top: 16px;
-      padding: 12px 16px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .play-pause-btn {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      border: none;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-
-    .play-pause-btn:hover {
-      background: var(--accent-hover);
-      transform: scale(1.05);
-    }
-
-    .play-pause-btn:active {
-      transform: scale(0.96);
-    }
-
-    .play-pause-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-
-    .scrubber-container {
-      flex: 1;
       display: flex;
       align-items: center;
       gap: 12px;
+      padding: 12px 6px 2px;
+      background-color: #000000;
+      color: #ffffff;
     }
 
-    .time-label {
-      font-size: 0.82rem;
+    .btn {
+      background-color: #1f1f1f;
+      color: #ffffff;
+      border: 1px solid #3a3a3a;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background-color: #333333;
+      border-color: #555555;
+    }
+
+    .seek-slider {
+      flex: 1;
+      accent-color: #4f8cff;
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .time-display {
+      font-size: 13px;
+      color: #cccccc;
       font-variant-numeric: tabular-nums;
-      color: var(--text-muted);
-      min-width: 42px;
+      min-width: 82px;
       text-align: center;
     }
 
-    input[type="range"].seek-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      flex: 1;
-      height: 6px;
-      border-radius: 999px;
-      background: #334155;
-      outline: none;
-      cursor: pointer;
+    .fs-hint {
+      font-size: 11px;
+      color: #888888;
+      text-align: right;
+      padding-top: 6px;
+      padding-right: 6px;
     }
 
-    input[type="range"].seek-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #0f172a;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
-      cursor: pointer;
-      transition: transform 0.12s ease;
+    /* Two-sentence summary card */
+    .summary-box {
+      background-color: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 10px;
+      padding: 18px 22px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
     }
 
-    input[type="range"].seek-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+    .summary-box h2 {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #555555;
+      margin-bottom: 8px;
     }
 
-    input[type="range"].seek-slider::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #0f172a;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
-      cursor: pointer;
+    .summary-box p {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #222222;
     }
   </style>
 </head>
 <body>
-  <div class="player-frame">
-    <div class="player-header">
-      <div class="player-title">video_1.mp4</div>
-      <div class="player-badge">MP4 Player</div>
-    </div>
+  <div class="page-wrapper">
+    <div class="video-frame" id="videoFrame">
+      <video id="videoPlayer" preload="metadata">
+        <source src="video_1.mp4" type="video/mp4" />
+        Your browser does not support HTML5 video.
+      </video>
 
-    <div class="video-wrapper">
-      <video id="video" src="video_1.mp4" preload="metadata"></video>
-    </div>
-
-    <div class="controls">
-      <button id="playPauseBtn" class="play-pause-btn" aria-label="Play">
-        <svg id="playIcon" viewBox="0 0 24 24">
-          <path d="M8 5v14l11-7z"/>
-        </svg>
-        <svg id="pauseIcon" viewBox="0 0 24 24" style="display: none;">
-          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-        </svg>
-      </button>
-
-      <div class="scrubber-container">
-        <span id="currentTime" class="time-label">0:00</span>
+      <div class="controls">
+        <button class="btn" id="playPauseBtn" aria-label="Play or pause video">Play</button>
         <input
+          type="range"
           id="seekSlider"
           class="seek-slider"
-          type="range"
           min="0"
           max="100"
-          step="0.1"
           value="0"
-          aria-label="Seek video"
+          step="0.1"
+          aria-label="Seek video position"
         />
-        <span id="duration" class="time-label">2:38</span>
+        <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+        <button class="btn" id="fullscreenBtn" aria-label="Toggle fullscreen">Full Screen</button>
       </div>
+      <div class="fs-hint">Press <strong>Esc</strong> to exit full screen</div>
     </div>
+
+    <section class="summary-box">
+      <h2>Video Transcript Summary</h2>
+      <p>
+        Vanderbilt law professor Francesca Procchini argues that the <em>Citizens United</em> decision undermined American liberal democracy by allowing unlimited dark money to give mega-donors outsized political influence and crowd out ordinary citizens. She contends that when individual rights and democracy conflict, democracy must take precedence because individual rights can only be meaningfully protected within a true democracy.
+      </p>
+    </section>
   </div>
 
   <script>
-    const video = document.getElementById("video");
+    const videoFrame = document.getElementById("videoFrame");
+    const video = document.getElementById("videoPlayer");
     const playPauseBtn = document.getElementById("playPauseBtn");
-    const playIcon = document.getElementById("playIcon");
-    const pauseIcon = document.getElementById("pauseIcon");
     const seekSlider = document.getElementById("seekSlider");
-    const currentTimeEl = document.getElementById("currentTime");
-    const durationEl = document.getElementById("duration");
+    const timeDisplay = document.getElementById("timeDisplay");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
 
     function formatTime(seconds) {
-      if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+      if (!isFinite(seconds)) return "0:00";
       const mins = Math.floor(seconds / 60);
       const secs = Math.floor(seconds % 60);
       return `${mins}:${secs.toString().padStart(2, "0")}`;
     }
 
-    function updatePlayState() {
-      const isPaused = video.paused || video.ended;
-      playIcon.style.display = isPaused ? "block" : "none";
-      pauseIcon.style.display = isPaused ? "none" : "block";
-      playPauseBtn.setAttribute("aria-label", isPaused ? "Play" : "Pause");
-    }
-
-    function updateSliderFill() {
-      const min = parseFloat(seekSlider.min) || 0;
-      const max = parseFloat(seekSlider.max) || 100;
-      const val = parseFloat(seekSlider.value) || 0;
-      const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
-      seekSlider.style.background =
-        `linear-gradient(to right, #38bdf8 0%, #38bdf8 ${pct}%, #334155 ${pct}%, #334155 100%)`;
-    }
-
-    function togglePlay() {
+    function togglePlayPause() {
       if (video.paused || video.ended) {
         video.play();
       } else {
@@ -261,36 +193,47 @@
       }
     }
 
-    playPauseBtn.addEventListener("click", togglePlay);
-    video.addEventListener("click", togglePlay);
+    playPauseBtn.addEventListener("click", togglePlayPause);
+    video.addEventListener("click", togglePlayPause);
 
-    video.addEventListener("play", updatePlayState);
-    video.addEventListener("pause", updatePlayState);
-    video.addEventListener("ended", updatePlayState);
+    video.addEventListener("play", () => {
+      playPauseBtn.textContent = "Pause";
+    });
+
+    video.addEventListener("pause", () => {
+      playPauseBtn.textContent = "Play";
+    });
 
     video.addEventListener("loadedmetadata", () => {
       seekSlider.max = video.duration;
-      durationEl.textContent = formatTime(video.duration);
-      updateSliderFill();
+      timeDisplay.textContent = `0:00 / ${formatTime(video.duration)}`;
     });
 
     video.addEventListener("timeupdate", () => {
       seekSlider.value = video.currentTime;
-      currentTimeEl.textContent = formatTime(video.currentTime);
-      updateSliderFill();
+      timeDisplay.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
     });
 
     seekSlider.addEventListener("input", () => {
-      video.currentTime = parseFloat(seekSlider.value);
-      currentTimeEl.textContent = formatTime(video.currentTime);
-      updateSliderFill();
+      video.currentTime = Number(seekSlider.value);
     });
 
-    // Keyboard shortcut: Space to play/pause
-    document.addEventListener("keydown", (e) => {
-      if (e.code === "Space" && document.activeElement !== seekSlider) {
-        e.preventDefault();
-        togglePlay();
+    fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        videoFrame.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      fullscreenBtn.textContent = document.fullscreenElement ? "Exit Full Screen" : "Full Screen";
+    });
+
+    // Explicit Esc handler for exiting full screen
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
       }
     });
   </script>
