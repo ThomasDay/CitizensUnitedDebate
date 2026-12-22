@@ -38,18 +38,11 @@
     .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       border-bottom: 1px solid #cccccc;
       padding-bottom: 8px;
       flex-wrap: wrap;
       gap: 8px;
-    }
-
-    .title-group {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
     }
 
     .speaker {
@@ -68,12 +61,6 @@
       border: 1px solid #5c0000;
       background-color: #f8e5e5;
       color: #5c0000;
-    }
-
-    .esc-hint {
-      font-size: 0.82rem;
-      color: #444444;
-      white-space: nowrap;
     }
 
     .summary {
@@ -160,7 +147,12 @@
     .card-footer {
       font-size: 0.82rem;
       color: #444444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       padding-top: 2px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
@@ -168,11 +160,8 @@
 
   <article class="card">
     <div class="card-header">
-      <div class="title-group">
-        <span class="speaker">Has Citizens United Undermined Democracy?</span>
-        <span class="stance-badge">Yes — Undermined</span>
-      </div>
-      <span class="esc-hint">Press <strong>Esc</strong> to exit full screen</span>
+      <span class="speaker">Has Citizens United Undermined Democracy?</span>
+      <span class="stance-badge">Yes — Undermined</span>
     </div>
 
     <p class="summary">
@@ -203,7 +192,8 @@
     </div>
 
     <div class="card-footer">
-      Franchesca Procaccini — Open to Debate (2024)
+      <span>Has Citizens United Undermined Democracy? — Franchesca Procaccini (2024)</span>
+      <span>Press <strong>Esc</strong> to exit full screen</span>
     </div>
   </article>
 
