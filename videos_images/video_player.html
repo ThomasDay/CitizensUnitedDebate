@@ -38,21 +38,28 @@
     .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       border-bottom: 1px solid #cccccc;
       padding-bottom: 8px;
       flex-wrap: wrap;
       gap: 8px;
     }
 
+    .title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .speaker {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: #111111;
     }
 
     .stance-badge {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -63,10 +70,10 @@
       color: #5c0000;
     }
 
-    .timestamp-text {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #333333;
+    .esc-hint {
+      font-size: 0.82rem;
+      color: #444444;
+      white-space: nowrap;
     }
 
     .summary {
@@ -153,9 +160,6 @@
     .card-footer {
       font-size: 0.82rem;
       color: #444444;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       padding-top: 2px;
     }
   </style>
@@ -164,14 +168,15 @@
 
   <article class="card">
     <div class="card-header">
-      <span class="speaker">Franchesca Procaccini</span>
-      <span class="stance-badge">Yes — Undermined</span>
+      <div class="title-group">
+        <span class="speaker">Has Citizens United Undermined Democracy?</span>
+        <span class="stance-badge">Yes — Undermined</span>
+      </div>
+      <span class="esc-hint">Press <strong>Esc</strong> to exit full screen</span>
     </div>
 
-    <div class="timestamp-text">Local Video Clip (2:37)</div>
-
     <p class="summary">
-      <strong>Democracy over absolute speech:</strong> Vanderbilt law professor Franchesca Procaccini argues that the <em>Citizens United</em> decision undermined American liberal democracy by allowing unlimited dark money to give mega-donors outsized political influence and crowd out ordinary citizens. She contends that when individual rights and democracy conflict, democracy must take precedence because individual rights can only be meaningfully protected within a true democracy.
+      <strong>Democracy over absolute speech:</strong> Unlimited dark money from <em>Citizens United</em> gives mega-donors outsized influence that crowds out ordinary citizens, undermining liberal democracy. When individual rights and democracy conflict, democracy must come first because rights depend on it to survive.
     </p>
 
     <div class="video-wrapper" id="videoFrame">
@@ -198,8 +203,7 @@
     </div>
 
     <div class="card-footer">
-      <span>Open to Debate (2024) — Local File Player</span>
-      <span>Press <strong>Esc</strong> to exit full screen</span>
+      Franchesca Procaccini — Open to Debate (2024)
     </div>
   </article>
 
