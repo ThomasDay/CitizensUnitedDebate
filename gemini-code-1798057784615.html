@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Has Citizens United Undermined Democracy?</title>
+  <style>
+    :root {
+      --bg-linen: #FAF0E6;
+      --card-bg: #FFFFFF;
+      --ink: #1F2933;
+      --muted: #52606D;
+      --border: #D9CFC1;
+      --accent-yes: #9B2C2C;
+      --accent-no: #1D4E89;
+      --btn-bg: #1F2933;
+      --btn-active: #2F855A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-linen);
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      padding: 12px 16px;
+      min-height: 100vh;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Top bar: headings on the left, 4 non-scrolling buttons on the right */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .headings-left h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .headings-left .subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .top-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .top-btn {
+      background-color: var(--bg-linen);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .top-btn:hover {
+      background-color: #EDE0D0;
+    }
+
+    .top-btn.active {
+      background-color: var(--btn-bg);
+      color: #FFFFFF;
+      border-color: var(--btn-bg);
+    }
+
+    /* 3 columns x 2 rows fitted cleanly for 1080p Windows 11 browser */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+
+    .speaker-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .round-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 3px;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .stance-yes { background-color: var(--accent-yes); }
+    .stance-no  { background-color: var(--accent-no); }
+
+    .card-body {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .headshot-wrap {
+      width: 2in;
+      height: 2in;
+      flex: 0 0 2in;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: #EDE6DB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .headshot-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .headshot-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #E5DCD0;
+    }
+
+    .content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 2in;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .summary {
+      font-size: 0.82rem;
+      line-height: 1.36;
+      color: var(--ink);
+    }
+
+    .meta-row {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-play {
+      background-color: var(--btn-bg);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 74px;
+    }
+
+    .btn-play.playing {
+      background-color: var(--btn-active);
+    }
+
+    .time-readout {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hidden container keeps YouTube IFrame API active for Play/Pause */
+    .yt-hidden-holder {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="yt-hidden-holder">
+    <div id="yt-player"></div>
+  </div>
+
+  <div class="page-wrap">
+    <header class="top-bar">
+      <div class="headings-left">
+        <h1>Has Citizens United Undermined Democracy?</h1>
+        <div class="subtitle">Open to Debate (2024) — Auto-Pausing YouTube IFrame Player API</div>
+      </div>
+      <div class="top-buttons">
+        <button class="top-btn active" type="button" onclick="filterCards('all', this)">All Segments</button>
+        <button class="top-btn" type="button" onclick="filterCards('r1', this)">Round 1 Only</button>
+        <button class="top-btn" type="button" onclick="filterCards('r2', this)">Round 2 Only</button>
+        <button class="top-btn" type="button" onclick="pauseAll()">Pause All</button>
+      </div>
+    </header>
+
+    <main class="grid" id="cards-grid">
+
+      <!-- Card 1 -->
+      <article class="card" data-round="r1">
+        <div class="card-top">
+          <span class="speaker-name">Floyd Abrams</span>
+          <span class="round-badge stance-no">Round 1 · No</span>
+        </div>
+        <div class="card-body">
+          <div class="headshot-wrap">
+            <img src="images/abrams.jpg" alt="Floyd Abrams Round 1 headshot"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="headshot-fallback">FA</div>
+          </div>
+          <div class="content-col">
+            <p class="summary">Argues Citizens United upholds core First Amendment protections for collective political speech. Contends that banning corporate or union-funded issue advocacy empowers government censorship over voters.</p>
+            <div>
+              <div class="meta-row">Clip: 3:00 – 9:00</div>
+              <div class="controls">
+                <button class="btn-play" data-id="r1-abrams" data-start="180" data-end="540" type="button">Play</button>
+                <span class="time-readout" id="status-r1-abrams">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card" data-round="r1">
+        <div class="card-top">
+          <span class="speaker-name">Ciara Torres-Spelliscy</span>
+          <span class="round-badge stance-yes">Round 1 · Yes</span>
+        </div>
+        <div class="card-body">
+          <div class="headshot-wrap">
+            <img src="images/ciara.jpg" alt="Ciara Torres-Spelliscy Round 1 headshot"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="headshot-fallback">CT</div>
+          </div>
+          <div class="content-col">
+            <p class="summary">Contends the ruling unleashed unlimited corporate and dark-money spending that drowns out ordinary citizens. Highlights how shell entities obscure who funds elections, weakening democratic accountability.</p>
+            <div>
+              <div class="meta-row">Clip: 9:00 – 15:00</div>
+              <div class="controls">
+                <button class="btn-play" data-id="r1-ciara" data-start="540" data-end="900" type="button">Play</button>
+                <span class="time-readout" id="status-r1-ciara">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card" data-round="r1">
+        <div class="card-top">
+          <span class="speaker-name">Eric Wang</span>
+          <span class="round-badge stance-no">Round 1 · No</span>
+        </div>
+        <div class="card-body">
+          <div class="headshot-wrap">
+            <img src="images/wang.jpg" alt="Eric Wang Round 1 headshot"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="headshot-fallback">EW</div>
+          </div>
+          <div class="content-col">
+            <p class="summary">Maintains that independent spending expands the marketplace of ideas and gives challengers a voice against incumbents. Points to greater congressional diversity and vigorous issue advocacy post-2010.</p>
+            <div>
+              <div class="meta-row">Clip: 15:00 – 21:00</div>
+              <div class="controls">
+                <button class="btn-play" data-id="r1-wang" data-start="900" data-end="1260" type="button">Play</button>
+                <span class="time-readout" id="status-r1-wang">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card" data-round="r1">
+        <div class="card-top">
+          <span class="speaker-name">Francesca Tripodi</span>
+          <span class="round-badge stance-yes">Round 1 · Yes</span>
+        </div>
+        <div class="card-body">
+          <div class="headshot-wrap">
+            <img src="images/francesca.jpg" alt="Francesca Tripodi Round 1 headshot"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="headshot-fallback">FT</div>
+          </div>
+          <div class="content-col">
+            <p class="summary">Explains how soaring election costs incentivize politicians to court wealthy donors over everyday constituents. Connects dark-money polarization directly to falling voter trust and disillusionment.</p>
+            <div>
+              <div class="meta-row">Clip: 21:00 – 27:00</div>
+              <div class="controls">
+                <button class="btn-play" data-id="r1-francesca" data-start="1260" data-end="1620" type="button">Play</button>
+                <span class="time-readout" id="status-r1-francesca">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="card" data-round="r2">
+        <div class="card-top">
+          <span class="speaker-name">Ciara &amp; Francesca</span>
+          <span class="round-badge stance-yes">Round 2 · Yes</span>
+        </div>
+        <div class="card-body">
+          <div class="headshot-wrap">
+            <img src="images/ciara.jpg" alt="Ciara and Francesca Round 2"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="headshot-fallback">C+F</div>
+          </div>
+          <div class="content-col">
+            <p class="summary">Challenges disclosure-only fixes as insufficient when funds route through 501(c)(4) nonprofits and LLCs. Argues equal citizenship requires restoring Congress's authority to curb concentrated political spending.</p>
+            <div>
+              <div class="meta-row">Clip: 27:00 – 35:00</div>
+              <div class="controls">
+                <button class="btn-play" data-id="r2-yes" data-start="1620" data-end="2100" type="button">Play</button>
+                <span class="time-readout" id="status-r2-yes">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="card" data-round="r2">
+        <div class="card-top">
+          <span class="speaker-name">Floyd &amp; Eric</span>
+          <span class="round-badge stance-no">Round 2 · No</span>
+        </div>
+        <div class="card-body">
+          <div class="headshot-wrap">
+            <img src="images/abrams.jpg" alt="Floyd and Eric Round 2"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="headshot-fallback">F+E</div>
+          </div>
+          <div class="content-col">
+            <p class="summary">Responds that limiting outside spending tilts the field toward media corporations and well-known incumbents. Reaffirms that the remedy for contested political speech is more speech and informed voters, not restrictions.</p>
+            <div>
+              <div class="meta-row">Clip: 35:00 – 43:00</div>
+              <div class="controls">
+                <button class="btn-play" data-id="r2-no" data-start="2100" data-end="2580" type="button">Play</button>
+                <span class="time-readout" id="status-r2-no">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    const VIDEO_ID = "OFi7TbZD3CI";
+    let player = null;
+    let activeId = null;
+    let isReady = false;
+    let endCheckTimer = null;
+
+    function filterCards(mode, btn) {
+      document.querySelectorAll(".top-btn").forEach((b) => {
+        if (b.textContent !== "Pause All") b.classList.remove("active");
+      });
+      if (btn) btn.classList.add("active");
+
+      document.querySelectorAll(".card").forEach((card) => {
+        card.style.display = (mode === "all" || card.dataset.round === mode) ? "flex" : "none";
+      });
+    }
+
+    function pauseAll() {
+      if (player && isReady && typeof player.pauseVideo === "function") {
+        player.pauseVideo();
+      }
+      clearInterval(endCheckTimer);
+      updateButtons(null);
+    }
+
+    function updateButtons(playingId) {
+      document.querySelectorAll(".btn-play").forEach((btn) => {
+        const id = btn.dataset.id;
+        const statusEl = document.getElementById("status-" + id);
+        if (id === playingId) {
+          btn.textContent = "Pause";
+          btn.classList.add("playing");
+          statusEl.textContent = "Playing audio…";
+        } else {
+          btn.textContent = "Play";
+          btn.classList.remove("playing");
+          statusEl.textContent = (id === activeId) ? "Paused" : "Ready";
+        }
+      });
+    }
+
+    document.getElementById("cards-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-play");
+      if (!btn || !isReady || !player) return;
+
+      const segId = btn.dataset.id;
+      const start = Number(btn.dataset.start);
+      const end = Number(btn.dataset.end);
+
+      if (activeId === segId && player.getPlayerState() === YT.PlayerState.PLAYING) {
+        player.pauseVideo();
+        clearInterval(endCheckTimer);
+        updateButtons(null);
+        return;
+      }
+
+      activeId = segId;
+      player.loadVideoById({ videoId: VIDEO_ID, startSeconds: start, endSeconds: end });
+      updateButtons(segId);
+
+      clearInterval(endCheckTimer);
+      endCheckTimer = setInterval(() => {
+        if (player && player.getCurrentTime && player.getCurrentTime() >= end) {
+          player.pauseVideo();
+          clearInterval(endCheckTimer);
+          updateButtons(null);
+        }
+      }, 500);
+    });
+
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player("yt-player", {
+        height: "1",
+        width: "1",
+        videoId: VIDEO_ID,
+        playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onReady: () => { isReady = true; },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              updateButtons(null);
+            }
+          }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
