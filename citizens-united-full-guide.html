@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Has Citizens United Undermined Democracy? — Complete Video Guide</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #faf0e6;
+      color: #1a1a1a;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 28px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2b2b2b;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    header .subtitle {
+      font-size: 0.92rem;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    nav.tabs button {
+      background-color: #ece0d1;
+      color: #1a1a1a;
+      border: 2px solid #2b2b2b;
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    nav.tabs button:hover {
+      background-color: #dfd0bc;
+    }
+
+    nav.tabs button.active {
+      background-color: #1a1a1a;
+      color: #faf0e6;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* Single scrollable page per section */
+    .theme-panel {
+      display: none;
+      height: 100%;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    .theme-panel.active {
+      display: block;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      padding-bottom: 20px;
+    }
+
+    .round-heading {
+      grid-column: 1 / -1;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #111111;
+      border-bottom: 2px solid #2b2b2b;
+      padding-bottom: 6px;
+      margin-top: 8px;
+    }
+
+    .round-heading:first-child {
+      margin-top: 0;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid #2b2b2b;
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #cccccc;
+      padding-bottom: 6px;
+    }
+
+    .stance-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid #1a1a1a;
+      white-space: nowrap;
+    }
+
+    .badge-against {
+      background-color: #f8e5e5;
+      color: #5c0000;
+      border-color: #5c0000;
+    }
+
+    .badge-for {
+      background-color: #e5f2e8;
+      color: #0b4619;
+      border-color: #0b4619;
+    }
+
+    .speaker {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .time-box {
+      background-color: #faf0e6;
+      border-left: 4px solid #2b2b2b;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: #1a1a1a;
+      line-height: 1.4;
+    }
+
+    .summary {
+      font-size: 0.93rem;
+      line-height: 1.45;
+      color: #1a1a1a;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #000000;
+      border: 2px solid #2b2b2b;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .video-frame > div,
+    .video-frame iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .watch-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid #dddddd;
+      flex-wrap: wrap;
+    }
+
+    .watch-btn {
+      display: inline-block;
+      text-align: center;
+      background-color: #1a1a1a;
+      color: #faf0e6;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 2px solid #1a1a1a;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .watch-btn:hover {
+      background-color: #3a3a3a;
+    }
+
+    .watch-btn-secondary {
+      background-color: #ece0d1;
+      color: #1a1a1a;
+      font-size: 0.85rem;
+      padding: 7px 12px;
+    }
+
+    .watch-btn-secondary:hover {
+      background-color: #dfd0bc;
+    }
+
+    .status-note {
+      font-size: 0.82rem;
+      color: #444444;
+      margin-left: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #444444;
+      margin-top: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Subtle custom scrollbar for the scrollable theme pages */
+    .theme-panel::-webkit-scrollbar {
+      width: 10px;
+    }
+    .theme-panel::-webkit-scrollbar-track {
+      background: #ece0d1;
+      border-radius: 6px;
+    }
+    .theme-panel::-webkit-scrollbar-thumb {
+      background: #555555;
+      border-radius: 6px;
+    }
+    .theme-panel::-webkit-scrollbar-thumb:hover {
+      background: #2b2b2b;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Has Citizens United Undermined Democracy?</h1>
+      <div class="subtitle">Open to Debate (2024) — Auto-Pausing YouTube IFrame Player API</div>
+    </div>
+    <nav class="tabs" aria-label="Debate Themes">
+      <button class="active" onclick="showTheme('core', this)">1. Core Principle</button>
+      <button onclick="showTheme('darkmoney', this)">2. Transparency &amp; Dark Money</button>
+      <button onclick="showTheme('corruption', this)">3. Corruption &amp; Foreign Influence</button>
+      <button onclick="showTheme('voterpower', this)">4. Voter Power &amp; Outcomes</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- THEME 1: CORE PRINCIPLE -->
+    <section id="theme-core" class="theme-panel active">
+      <div class="cards-grid">
+        <div class="round-heading">Round 1 (Opening Statements)</div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Franchesca Procaccini</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 1</strong> &nbsp;|&nbsp; <strong>Start:</strong> 4:11 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 5:25 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 14 sec
+            </div>
+            <p class="summary">Opening statement on democracy taking precedence over individual speech rights when they conflict.</p>
+          </div>
+          <div class="video-frame"><div id="p-core-r1-1"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-core-r1-1', 251, 325)">Play 4:11–5:25</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-core-r1-1')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=251s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-core-r1-1">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Floyd Abrams</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 1</strong> &nbsp;|&nbsp; <strong>Start:</strong> 5:42 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 7:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 47 sec
+            </div>
+            <p class="summary">Opening statement using the Hillary Clinton documentary to defend political speech under the First Amendment.</p>
+          </div>
+          <div class="video-frame"><div id="p-core-r1-2"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-core-r1-2', 342, 449)">Play 5:42–7:29</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-core-r1-2')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=342s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-core-r1-2">Ready</span>
+          </div>
+        </div>
+
+        <div class="round-heading">Round 2 (Discussion)</div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Floyd Abrams</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 26:29 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 27:27 &nbsp;|&nbsp; <strong>Length:</strong> 58 sec
+            </div>
+            <p class="summary">First Amendment over suppressing speech.</p>
+          </div>
+          <div class="video-frame"><div id="p-core-r2-1"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-core-r2-1', 1589, 1647)">Play 26:29–27:27</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-core-r2-1')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1589s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-core-r2-1">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Floyd Abrams</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 35:24 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 37:25 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 1 sec
+            </div>
+            <p class="summary">Amendment "what if" — limiting speech does more harm than speech.</p>
+          </div>
+          <div class="video-frame"><div id="p-core-r2-2"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-core-r2-2', 2124, 2245)">Play 35:24–37:25</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-core-r2-2')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2124s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-core-r2-2">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Franchesca Procaccini</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 37:25 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 38:33 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 8 sec
+            </div>
+            <p class="summary">Amendment "what if" — rolling back strict scrutiny on campaign finance.</p>
+          </div>
+          <div class="video-frame"><div id="p-core-r2-3"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-core-r2-3', 2245, 2313)">Play 37:25–38:33</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-core-r2-3')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2245s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-core-r2-3">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Ciara Torres-Spelliscy</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 38:33 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 39:21 &nbsp;|&nbsp; <strong>Length:</strong> 48 sec
+            </div>
+            <p class="summary">Amendment "what if" — addressing <em>Buckley v. Valeo</em> and expenditure limits.</p>
+          </div>
+          <div class="video-frame"><div id="p-core-r2-4"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-core-r2-4', 2313, 2361)">Play 38:33–39:21</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-core-r2-4')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2313s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-core-r2-4">Ready</span>
+          </div>
+        </div>
+
+        <div class="round-heading">Closing Arguments</div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Franchesca Procaccini</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Closing Arguments</strong> &nbsp;|&nbsp; <strong>Start:</strong> 59:34 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 59:54 &nbsp;|&nbsp; <strong>Length:</strong> 20 sec
+            </div>
+            <p class="summary">Money severs the link between people and democracy.</p>
+          </div>
+          <div class="video-frame"><div id="p-core-cl-1"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-core-cl-1', 3574, 3594)">Play 59:34–59:54</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-core-cl-1')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3574s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-core-cl-1">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Eric Wang</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Closing Arguments</strong> &nbsp;|&nbsp; <strong>Start:</strong> 1:02:48 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:04:23 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 35 sec
+            </div>
+            <p class="summary">Debate analogy: it takes money to speak; End Citizens United irony.</p>
+          </div>
+          <div class="video-frame"><div id="p-core-cl-2"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-core-cl-2', 3768, 3863)">Play 1:02:48–1:04:23</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-core-cl-2')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3768s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-core-cl-2">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Floyd Abrams</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Closing Arguments</strong> &nbsp;|&nbsp; <strong>Start:</strong> 1:07:17 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:09:20 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 3 sec
+            </div>
+            <p class="summary">First Amendment protection as what sets the U.S. apart.</p>
+          </div>
+          <div class="video-frame"><div id="p-core-cl-3"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-core-cl-3', 4037, 4160)">Play 1:07:17–1:09:20</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-core-cl-3')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=4037s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-core-cl-3">Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 2: TRANSPARENCY & DARK MONEY -->
+    <section id="theme-darkmoney" class="theme-panel">
+      <div class="cards-grid">
+        <div class="round-heading">Round 1 (Opening Statements)</div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Ciara Torres-Spelliscy</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 1</strong> &nbsp;|&nbsp; <strong>Start:</strong> 9:40 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 10:29 &nbsp;|&nbsp; <strong>Length:</strong> 49 sec
+            </div>
+            <p class="summary">Over $2B in federal dark money and misreading the opinion as deregulatory.</p>
+          </div>
+          <div class="video-frame"><div id="p-dark-r1-1"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-dark-r1-1', 580, 629)">Play 9:40–10:29</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-dark-r1-1')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=580s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-dark-r1-1">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Floyd Abrams</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 1</strong> &nbsp;|&nbsp; <strong>Start:</strong> 7:54 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 8:40 &nbsp;|&nbsp; <strong>Length:</strong> 46 sec
+            </div>
+            <p class="summary">Fears of big corporate money dominating political speech proved to be a myth.</p>
+          </div>
+          <div class="video-frame"><div id="p-dark-r1-2"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-dark-r1-2', 474, 520)">Play 7:54–8:40</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-dark-r1-2')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=474s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-dark-r1-2">Ready</span>
+          </div>
+        </div>
+
+        <div class="round-heading">Round 2 (Discussion)</div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Ciara Torres-Spelliscy</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 28:03 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 29:27 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 24 sec
+            </div>
+            <p class="summary">Defining dark money, 501(c)(4)/(c)(6)s, $1B in 2020, and FEC non-enforcement.</p>
+          </div>
+          <div class="video-frame"><div id="p-dark-r2-1"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-dark-r2-1', 1683, 1767)">Play 28:03–29:27</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-dark-r2-1')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1683s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-dark-r2-1">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Eric Wang</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 29:27 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 30:25 &nbsp;|&nbsp; <strong>Length:</strong> 58 sec
+            </div>
+            <p class="summary">Dark money under 5% of total spending; protecting donors to issue groups.</p>
+          </div>
+          <div class="video-frame"><div id="p-dark-r2-2"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-dark-r2-2', 1767, 1825)">Play 29:27–30:25</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-dark-r2-2')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1767s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-dark-r2-2">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Franchesca Procaccini</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 31:12 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 32:03 &nbsp;|&nbsp; <strong>Length:</strong> 51 sec
+            </div>
+            <p class="summary">Speech regulation vs. speech suppression.</p>
+          </div>
+          <div class="video-frame"><div id="p-dark-r2-3"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-dark-r2-3', 1872, 1923)">Play 31:12–32:03</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-dark-r2-3')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1872s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-dark-r2-3">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Eric Wang</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 32:03 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 32:57 &nbsp;|&nbsp; <strong>Length:</strong> 54 sec
+            </div>
+            <p class="summary">Disclosure chills speech via harassment and retaliation.</p>
+          </div>
+          <div class="video-frame"><div id="p-dark-r2-4"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-dark-r2-4', 1923, 1977)">Play 32:03–32:57</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-dark-r2-4')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1923s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-dark-r2-4">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Ciara Torres-Spelliscy</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 32:57 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 33:43 &nbsp;|&nbsp; <strong>Length:</strong> 46 sec
+            </div>
+            <p class="summary"><em>Buckley</em> harassment exception and 8–1 <em>Citizens United</em> ruling for disclosure.</p>
+          </div>
+          <div class="video-frame"><div id="p-dark-r2-5"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-dark-r2-5', 1977, 2023)">Play 32:57–33:43</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-dark-r2-5')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1977s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-dark-r2-5">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Floyd Abrams</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 33:43 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 34:15 &nbsp;|&nbsp; <strong>Length:</strong> 32 sec
+            </div>
+            <p class="summary">Favors more disclosure; says <em>Citizens United</em> is not opposed to it.</p>
+          </div>
+          <div class="video-frame"><div id="p-dark-r2-6"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-dark-r2-6', 2023, 2055)">Play 33:43–34:15</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-dark-r2-6')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2023s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-dark-r2-6">Ready</span>
+          </div>
+        </div>
+
+        <div class="round-heading">Closing Arguments</div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Ciara Torres-Spelliscy</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Closing Arguments</strong> &nbsp;|&nbsp; <strong>Start:</strong> 1:04:30 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:06:54 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 24 sec
+            </div>
+            <p class="summary">FTX / Sam Bankman-Fried's secret Republican "dark" donations.</p>
+          </div>
+          <div class="video-frame"><div id="p-dark-cl-1"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-dark-cl-1', 3870, 4014)">Play 1:04:30–1:06:54</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-dark-cl-1')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3870s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-dark-cl-1">Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 3: CORRUPTION & FOREIGN INFLUENCE -->
+    <section id="theme-corruption" class="theme-panel">
+      <div class="cards-grid">
+        <div class="round-heading">Round 1 (Opening Statements)</div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Ciara Torres-Spelliscy</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 1</strong> &nbsp;|&nbsp; <strong>Start:</strong> 11:08 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 12:47 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 39 sec
+            </div>
+            <p class="summary">FirstEnergy scandal (11:08–11:58) and Pras Michel / foreign money (11:58–12:47).</p>
+          </div>
+          <div class="video-frame"><div id="p-corr-r1-1"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-corr-r1-1', 668, 718)">FirstEnergy (11:08–11:58)</button>
+            <button class="watch-btn watch-btn-secondary" onclick="playClip('p-corr-r1-1', 718, 767)">Foreign Money (11:58–12:47)</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-corr-r1-1')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=668s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-corr-r1-1">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Eric Wang</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 1</strong> &nbsp;|&nbsp; <strong>Start:</strong> 13:28 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 14:58 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 30 sec
+            </div>
+            <p class="summary">Compares 2020 election spending ($16.4B) to the Super Bowl ($17.3B) and high-stakes events.</p>
+          </div>
+          <div class="video-frame"><div id="p-corr-r1-2"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-corr-r1-2', 808, 898)">Play 13:28–14:58</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-corr-r1-2')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=808s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-corr-r1-2">Ready</span>
+          </div>
+        </div>
+
+        <div class="round-heading">Round 2 (Discussion)</div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Eric Wang</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 34:15 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 35:24 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 9 sec
+            </div>
+            <p class="summary">Argues disclosure itself causes corruption via "friends and enemies lists" and cites mandatory anonymity.</p>
+          </div>
+          <div class="video-frame"><div id="p-corr-r2-1"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-corr-r2-1', 2055, 2124)">Play 34:15–35:24</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-corr-r2-1')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2055s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-corr-r2-1">Ready</span>
+          </div>
+        </div>
+
+        <div class="round-heading">Closing Arguments</div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Ciara Torres-Spelliscy</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Closing Arguments</strong> &nbsp;|&nbsp; <strong>Start:</strong> 1:04:30 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:06:54 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 24 sec
+            </div>
+            <p class="summary">FTX illegal corporate funds and congressional dysfunction/gridlock.</p>
+          </div>
+          <div class="video-frame"><div id="p-corr-cl-1"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-corr-cl-1', 3870, 4014)">Play 1:04:30–1:06:54</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-corr-cl-1')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3870s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-corr-cl-1">Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 4: VOTER POWER & OUTCOMES -->
+    <section id="theme-voterpower" class="theme-panel">
+      <div class="cards-grid">
+        <div class="round-heading">Round 1 (Opening Statements)</div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Franchesca Procaccini</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 1</strong> &nbsp;|&nbsp; <strong>Start:</strong> 4:00 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 4:11 &nbsp;|&nbsp; <strong>Length:</strong> 11 sec
+            </div>
+            <p class="summary">Money allows unequal influence, crowds out average citizens, and gives mega-donors outsized access.</p>
+          </div>
+          <div class="video-frame"><div id="p-vote-r1-1"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-vote-r1-1', 240, 251)">Play 4:00–4:11</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-vote-r1-1')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=240s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-vote-r1-1">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Eric Wang</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 1</strong> &nbsp;|&nbsp; <strong>Start:</strong> 14:58 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 16:07 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 9 sec
+            </div>
+            <p class="summary">2016 spending vs. outcome (14:58–15:36) and polarization &amp; small donors (15:36–16:07).</p>
+          </div>
+          <div class="video-frame"><div id="p-vote-r1-2"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-vote-r1-2', 898, 936)">2016 Outcome (14:58–15:36)</button>
+            <button class="watch-btn watch-btn-secondary" onclick="playClip('p-vote-r1-2', 936, 967)">Small Donors (15:36–16:07)</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-vote-r1-2')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=898s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-vote-r1-2">Ready</span>
+          </div>
+        </div>
+
+        <div class="round-heading">Round 2 (Discussion)</div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Ciara Torres-Spelliscy</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 25:07 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 26:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 22 sec
+            </div>
+            <p class="summary">$100M corporate spending vs. $31k median income demoralizes voters.</p>
+          </div>
+          <div class="video-frame"><div id="p-vote-r2-1"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-vote-r2-1', 1507, 1589)">Play 25:07–26:29</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-vote-r2-1')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1507s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-vote-r2-1">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Eric Wang</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 27:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 28:03 &nbsp;|&nbsp; <strong>Length:</strong> 27 sec
+            </div>
+            <p class="summary">$100M is just 0.6% of total 2020 election spending.</p>
+          </div>
+          <div class="video-frame"><div id="p-vote-r2-2"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-vote-r2-2', 1656, 1683)">Play 27:36–28:03</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-vote-r2-2')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1656s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-vote-r2-2">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Franchesca Procaccini</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 30:27 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 31:12 &nbsp;|&nbsp; <strong>Length:</strong> 45 sec
+            </div>
+            <p class="summary">Elections can have multiple problems; money still harms democracy even when it doesn't decide outcomes.</p>
+          </div>
+          <div class="video-frame"><div id="p-vote-r2-3"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-vote-r2-3', 1827, 1872)">Play 30:27–31:12</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-vote-r2-3')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1827s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-vote-r2-3">Ready</span>
+          </div>
+        </div>
+
+        <div class="round-heading">Closing Arguments</div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Franchesca Procaccini</span>
+              <span class="stance-badge badge-against">Against — Undermined</span>
+            </div>
+            <div class="time-box">
+              <strong>Closing Arguments</strong> &nbsp;|&nbsp; <strong>Start:</strong> 59:54 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:02:04 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 10 sec
+            </div>
+            <p class="summary">Rising election costs, 95% incumbency, and voter disillusionment.</p>
+          </div>
+          <div class="video-frame"><div id="p-vote-cl-1"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-vote-cl-1', 3594, 3724)">Play 59:54–1:02:04</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-vote-cl-1')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3594s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-vote-cl-1">Ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="speaker">Eric Wang</span>
+              <span class="stance-badge badge-for">For — Protected Speech</span>
+            </div>
+            <div class="time-box">
+              <strong>Closing Arguments</strong> &nbsp;|&nbsp; <strong>Start:</strong> 1:02:17 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:02:48 &nbsp;|&nbsp; <strong>Length:</strong> 31 sec
+            </div>
+            <p class="summary">Increases in women, racial minority, and LGBT members of Congress since <em>Citizens United</em>.</p>
+          </div>
+          <div class="video-frame"><div id="p-vote-cl-2"></div></div>
+          <div class="watch-actions">
+            <button class="watch-btn" onclick="playClip('p-vote-cl-2', 3737, 3768)">Play 1:02:17–1:02:48</button>
+            <button class="watch-btn watch-btn-secondary" onclick="pauseClip('p-vote-cl-2')">Pause</button>
+            <a class="watch-btn watch-btn-secondary" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3737s" target="_blank" rel="noopener">YouTube &rarr;</a>
+            <span class="status-note" id="status-p-vote-cl-2">Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Source: Open to Debate — "Has Citizens United Undermined Democracy?" (Recorded Feb 21, 2024) | Host on GitHub Pages (https://) to avoid YouTube Error 153.
+  </footer>
+
+  <!-- Load YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    const VIDEO_ID = 'OFi7TbZD3CI';
+    const playerConfigs = [
+      // Core Principle
+      { id: 'p-core-r1-1', start: 251,  end: 325 },
+      { id: 'p-core-r1-2', start: 342,  end: 449 },
+      { id: 'p-core-r2-1', start: 1589, end: 1647 },
+      { id: 'p-core-r2-2', start: 2124, end: 2245 },
+      { id: 'p-core-r2-3', start: 2245, end: 2313 },
+      { id: 'p-core-r2-4', start: 2313, end: 2361 },
+      { id: 'p-core-cl-1', start: 3574, end: 3594 },
+      { id: 'p-core-cl-2', start: 3768, end: 3863 },
+      { id: 'p-core-cl-3', start: 4037, end: 4160 },
+      // Transparency & Dark Money
+      { id: 'p-dark-r1-1', start: 580,  end: 629 },
+      { id: 'p-dark-r1-2', start: 474,  end: 520 },
+      { id: 'p-dark-r2-1', start: 1683, end: 1767 },
+      { id: 'p-dark-r2-2', start: 1767, end: 1825 },
+      { id: 'p-dark-r2-3', start: 1872, end: 1923 },
+      { id: 'p-dark-r2-4', start: 1923, end: 1977 },
+      { id: 'p-dark-r2-5', start: 1977, end: 2023 },
+      { id: 'p-dark-r2-6', start: 2023, end: 2055 },
+      { id: 'p-dark-cl-1', start: 3870, end: 4014 },
+      // Corruption & Foreign Influence
+      { id: 'p-corr-r1-1', start: 668,  end: 767 },
+      { id: 'p-corr-r1-2', start: 808,  end: 898 },
+      { id: 'p-corr-r2-1', start: 2055, end: 2124 },
+      { id: 'p-corr-cl-1', start: 3870, end: 4014 },
+      // Voter Power & Outcomes
+      { id: 'p-vote-r1-1', start: 240,  end: 251 },
+      { id: 'p-vote-r1-2', start: 898,  end: 967 },
+      { id: 'p-vote-r2-1', start: 1507, end: 1589 },
+      { id: 'p-vote-r2-2', start: 1656, end: 1683 },
+      { id: 'p-vote-r2-3', start: 1827, end: 1872 },
+      { id: 'p-vote-cl-1', start: 3594, end: 3724 },
+      { id: 'p-vote-cl-2', start: 3737, end: 3768 }
+    ];
+
+    const players = {};
+    const endTimes = {};
+    const timers = {};
+
+    function onYouTubeIframeAPIReady() {
+      playerConfigs.forEach(cfg => {
+        endTimes[cfg.id] = cfg.end;
+        players[cfg.id] = new YT.Player(cfg.id, {
+          videoId: VIDEO_ID,
+          playerVars: {
+            start: cfg.start,
+            rel: 0,
+            modestbranding: 1
+          },
+          events: {
+            onStateChange: event => handleStateChange(cfg.id, event)
+          }
+        });
+      });
+    }
+
+    function handleStateChange(id, event) {
+      const statusEl = document.getElementById('status-' + id);
+      if (event.data === YT.PlayerState.PLAYING) {
+        if (statusEl) statusEl.textContent = 'Playing…';
+        startMonitor(id);
+      } else {
+        stopMonitor(id);
+        if (event.data === YT.PlayerState.PAUSED && statusEl) {
+          statusEl.textContent = 'Paused';
+        }
+      }
+    }
+
+    function startMonitor(id) {
+      stopMonitor(id);
+      timers[id] = setInterval(() => {
+        const player = players[id];
+        if (player && typeof player.getCurrentTime === 'function') {
+          const current = player.getCurrentTime();
+          if (current >= endTimes[id]) {
+            player.pauseVideo();
+            stopMonitor(id);
+            const statusEl = document.getElementById('status-' + id);
+            if (statusEl) statusEl.textContent = 'Auto-paused at endpoint';
+          }
+        }
+      }, 250);
+    }
+
+    function stopMonitor(id) {
+      if (timers[id]) {
+        clearInterval(timers[id]);
+        delete timers[id];
+      }
+    }
+
+    function playClip(id, startSec, endSec) {
+      Object.keys(players).forEach(pid => {
+        if (pid !== id && players[pid] && typeof players[pid].pauseVideo === 'function') {
+          players[pid].pauseVideo();
+        }
+      });
+
+      const player = players[id];
+      if (!player || typeof player.seekTo !== 'function') return;
+
+      endTimes[id] = endSec;
+      player.seekTo(startSec, true);
+      player.playVideo();
+    }
+
+    function pauseClip(id) {
+      const player = players[id];
+      if (player && typeof player.pauseVideo === 'function') {
+        player.pauseVideo();
+      }
+    }
+
+    function showTheme(themeId, btn) {
+      Object.keys(players).forEach(pid => {
+        if (players[pid] && typeof players[pid].pauseVideo === 'function') {
+          players[pid].pauseVideo();
+        }
+      });
+
+      document.querySelectorAll('.theme-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      const activePanel = document.getElementById('theme-' + themeId);
+      activePanel.classList.add('active');
+      activePanel.scrollTop = 0;
+
+      document.querySelectorAll('nav.tabs button').forEach(b => {
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
