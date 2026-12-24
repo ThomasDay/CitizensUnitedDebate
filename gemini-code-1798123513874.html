@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Has Citizens United Undermined Democracy?</title>
+  <style>
+    :root {
+      --bg-linen: #FAF0E6;
+      --bg-strip: #F6EDE2;
+      --card-bg: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --border: #27272A;
+      --border-soft: #D4CFC7;
+
+      --btn-tan: #EDE3D5;
+      --btn-tan-hover: #E2D5C3;
+      --btn-dark: #18181B;
+
+      --against-bg: #FDF2F2;
+      --against-text: #6B1414;
+      --against-border: #8B2626;
+
+      --for-bg: #EEF7EE;
+      --for-text: #14532D;
+      --for-border: #1E6B3A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-linen);
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      padding: 12px 16px;
+      min-height: 100vh;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ---------- HEADER ---------- */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px 10px 2px;
+      border-bottom: 1px solid var(--border-soft);
+      flex-wrap: nowrap;
+    }
+
+    .headings-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .headings-left h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .headings-left .subtitle {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .top-buttons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background-color: var(--btn-tan);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--btn-tan-hover);
+    }
+
+    .nav-btn.active {
+      background-color: var(--btn-dark);
+      color: #FFFFFF;
+      border-color: var(--btn-dark);
+    }
+
+    /* ---------- 3-COLUMN GRID ---------- */
+    .section-grid {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+    }
+
+    .section-grid.active-section {
+      display: grid;
+    }
+
+    /* ---------- CARD ---------- */
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .speaker-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .stance-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .badge-against {
+      background-color: var(--against-bg);
+      color: var(--against-text);
+      border: 1px solid var(--against-border);
+    }
+
+    .badge-for {
+      background-color: var(--for-bg);
+      color: var(--for-text);
+      border: 1px solid var(--for-border);
+    }
+
+    .meta-strip {
+      background-color: var(--bg-strip);
+      border-left: 3px solid var(--ink);
+      padding: 6px 9px;
+      font-size: 0.74rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    /* Body: headshot + expanded summary, AND full-width YouTube overlay */
+    .card-body {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      flex: 1;
+      position: relative;
+      min-height: 2in;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .media-box {
+      width: 2in;
+      height: 2in;
+      flex: 0 0 2in;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      background-color: #E5DCD0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      z-index: 1;
+    }
+
+    .summary {
+      font-size: 0.80rem;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    /* Full-width YouTube overlay covering both headshot and summary text */
+    .yt-slot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      background: #000000;
+      border-radius: 6px;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .yt-slot.visible {
+      display: block;
+    }
+
+    .yt-slot iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Footer controls */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-play {
+      background-color: var(--btn-dark);
+      color: #FFFFFF;
+      border: 1.5px solid var(--btn-dark);
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-pause,
+    .btn-yt {
+      background-color: var(--btn-tan);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .status-text {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1180px) {
+      .top-bar { flex-wrap: wrap; }
+      .section-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="headings-left">
+        <h1>Has Citizens United Undermined Democracy?</h1>
+        <div class="subtitle">Open to Debate (2024) — Auto-Pausing YouTube IFrame Player API</div>
+      </div>
+      <nav class="top-buttons" aria-label="Debate Sections">
+        <button class="nav-btn active" type="button" onclick="selectSection(1, this)">1. Core Principle</button>
+        <button class="nav-btn" type="button" onclick="selectSection(2, this)">2. Transparency &amp; Dark Money</button>
+        <button class="nav-btn" type="button" onclick="selectSection(3, this)">3. Corruption &amp; Foreign Influence</button>
+        <button class="nav-btn" type="button" onclick="selectSection(4, this)">4. Voter Power &amp; Outcomes</button>
+      </nav>
+    </header>
+
+    <!-- ================= SECTION 1: CORE PRINCIPLE ================= -->
+    <main class="section-grid active-section" id="section-1">
+
+      <!-- 1.1 -->
+      <article class="card">
+        <div class="card-header">
+          <span class="speaker-name">Franchesca Procaccini</span>
+          <span class="stance-badge badge-against">AGAINST — UNDERMINED</span>
+        </div>
+        <div class="meta-strip">
+          <strong>Round 1</strong> &nbsp;|&nbsp; <strong>Start:</strong> 4:11 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 5:25 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 14 sec
+        </div>
+        <div class="card-body">
+          <div class="media-box">
+            <div class="photo-fallback">FP</div>
+            <img src="videos_images/Franchesca_Procaccini.jpg" alt="Franchesca Procaccini" onerror="this.style.display='none'" />
+          </div>
+          <p class="summary">Procaccini opens by arguing that Citizens United fundamentally undermined American democracy by treating massive corporate and institutional spending as protected individual speech. She contends that equal citizenship depends on ensuring voters—not unlimited financial war chests—hold democratic authority. Allowing concentrated wealth to dominate political communication distorts representation and weakens self-government.</p>
+          <div class="yt-slot" id="yt-slot-s1-1"></div>
+        </div>
+        <div class="card-footer">
+          <div class="btn-group">
+            <button class="btn-play" id="btn-play-s1-1" data-default-label="Play 4:11–5:25" type="button" onclick="handlePlayOrHide('s1-1', 251, 325)">Play 4:11–5:25</button>
+            <button class="btn-pause" type="button" onclick="handlePause('s1-1')">Pause</button>
+            <a class="btn-yt" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=251s" target="_blank" rel="noopener noreferrer">YouTube &rarr;</a>
+          </div>
+          <span class="status-text" id="status-s1-1">Ready</span>
+        </div>
+      </article>
+
+      <!-- 1.2 -->
+      <article class="card">
+        <div class="card-header">
+          <span class="speaker-name">Floyd Abrams</span>
+          <span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span>
+        </div>
+        <div class="meta-strip">
+          <strong>Round 1</strong> &nbsp;|&nbsp; <strong>Start:</strong> 5:42 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 7:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 47 sec
+        </div>
+        <div class="card-body">
+          <div class="media-box">
+            <div class="photo-fallback">FA</div>
+            <img src="videos_images/Floyd_Abrams.jpg" alt="Floyd Abrams" onerror="this.style.display='none'" />
+          </div>
+          <p class="summary">Abrams defends Citizens United as a vital protection for the most essential form of democratic speech: advocating for or against candidates running for office. Before the 2010 ruling, federal law barred corporations and unions from funding such advocacy in the name of democracy, which he warns empowered government censorship. He contends the feared flood of corporate treasury spending never materialized—calling it a myth.</p>
+          <div class="yt-slot" id="yt-slot-s1-2"></div>
+        </div>
+        <div class="card-footer">
+          <div class="btn-group">
+            <button class="btn-play" id="btn-play-s1-2" data-default-label="Play 5:42–7:29" type="button" onclick="handlePlayOrHide('s1-2', 342, 449)">Play 5:42–7:29</button>
+            <button class="btn-pause" type="button" onclick="handlePause('s1-2')">Pause</button>
+            <a class="btn-yt" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=342s" target="_blank" rel="noopener noreferrer">YouTube &rarr;</a>
+          </div>
+          <span class="status-text" id="status-s1-2">Ready</span>
+        </div>
+      </article>
+
+      <!-- 1.3 -->
+      <article class="card">
+        <div class="card-header">
+          <span class="speaker-name">Floyd Abrams</span>
+          <span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span>
+        </div>
+        <div class="meta-strip">
+          <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 26:29 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 27:27 &nbsp;|&nbsp; <strong>Length:</strong> 58 sec
+        </div>
+        <div class="card-body">
+          <div class="media-box">
+            <div class="photo-fallback">FA</div>
+            <img src="videos_images/Floyd_Abrams.jpg" alt="Floyd Abrams" onerror="this.style.display='none'" />
+          </div>
+          <p class="summary">Abrams emphasizes that the First Amendment requires prioritizing free political debate over government efforts to suppress speech deemed too loud or influential. Even when critics object to the volume or source of campaign messaging, the constitutional remedy is more speech and informed voters—not federal bans. Allowing lawmakers to decide whose political expression is permissible puts democracy itself at greater risk.</p>
+          <div class="yt-slot" id="yt-slot-s1-3"></div>
+        </div>
+        <div class="card-footer">
+          <div class="btn-group">
+            <button class="btn-play" id="btn-play-s1-3" data-default-label="Play 26:29–27:27" type="button" onclick="handlePlayOrHide('s1-3', 1589, 1647)">Play 26:29–27:27</button>
+            <button class="btn-pause" type="button" onclick="handlePause('s1-3')">Pause</button>
+            <a class="btn-yt" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1589s" target="_blank" rel="noopener noreferrer">YouTube &rarr;</a>
+          </div>
+          <span class="status-text" id="status-s1-3">Ready</span>
+        </div>
+      </article>
+
+      <!-- 1.4 -->
+      <article class="card">
+        <div class="card-header">
+          <span class="speaker-name">Floyd Abrams</span>
+          <span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span>
+        </div>
+        <div class="meta-strip">
+          <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 35:24 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 37:25 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 1 sec
+        </div>
+        <div class="card-body">
+          <div class="media-box">
+            <div class="photo-fallback">FA</div>
+            <img src="videos_images/Floyd_Abrams.jpg" alt="Floyd Abrams" onerror="this.style.display='none'" />
+          </div>
+          <p class="summary">Responding to a constitutional amendment "what if," Abrams argues that amending the First Amendment to curb campaign speech would do far more harm than the speech it targets. Once Congress gains broad authority to limit political expression in the name of fairness, those in power can write rules that insulate incumbents from criticism. He warns against trading away core constitutional liberties to solve policy frustrations.</p>
+          <div class="yt-slot" id="yt-slot-s1-4"></div>
+        </div>
+        <div class="card-footer">
+          <div class="btn-group">
+            <button class="btn-play" id="btn-play-s1-4" data-default-label="Play 35:24–37:25" type="button" onclick="handlePlayOrHide('s1-4', 2124, 2245)">Play 35:24–37:25</button>
+            <button class="btn-pause" type="button" onclick="handlePause('s1-4')">Pause</button>
+            <a class="btn-yt" href="https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2124s" target="_blank" rel="noopener noreferrer">YouTube &rarr;</a>
+          </div>
+          <span class="status-text" id="status-s1-4">Ready</span>
+        </div>
+      </article>
+
+      <!-- 1.5 -->
+      <article class="card">
+        <div class="card-header">
+          <span class="speaker-name">Franchesca Procaccini</span>
+          <span class="stance-badge badge-against">AGAINST — UNDERMINED</span>
+        </div>
+        <div class="meta-strip">
+          <strong>Round 2</strong> &nbsp;|&nbsp; <strong>Start:</strong> 37:25 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 38:33 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 8 sec
+        </div>
+        <div class="card-body">
+          <div class="media-box">
+            <div class="photo-fallback">FP</div>
+            <img src="videos_images/Franchesca_Procaccini.jpg" alt="Franchesca Procaccini" onerror="this.style.display='none'" />
+          </div>
+          <p class="summary">On the constitutional amendment "what if," Procaccini argues for rolling back strict scrutiny on campaign finance regulations. She contends that treating spending limits as presumptively unconstitutional ties the hands of elected representatives trying to protect democratic integrity. Lowering that judicial barrier would allow narrowly tailored, bipartisan campaign finance laws without dismantling core free-speech protections.</p>
+          <div class="yt-
