@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Has Citizens United Undermined Democracy?</title>
+  <style>
+    :root {
+      --bg-linen: #FAF0E6;
+      --bg-strip: #F6EDE2;
+      --card-bg: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --border: #27272A;
+      --border-soft: #D4CFC7;
+
+      --btn-tan: #EDE3D5;
+      --btn-tan-hover: #E2D5C3;
+      --btn-dark: #18181B;
+      --star-gold: #B45309;
+      --star-bg: #FEF3C7;
+
+      --against-bg: #FDF2F2;
+      --against-text: #6B1414;
+      --against-border: #8B2626;
+
+      --for-bg: #EEF7EE;
+      --for-text: #14532D;
+      --for-border: #1E6B3A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-linen);
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      padding: 12px 16px;
+      min-height: 100vh;
+    }
+
+    /* When Key Clips filter is ON, hide non-starred cards in place */
+    body.key-only .card:not([data-key="true"]) {
+      display: none;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ---------- HEADER ---------- */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px 10px 2px;
+      border-bottom: 1px solid var(--border-soft);
+      flex-wrap: nowrap;
+    }
+
+    .headings-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .headings-left h1 {
+      font-size: 1.40rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .headings-left .subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .top-buttons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background-color: var(--btn-tan);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--btn-tan-hover);
+    }
+
+    .nav-btn.active {
+      background-color: var(--btn-dark);
+      color: #FFFFFF;
+      border-color: var(--btn-dark);
+    }
+
+    .nav-btn.key-btn {
+      background-color: var(--star-bg);
+      color: var(--star-gold);
+      border-color: var(--star-gold);
+    }
+
+    .nav-btn.key-btn.active {
+      background-color: var(--star-gold);
+      color: #FFFFFF;
+      border-color: var(--star-gold);
+    }
+
+    /* ---------- 3-COLUMN GRID ---------- */
+    .section-grid {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+    }
+
+    .section-grid.active-section {
+      display: grid;
+    }
+
+    /* ---------- CARD ---------- */
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card.key-card {
+      border-color: var(--star-gold);
+      box-shadow: 0 1px 5px rgba(180, 83, 9, 0.14);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .speaker-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .star-icon {
+      color: var(--star-gold);
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .stance-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .badge-against {
+      background-color: var(--against-bg);
+      color: var(--against-text);
+      border: 1px solid var(--against-border);
+    }
+
+    .badge-for {
+      background-color: var(--for-bg);
+      color: var(--for-text);
+      border: 1px solid var(--for-border);
+    }
+
+    .meta-strip {
+      background-color: var(--bg-strip);
+      border-left: 3px solid var(--ink);
+      padding: 6px 9px;
+      font-size: 0.74rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .card-body {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      flex: 1;
+      position: relative;
+      min-height: 2in;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .media-box {
+      width: 2in;
+      height: 2in;
+      flex: 0 0 2in;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      background-color: #E5DCD0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .photo-fallback {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .summary {
+      font-size: 0.80rem;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    /* Full-width YouTube overlay covering both photo and summary text */
+    .yt-slot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      background: #000000;
+      border-radius: 6px;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .yt-slot.visible {
+      display: block;
+    }
+
+    .yt-slot iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Footer controls */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-play {
+      background-color: var(--btn-dark);
+      color: #FFFFFF;
+      border: 1.5px solid var(--btn-dark);
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-pause,
+    .btn-yt {
+      background-color: var(--btn-tan);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .status-text {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1180px) {
+      .top-bar { flex-wrap: wrap; }
+      .section-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="headings-left">
+        <h1>Has Citizens United Undermined Democracy?</h1>
+        <div class="subtitle">Open to Debate (2024) — Auto-Pausing YouTube IFrame Player API</div>
+      </div>
+      <nav class="top-buttons" aria-label="Debate Sections">
+        <button class="nav-btn active" type="button" onclick="selectSection(1, this)">1. Core<br>Principle</button>
+        <button class="nav-btn" type="button" onclick="selectSection(2, this)">2. Transparency<br>&amp; Dark Money</button>
+        <button class="nav-btn" type="button" onclick="selectSection(3, this)">3. Corruption &amp;<br>Foreign Influence</button>
+        <button class="nav-btn" type="button" onclick="selectSection(4, this)">4. Voter Power<br>&amp; Outcomes</button>
+        <button class="nav-btn" type="button" onclick="selectSection(5, this)">5. Remedies &amp;<br>Amendments</button>
+        <button class="nav-btn key-btn" type="button" aria-pressed="false" onclick="toggleKeyClips(this)">&#9733; Key Clips<br>Filter</button>
+      </nav>
+    </header>
+
+    <!-- ================= SECTION 1: CORE PRINCIPLE (6 cards) ================= -->
+    <main class="section-grid active-section" id="section-1">
+
+      <!-- 1.1 STARRED -->
+      <article class="card key-card" data-key="true">
+        <div class="card-header">
+          <span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Franchesca Procaccini</span>
+          <span class="stance-badge badge-against">AGAINST — UNDERMINED</span>
+        </div>
+        <div class="meta-strip">
+          <strong>Round 1</strong> &nbsp;|&nbsp; <strong>Start:</strong> 4:11 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 5:25 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 14 sec
+        </div>
+        <div class="card-body">
+          <div class="media-box">
+            <img src="Franchesca_Procaccini.jpg" alt="Franchesca Procaccini" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="photo-fallback" style="display:none;">FP</div>
+          </div>
+          <p class="summary">Procaccini opens by arguing that Citizens United fundamentally undermined American democracy by treating massive corporate and institutional spending as protected individual speech. She contends that equal citizenship depends on ensuring voters—not unlimited financial war chests—hold democratic authority. Allowing concentrated wealth to dominate political communication distorts representation and weakens self-government.</p>
+          <div class="yt-slot" id="yt-slot-s1
