@@ -410,7 +410,7 @@
       <!-- Layer 2: Category Sub-Buttons & Key Clips Filter -->
       <div class="sub-bar">
         <nav class="sub-buttons" id="sub-buttons" aria-label="Category Filters">
-          <button class="sub-btn active" type="button" data-cat="all" onclick="selectCategory('all', this)">All in Round</button>
+          <button class="sub-btn active" type="button" data-cat="all" onclick="selectCategory('all', this)">All Categories</button>
           <button class="sub-btn" type="button" data-cat="1" onclick="selectCategory('1', this)">1. Core Principle</button>
           <button class="sub-btn" type="button" data-cat="2" onclick="selectCategory('2', this)">2. Transparency &amp; Dark Money</button>
           <button class="sub-btn" type="button" data-cat="3" onclick="selectCategory('3', this)">3. Corruption &amp; Foreign Influence</button>
@@ -786,13 +786,28 @@
     function applyFilters() {
       destroyActivePlayer();
       const cards = document.querySelectorAll("#cards-grid .card");
-      let shown = 0;
+      function removeNested(list) {
+        return list.filter((card, i) => {
+          const sp = card.querySelector(".speaker-name").textContent.trim();
+          const s = Number(card.dataset.start);
+          const e = Number(card.dataset.end);
+          const dur = e - s;
+          return !list.some((other, j) => {
+            if (i === j) return false;
+            const osp = other.querySelector(".speaker-name").textContent.trim();
+            if (osp !== sp) return false;
+            const os = Number(other.dataset.start);
+            const oe = Number(other.dataset.end);
+            const odur = oe - os;
+            return (os <= s && e <= oe && (odur > dur || (odur === dur && j < i)));
+          });
+        });
+      }
 
       // Track available counts per category within the currentRound (ignoring currentCategory)
       const catCounts = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
-      let roundTotal = 0;
-      let keyInSelection = 0;
-
+      const roundCards = [];
+      const keyCandidates = [];
       const candidates = [];
 
       cards.forEach(card => {
@@ -802,11 +817,11 @@
         const inRound = (currentRound === "all" || r === currentRound);
         const inCat = (currentCategory === "all" || c === currentCategory);
         if (inRound) {
-          roundTotal++;
+          roundCards.push(card);
           if (catCounts[c] !== undefined) catCounts[c]++;
         }
         if (inRound && inCat && isKey) {
-          keyInSelection++;
+          keyCandidates.push(card);
         }
         const inKey = (!keyOnly || isKey);
         if (inRound && inCat && inKey) {
@@ -816,28 +831,21 @@
         }
       });
 
+      const roundVisible = removeNested(roundCards);
+      const keyVisible = removeNested(keyCandidates);
+      const visibleSet = new Set(removeNested(candidates));
+      let shown = 0;
+
       // Hide any card whose timestamps are completely inside another displayed card by the same speaker
-      candidates.forEach((card, i) => {
-        const sp = card.querySelector(".speaker-name").textContent.trim();
-        const s = Number(card.dataset.start);
-        const e = Number(card.dataset.end);
-        const dur = e - s;
-        const isNested = candidates.some((other, j) => {
-          if (i === j) return false;
-          const osp = other.querySelector(".speaker-name").textContent.trim();
-          if (osp !== sp) return false;
-          const os = Number(other.dataset.start);
-          const oe = Number(other.dataset.end);
-          const odur = oe - os;
-          return (os <= s && e <= oe && (odur > dur || (odur === dur && j < i)));
-        });
-        card.classList.toggle("hidden", isNested);
-        if (!isNested) shown++;
+      candidates.forEach(card => {
+        const isShown = visibleSet.has(card);
+        card.classList.toggle("hidden", !isShown);
+        if (isShown) shown++;
       });
 
       // Update sub-button labels with counts and disable empty categories
       const allBtn = document.querySelector('.sub-btn[data-cat="all"]');
-      if (allBtn) allBtn.textContent = `All in Round (${roundTotal})`;
+      if (allBtn) allBtn.textContent = `All Categories (${roundVisible.length})`;
       Object.keys(CAT_LABELS).forEach(k => {
         const btn = document.querySelector(`.sub-btn[data-cat="${k}"]`);
         if (btn) {
@@ -847,8 +855,8 @@
       });
       const keyBtn = document.getElementById("key-filter-btn");
       if (keyBtn) {
-        keyBtn.textContent = `Key Clips Only (${keyInSelection})`;
-        keyBtn.disabled = (!keyOnly && keyInSelection === 0);
+        keyBtn.textContent = `Key Clips Only (${keyVisible.length})`;
+        keyBtn.disabled = (!keyOnly && keyVisible.length === 0);
       }
 
       const countEl = document.getElementById("clip-count");
