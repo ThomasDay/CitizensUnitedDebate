@@ -400,8 +400,8 @@
         </div>
         <!-- Layer 1: Round Navigation -->
         <nav class="round-buttons" aria-label="Debate Rounds">
-          <button class="round-btn" type="button" data-round="all" onclick="selectRound('all', this)">All Rounds (31)</button>
-          <button class="round-btn active" type="button" data-round="round1" onclick="selectRound('round1', this)">Round 1 (10)</button>
+          <button class="round-btn active" type="button" data-round="all" onclick="selectRound('all', this)">All Rounds (31)</button>
+          <button class="round-btn" type="button" data-round="round1" onclick="selectRound('round1', this)">Round 1 (10)</button>
           <button class="round-btn" type="button" data-round="round2" onclick="selectRound('round2', this)">Round 2 (14)</button>
           <button class="round-btn" type="button" data-round="closing" onclick="selectRound('closing', this)">Closing (7)</button>
         </nav>
@@ -771,7 +771,7 @@
     const VIDEO_ID = "OFi7TbZD3CI";
     let apiReady = false, activeCardId = null, activePlayer = null, activeIsPaused = false, endCheckTimer = null;
 
-    let currentRound = "round1";
+    let currentRound = "all";
     let currentCategory = "all";
     let keyOnly = false;
 
