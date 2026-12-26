@@ -227,8 +227,32 @@
       color:var(--ink);
       line-height:1.35;
     }
-    .cat-tag {
+    .header-right {
+      display:flex;
+      align-items:center;
+      gap:6px;
+      flex-shrink:0;
+    }
+    .round-pill {
+      font-size:0.68rem;
       font-weight:700;
+      color:var(--ink);
+      background-color:var(--bg-strip);
+      border:1px solid var(--border-soft);
+      padding:3px 7px;
+      border-radius:5px;
+      white-space:nowrap;
+    }
+    .cat-tag {
+      display:block;
+      font-size:0.90rem;
+      font-weight:800;
+      color:var(--ink);
+      margin-bottom:2px;
+      line-height:1.2;
+    }
+    .time-row {
+      font-size:0.74rem;
       color:var(--muted);
     }
     .card-body {
@@ -365,8 +389,7 @@
     <!-- All 31 cards in strict chronological order -->
     <main class="section-grid" id="cards-grid">
       <article class="card key-card" data-round="round1" data-category="1" data-key="true" data-start="189" data-end="327">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Franchesca Procaccini</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Round 1</strong> &nbsp;|&nbsp; <span class="cat-tag">Core Principle</span> &nbsp;|&nbsp; <strong>Start:</strong> 3:09 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 5:27 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 18 sec</div>
+        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Franchesca Procaccini</span><div class="header-right"><span class="round-pill">Round 1</span><<div class="meta-strip"><span class="cat-tag">Core Principle</span><div class="time-row"><strong>Start:</strong> 3:09 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 5:27 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 18 sec</div></div>/strong> 5:27 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 18 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Franchesca_Procaccini.jpg" alt="Franchesca Procaccini" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FP</div></div>
           <p class="summary">Unlimited corporate and institutional spending crowds out average voters and undermines equal citizenship. When free speech rights conflict with democratic self-rule, democracy must take precedence.</p>
@@ -376,8 +399,7 @@
       </article>
 
       <article class="card" data-round="round1" data-category="4" data-key="false" data-start="240" data-end="255">
-        <div class="card-header"><span class="speaker-name">Franchesca Procaccini</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Round 1</strong> &nbsp;|&nbsp; <span class="cat-tag">Voter Power & Outcomes</span> &nbsp;|&nbsp; <strong>Start:</strong> 4:00 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 4:15 &nbsp;|&nbsp; <strong>Length:</strong> 15 sec</div>
+        <div class="card-header"><span class="speaker-name">Franchesca Procaccini</span><div class="header-right"><span class="round-pill">Round 1</span><<div class="meta-strip"><span class="cat-tag">Voter Power & Outcomes</span><div class="time-row"><strong>Start:</strong> 4:00 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 4:15 &nbsp;|&nbsp; <strong>Length:</strong> 15 sec</div></div>ause:</strong> 4:15 &nbsp;|&nbsp; <strong>Length:</strong> 15 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Franchesca_Procaccini.jpg" alt="Franchesca Procaccini" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FP</div></div>
           <p class="summary">In a healthy democracy, voters—not outside money—must hold ultimate sway over election outcomes and representation. Citizens United weakens that bond by giving concentrated wealth outsized leverage.</p>
@@ -387,8 +409,7 @@
       </article>
 
       <article class="card key-card" data-round="round1" data-category="1" data-key="true" data-start="342" data-end="458">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Floyd Abrams</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Round 1</strong> &nbsp;|&nbsp; <span class="cat-tag">Core Principle</span> &nbsp;|&nbsp; <strong>Start:</strong> 5:42 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 7:38 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 56 sec</div>
+        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Floyd Abrams</span><div class="header-right"><span class="round-pill">Round 1</s<div class="meta-strip"><span class="cat-tag">Core Principle</span><div class="time-row"><strong>Start:</strong> 5:42 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 7:38 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 56 sec</div></div>/strong> 7:38 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 56 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Floyd_Abrams.jpg" alt="Floyd Abrams" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FA</div></div>
           <p class="summary">Citizens United protected core political speech—advocating for or against candidates—from government suppression. Fourteen years later, the predicted flood of direct corporate treasury spending has not materialized.</p>
@@ -398,8 +419,7 @@
       </article>
 
       <article class="card" data-round="round1" data-category="2" data-key="false" data-start="458" data-end="527">
-        <div class="card-header"><span class="speaker-name">Floyd Abrams</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Round 1</strong> &nbsp;|&nbsp; <span class="cat-tag">Transparency & Dark Money</span> &nbsp;|&nbsp; <strong>Start:</strong> 7:38 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 8:47 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 9 sec</div>
+        <div class="card-header"><span class="speaker-name">Floyd Abrams</span><div class="header-right"><span class="round-pill">Round 1</s<div class="meta-strip"><span class="cat-tag">Transparency & Dark Money</span><div class="time-row"><strong>Start:</strong> 7:38 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 8:47 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 9 sec</div></div></strong> 8:47 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 9 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Floyd_Abrams.jpg" alt="Floyd Abrams" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FA</div></div>
           <p class="summary">Citizens United backed disclosure rules so voters know who is speaking, rather than mandating secrecy. Policy gaps in transparency should be fixed without silencing protected political speech.</p>
@@ -409,8 +429,7 @@
       </article>
 
       <article class="card" data-round="round1" data-category="2" data-key="false" data-start="551" data-end="631">
-        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Round 1</strong> &nbsp;|&nbsp; <span class="cat-tag">Transparency & Dark Money</span> &nbsp;|&nbsp; <strong>Start:</strong> 9:11 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 10:31 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 20 sec</div>
+        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 1</span><<div class="meta-strip"><span class="cat-tag">Transparency & Dark Money</span><div class="time-row"><strong>Start:</strong> 9:11 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 10:31 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 20 sec</div></div>strong> 10:31 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 20 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
           <p class="summary">Citizens United opened the door to secret, unaccountable spending in federal races. When voters cannot see who funds political ads, they lose essential context and informed democratic consent suffers.</p>
@@ -420,8 +439,7 @@
       </article>
 
       <article class="card key-card" data-round="round1" data-category="3" data-key="true" data-start="605" data-end="718">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Ciara Torres-Spelliscy</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Round 1</strong> &nbsp;|&nbsp; <span class="cat-tag">Corruption & Foreign Influence</span> &nbsp;|&nbsp; <strong>Start:</strong> 10:05 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 11:58 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 53 sec</div>
+        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 1</span><<div class="meta-strip"><span class="cat-tag">Corruption & Foreign Influence</span><div class="time-row"><strong>Start:</strong> 10:05 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 11:58 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 53 sec</div></div>strong> 11:58 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 53 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
           <p class="summary">The $60 million FirstEnergy bribery scandal in Ohio shows how unlimited corporate money enables real-world corruption. Funneling funds through dark-money conduits to buy favorable legislation undermines public trust and policymaking.</p>
@@ -431,8 +449,7 @@
       </article>
 
       <article class="card" data-round="round1" data-category="3" data-key="false" data-start="723" data-end="766">
-        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Round 1</strong> &nbsp;|&nbsp; <span class="cat-tag">Corruption & Foreign Influence</span> &nbsp;|&nbsp; <strong>Start:</strong> 12:03 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 12:46 &nbsp;|&nbsp; <strong>Length:</strong> 43 sec</div>
+        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 1</span><<div class="meta-strip"><span class="cat-tag">Corruption & Foreign Influence</span><div class="time-row"><strong>Start:</strong> 12:03 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 12:46 &nbsp;|&nbsp; <strong>Length:</strong> 43 sec</div></div>use:</strong> 12:46 &nbsp;|&nbsp; <strong>Length:</strong> 43 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
           <p class="summary">The Pras Michel straw-donor case illustrates how illicit foreign money can enter U.S. presidential politics. Super PACs and porous campaign finance channels leave elections vulnerable to overseas actors hiding behind domestic intermediaries.</p>
@@ -442,8 +459,7 @@
       </article>
 
       <article class="card key-card" data-round="round1" data-category="3" data-key="true" data-start="808" data-end="902">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Eric Wang</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Round 1</strong> &nbsp;|&nbsp; <span class="cat-tag">Corruption & Foreign Influence</span> &nbsp;|&nbsp; <strong>Start:</strong> 13:28 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 15:02 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 34 sec</div>
+        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Eric Wang</span><div class="header-right"><span class="round-pill">Round 1</s<div class="meta-strip"><span class="cat-tag">Corruption & Foreign Influence</span><div class="time-row"><strong>Start:</strong> 13:28 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 15:02 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 34 sec</div></div>strong> 15:02 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 34 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Eric_Wang.jpg" alt="Eric Wang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">EW</div></div>
           <p class="summary">Bribery, quid pro quo deals, and foreign national spending remain strictly illegal under federal law. Prosecutions like FirstEnergy and Pras Michel show existing criminal laws work without banning independent speech by American citizens.</p>
@@ -453,8 +469,7 @@
       </article>
 
       <article class="card" data-round="round1" data-category="4" data-key="false" data-start="898" data-end="936">
-        <div class="card-header"><span class="speaker-name">Eric Wang</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Round 1</strong> &nbsp;|&nbsp; <span class="cat-tag">Voter Power & Outcomes</span> &nbsp;|&nbsp; <strong>Start:</strong> 14:58 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 15:36 &nbsp;|&nbsp; <strong>Length:</strong> 38 sec</div>
+        <div class="card-header"><span class="speaker-name">Eric Wang</span><div class="header-right"><span class="round-pill">Round 1</s<div class="meta-strip"><span class="cat-tag">Voter Power & Outcomes</span><div class="time-row"><strong>Start:</strong> 14:58 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 15:36 &nbsp;|&nbsp; <strong>Length:</strong> 38 sec</div></div>use:</strong> 15:36 &nbsp;|&nbsp; <strong>Length:</strong> 38 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Eric_Wang.jpg" alt="Eric Wang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">EW</div></div>
           <p class="summary">Money does not buy elections, as the 2016 presidential race demonstrated when voters defied massive spending advantages. Voters—not campaign war chests—still make the final call.</p>
@@ -464,8 +479,7 @@
       </article>
 
       <article class="card" data-round="round1" data-category="4" data-key="false" data-start="936" data-end="972">
-        <div class="card-header"><span class="speaker-name">Eric Wang</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Round 1</strong> &nbsp;|&nbsp; <span class="cat-tag">Voter Power & Outcomes</span> &nbsp;|&nbsp; <strong>Start:</strong> 15:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 16:12 &nbsp;|&nbsp; <strong>Length:</strong> 36 sec</div>
+        <div class="card-header"><span class="speaker-name">Eric Wang</span><div class="header-right"><span class="round-pill">Round 1</s<div class="meta-strip"><span class="cat-tag">Voter Power & Outcomes</span><div class="time-row"><strong>Start:</strong> 15:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 16:12 &nbsp;|&nbsp; <strong>Length:</strong> 36 sec</div></div>use:</strong> 16:12 &nbsp;|&nbsp; <strong>Length:</strong> 36 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Eric_Wang.jpg" alt="Eric Wang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">EW</div></div>
           <p class="summary">Small-dollar donors—not corporate Super PACs—drive the most partisan, divisive rhetoric in modern campaigns. Blaming Citizens United for polarization ignores online fundraising and social media incentives.</p>
@@ -475,8 +489,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="4" data-key="true" data-start="1507" data-end="1589">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Ciara Torres-Spelliscy</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Voter Power & Outcomes</span> &nbsp;|&nbsp; <strong>Start:</strong> 25:07 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 26:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 22 sec</div>
+        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 2</span><<div class="meta-strip"><span class="cat-tag">Voter Power & Outcomes</span><div class="time-row"><strong>Start:</strong> 25:07 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 26:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 22 sec</div></div>strong> 26:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 22 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
           <p class="summary">Direct corporate spending reached $100 million in 2020 alongside $1 billion in dark money. That scale of spending demoralizes average voters whose median income is around $31,000.</p>
@@ -486,8 +499,7 @@
       </article>
 
       <article class="card" data-round="round2" data-category="1" data-key="false" data-start="1589" data-end="1656">
-        <div class="card-header"><span class="speaker-name">Floyd Abrams</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Core Principle</span> &nbsp;|&nbsp; <strong>Start:</strong> 26:29 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 27:36 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 7 sec</div>
+        <div class="card-header"><span class="speaker-name">Floyd Abrams</span><div class="header-right"><span class="round-pill">Round 2</s<div class="meta-strip"><span class="cat-tag">Core Principle</span><div class="time-row"><strong>Start:</strong> 26:29 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 27:36 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 7 sec</div></div>/strong> 27:36 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 7 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Floyd_Abrams.jpg" alt="Floyd Abrams" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FA</div></div>
           <p class="summary">The First Amendment prioritizes free political debate over government efforts to suppress speech deemed too loud or influential. The constitutional remedy is more speech and informed voters, not letting lawmakers decide whose expression is allowed.</p>
@@ -497,8 +509,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="4" data-key="true" data-start="1656" data-end="1683">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Eric Wang</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Voter Power & Outcomes</span> &nbsp;|&nbsp; <strong>Start:</strong> 27:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 28:03 &nbsp;|&nbsp; <strong>Length:</strong> 27 sec</div>
+        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Eric Wang</span><div class="header-right"><span class="round-pill">Round 2</s<div class="meta-strip"><span class="cat-tag">Voter Power & Outcomes</span><div class="time-row"><strong>Start:</strong> 27:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 28:03 &nbsp;|&nbsp; <strong>Length:</strong> 27 sec</div></div>use:</strong> 28:03 &nbsp;|&nbsp; <strong>Length:</strong> 27 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Eric_Wang.jpg" alt="Eric Wang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">EW</div></div>
           <p class="summary">Direct corporate spending was just 0.6% of total 2020 election spending. Proportionally, that share does not drown out broader American political participation.</p>
@@ -508,8 +519,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="2" data-key="true" data-start="1686" data-end="1775">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Ciara Torres-Spelliscy</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Transparency & Dark Money</span> &nbsp;|&nbsp; <strong>Start:</strong> 28:06 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 29:35 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 29 sec</div>
+        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 2</span><<div class="meta-strip"><span class="cat-tag">Transparency & Dark Money</span><div class="time-row"><strong>Start:</strong> 28:06 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 29:35 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 29 sec</div></div>strong> 29:35 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 29 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
           <p class="summary">Dark money routed through 501(c)(4) and 501(c)(6) nonprofits reached $1 billion in the 2020 election alone. Weak FEC enforcement leaves voters blind to who bankrolls modern campaigns.</p>
@@ -519,8 +529,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="2" data-key="true" data-start="1767" data-end="1829">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Eric Wang</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Transparency & Dark Money</span> &nbsp;|&nbsp; <strong>Start:</strong> 29:27 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 30:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 2 sec</div>
+        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Eric Wang</span><div class="header-right"><span class="round-pill">Round 2</s<div class="meta-strip"><span class="cat-tag">Transparency & Dark Money</span><div class="time-row"><strong>Start:</strong> 29:27 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 30:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 2 sec</div></div>/strong> 30:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 2 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Eric_Wang.jpg" alt="Eric Wang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">EW</div></div>
           <p class="summary">Dark money accounts for under 5% of total federal election spending. Protecting donor privacy lets citizens support issue advocacy groups without facing public backlash, and overstating its share distracts from existing transparency.</p>
@@ -530,8 +539,7 @@
       </article>
 
       <article class="card" data-round="round2" data-category="4" data-key="false" data-start="1839" data-end="1872">
-        <div class="card-header"><span class="speaker-name">Franchesca Procaccini</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Voter Power & Outcomes</span> &nbsp;|&nbsp; <strong>Start:</strong> 30:39 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 31:12 &nbsp;|&nbsp; <strong>Length:</strong> 33 sec</div>
+        <div class="card-header"><span class="speaker-name">Franchesca Procaccini</span><div class="header-right"><span class="round-pill">Round 2</span><<div class="meta-strip"><span class="cat-tag">Voter Power & Outcomes</span><div class="time-row"><strong>Start:</strong> 30:39 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 31:12 &nbsp;|&nbsp; <strong>Length:</strong> 33 sec</div></div>use:</strong> 31:12 &nbsp;|&nbsp; <strong>Length:</strong> 33 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Franchesca_Procaccini.jpg" alt="Franchesca Procaccini" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FP</div></div>
           <p class="summary">Unlimited money harms democracy even when it doesn't single-handedly flip an election. It shapes who can run, which issues dominate the agenda, and how much time lawmakers spend fundraising instead of governing.</p>
@@ -541,8 +549,7 @@
       </article>
 
       <article class="card" data-round="round2" data-category="2" data-key="false" data-start="1872" data-end="1924">
-        <div class="card-header"><span class="speaker-name">Franchesca Procaccini</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Transparency & Dark Money</span> &nbsp;|&nbsp; <strong>Start:</strong> 31:12 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 32:04 &nbsp;|&nbsp; <strong>Length:</strong> 52 sec</div>
+        <div class="card-header"><span class="speaker-name">Franchesca Procaccini</span><div class="header-right"><span class="round-pill">Round 2</span><<div class="meta-strip"><span class="cat-tag">Transparency & Dark Money</span><div class="time-row"><strong>Start:</strong> 31:12 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 32:04 &nbsp;|&nbsp; <strong>Length:</strong> 52 sec</div></div>use:</strong> 32:04 &nbsp;|&nbsp; <strong>Length:</strong> 52 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Franchesca_Procaccini.jpg" alt="Franchesca Procaccini" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FP</div></div>
           <p class="summary">Requiring transparency or setting campaign finance guardrails regulates speech rather than suppressing it. Treating every disclosure rule as censorship ignores how democracies promote fairness and accountability.</p>
@@ -552,8 +559,7 @@
       </article>
 
       <article class="card" data-round="round2" data-category="2" data-key="false" data-start="1924" data-end="1977">
-        <div class="card-header"><span class="speaker-name">Eric Wang</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Transparency & Dark Money</span> &nbsp;|&nbsp; <strong>Start:</strong> 32:04 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 32:57 &nbsp;|&nbsp; <strong>Length:</strong> 53 sec</div>
+        <div class="card-header"><span class="speaker-name">Eric Wang</span><div class="header-right"><span class="round-pill">Round 2</s<div class="meta-strip"><span class="cat-tag">Transparency & Dark Money</span><div class="time-row"><strong>Start:</strong> 32:04 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 32:57 &nbsp;|&nbsp; <strong>Length:</strong> 53 sec</div></div>use:</strong> 32:57 &nbsp;|&nbsp; <strong>Length:</strong> 53 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Eric_Wang.jpg" alt="Eric Wang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">EW</div></div>
           <p class="summary">Mandated disclosure chills political speech by exposing donors on contentious issues to harassment, boycotts, and retaliation. Privacy protects citizens' right to participate in civic life safely.</p>
@@ -563,8 +569,7 @@
       </article>
 
       <article class="card" data-round="round2" data-category="2" data-key="false" data-start="1977" data-end="2026">
-        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Transparency & Dark Money</span> &nbsp;|&nbsp; <strong>Start:</strong> 32:57 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 33:46 &nbsp;|&nbsp; <strong>Length:</strong> 49 sec</div>
+        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 2</span><<div class="meta-strip"><span class="cat-tag">Transparency & Dark Money</span><div class="time-row"><strong>Start:</strong> 32:57 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 33:46 &nbsp;|&nbsp; <strong>Length:</strong> 49 sec</div></div>use:</strong> 33:46 &nbsp;|&nbsp; <strong>Length:</strong> 49 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
           <p class="summary">Buckley v. Valeo already allows harassment exemptions for groups that need anonymity. Citizens United upheld disclosure rules 8–1 because voters have a strong interest in knowing who funds political ads.</p>
@@ -574,8 +579,7 @@
       </article>
 
       <article class="card" data-round="round2" data-category="2" data-key="false" data-start="2023" data-end="2055">
-        <div class="card-header"><span class="speaker-name">Floyd Abrams</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Transparency & Dark Money</span> &nbsp;|&nbsp; <strong>Start:</strong> 33:43 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 34:15 &nbsp;|&nbsp; <strong>Length:</strong> 32 sec</div>
+        <div class="card-header"><span class="speaker-name">Floyd Abrams</span><div class="header-right"><span class="round-pill">Round 2</s<div class="meta-strip"><span class="cat-tag">Transparency & Dark Money</span><div class="time-row"><strong>Start:</strong> 33:43 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 34:15 &nbsp;|&nbsp; <strong>Length:</strong> 32 sec</div></div>use:</strong> 34:15 &nbsp;|&nbsp; <strong>Length:</strong> 32 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Floyd_Abrams.jpg" alt="Floyd Abrams" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FA</div></div>
           <p class="summary">Citizens United explicitly endorsed informing voters about who funds political ads and is not opposed to disclosure. Blaming the 2010 ruling for secrecy misstates what the Justices actually held.</p>
@@ -585,8 +589,7 @@
       </article>
 
       <article class="card" data-round="round2" data-category="3" data-key="false" data-start="2055" data-end="2122">
-        <div class="card-header"><span class="speaker-name">Eric Wang</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Corruption & Foreign Influence</span> &nbsp;|&nbsp; <strong>Start:</strong> 34:15 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 35:22 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 7 sec</div>
+        <div class="card-header"><span class="speaker-name">Eric Wang</span><div class="header-right"><span class="round-pill">Round 2</s<div class="meta-strip"><span class="cat-tag">Corruption & Foreign Influence</span><div class="time-row"><strong>Start:</strong> 34:15 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 35:22 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 7 sec</div></div>/strong> 35:22 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 7 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Eric_Wang.jpg" alt="Eric Wang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">EW</div></div>
           <p class="summary">Mandatory disclosure hands elected officials ready-made "friends and enemies" lists to reward allies and punish critics. Donor anonymity would sever that corrupting link between contributions and official favors.</p>
@@ -596,8 +599,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="5" data-key="true" data-start="2124" data-end="2245">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Floyd Abrams</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Remedies & Amendments</span> &nbsp;|&nbsp; <strong>Start:</strong> 35:24 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 37:25 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 1 sec</div>
+        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Floyd Abrams</span><div class="header-right"><span class="round-pill">Round 2</s<div class="meta-strip"><span class="cat-tag">Remedies & Amendments</span><div class="time-row"><strong>Start:</strong> 35:24 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 37:25 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 1 sec</div></div>/strong> 37:25 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 1 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Floyd_Abrams.jpg" alt="Floyd Abrams" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FA</div></div>
           <p class="summary">Amending the First Amendment to curb campaign speech would do more harm than the speech it targets. Giving Congress broad authority to limit political expression lets incumbents write rules that shield themselves from criticism.</p>
@@ -607,8 +609,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="5" data-key="true" data-start="2245" data-end="2315">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Franchesca Procaccini</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Remedies & Amendments</span> &nbsp;|&nbsp; <strong>Start:</strong> 37:25 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 38:35 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 10 sec</div>
+        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Franchesca Procaccini</span><div class="header-right"><span class="round-pill">Round 2</span><<div class="meta-strip"><span class="cat-tag">Remedies & Amendments</span><div class="time-row"><strong>Start:</strong> 37:25 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 38:35 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 10 sec</div></div>strong> 38:35 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 10 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Franchesca_Procaccini.jpg" alt="Franchesca Procaccini" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FP</div></div>
           <p class="summary">Rolling back strict scrutiny on campaign finance regulations would let Congress pass narrowly tailored, bipartisan laws protecting democratic integrity without dismantling core free-speech rights.</p>
@@ -618,8 +619,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="5" data-key="true" data-start="2316" data-end="2360">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Ciara Torres-Spelliscy</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Round 2</strong> &nbsp;|&nbsp; <span class="cat-tag">Remedies & Amendments</span> &nbsp;|&nbsp; <strong>Start:</strong> 38:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 39:20 &nbsp;|&nbsp; <strong>Length:</strong> 44 sec</div>
+        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 2</span><<div class="meta-strip"><span class="cat-tag">Remedies & Amendments</span><div class="time-row"><strong>Start:</strong> 38:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 39:20 &nbsp;|&nbsp; <strong>Length:</strong> 44 sec</div></div>use:</strong> 39:20 &nbsp;|&nbsp; <strong>Length:</strong> 44 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
           <p class="summary">Fixing Citizens United alone is not enough without also overturning Buckley v. Valeo's restrictions on expenditure limits. Reforming both precedents would restore Congress's power to cap runaway campaign costs.</p>
@@ -629,8 +629,7 @@
       </article>
 
       <article class="card" data-round="closing" data-category="1" data-key="false" data-start="3576" data-end="3613">
-        <div class="card-header"><span class="speaker-name">Franchesca Procaccini</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Closing Arguments</strong> &nbsp;|&nbsp; <span class="cat-tag">Core Principle</span> &nbsp;|&nbsp; <strong>Start:</strong> 59:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:00:13 &nbsp;|&nbsp; <strong>Length:</strong> 37 sec</div>
+        <div class="card-header"><span class="speaker-name">Franchesca Procaccini</span><div class="header-right"><span class="round-pill">Closing</span><<div class="meta-strip"><span class="cat-tag">Core Principle</span><div class="time-row"><strong>Start:</strong> 59:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:00:13 &nbsp;|&nbsp; <strong>Length:</strong> 37 sec</div></div>e:</strong> 1:00:13 &nbsp;|&nbsp; <strong>Length:</strong> 37 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Franchesca_Procaccini.jpg" alt="Franchesca Procaccini" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FP</div></div>
           <p class="summary">Unlimited money severs the essential link between the people and their democracy. When responsiveness tilts toward big spenders over ordinary constituents, self-government breaks down.</p>
@@ -640,8 +639,7 @@
       </article>
 
       <article class="card" data-round="closing" data-category="4" data-key="false" data-start="3594" data-end="3707">
-        <div class="card-header"><span class="speaker-name">Franchesca Procaccini</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Closing Arguments</strong> &nbsp;|&nbsp; <span class="cat-tag">Voter Power & Outcomes</span> &nbsp;|&nbsp; <strong>Start:</strong> 59:54 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:01:47 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 53 sec</div>
+        <div class="card-header"><span class="speaker-name">Franchesca Procaccini</span><div class="header-right"><span class="round-pill">Closing</span><<div class="meta-strip"><span class="cat-tag">Voter Power & Outcomes</span><div class="time-row"><strong>Start:</strong> 59:54 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:01:47 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 53 sec</div></div>rong> 1:01:47 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 53 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Franchesca_Procaccini.jpg" alt="Franchesca Procaccini" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FP</div></div>
           <p class="summary">Rising election costs and a 95% incumbency reelection rate fuel widespread voter disillusionment. When the system favors well-funded insiders, civic trust erodes and citizens tune out.</p>
@@ -651,8 +649,7 @@
       </article>
 
       <article class="card" data-round="closing" data-category="4" data-key="false" data-start="3737" data-end="3767">
-        <div class="card-header"><span class="speaker-name">Eric Wang</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Closing Arguments</strong> &nbsp;|&nbsp; <span class="cat-tag">Voter Power & Outcomes</span> &nbsp;|&nbsp; <strong>Start:</strong> 1:02:17 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:02:47 &nbsp;|&nbsp; <strong>Length:</strong> 30 sec</div>
+        <div class="card-header"><span class="speaker-name">Eric Wang</span><div class="header-right"><span class="round-pill">Closing</s<div class="meta-strip"><span class="cat-tag">Voter Power & Outcomes</span><div class="time-row"><strong>Start:</strong> 1:02:17 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:02:47 &nbsp;|&nbsp; <strong>Length:</strong> 30 sec</div></div>e:</strong> 1:02:47 &nbsp;|&nbsp; <strong>Length:</strong> 30 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Eric_Wang.jpg" alt="Eric Wang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">EW</div></div>
           <p class="summary">Since Citizens United, Congress has seen steady increases in women, racial minority, and LGBT members. Rather than locking out newcomers, the post-2010 era brought broader representation to Capitol Hill.</p>
@@ -662,8 +659,7 @@
       </article>
 
       <article class="card" data-round="closing" data-category="1" data-key="false" data-start="3767" data-end="3860">
-        <div class="card-header"><span class="speaker-name">Eric Wang</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Closing Arguments</strong> &nbsp;|&nbsp; <span class="cat-tag">Core Principle</span> &nbsp;|&nbsp; <strong>Start:</strong> 1:02:47 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:04:20 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 33 sec</div>
+        <div class="card-header"><span class="speaker-name">Eric Wang</span><div class="header-right"><span class="round-pill">Closing</s<div class="meta-strip"><span class="cat-tag">Core Principle</span><div class="time-row"><strong>Start:</strong> 1:02:47 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:04:20 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 33 sec</div></div>rong> 1:04:20 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 33 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Eric_Wang.jpg" alt="Eric Wang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">EW</div></div>
           <p class="summary">Reaching an audience takes money, which is why groups like End Citizens United use the same 501(c)(4) rules they criticize to fund their advocacy. Restricting campaign funding inevitably restricts who gets heard in the public square.</p>
@@ -673,8 +669,7 @@
       </article>
 
       <article class="card" data-round="closing" data-category="2" data-key="false" data-start="3870" data-end="4014">
-        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Closing Arguments</strong> &nbsp;|&nbsp; <span class="cat-tag">Transparency & Dark Money</span> &nbsp;|&nbsp; <strong>Start:</strong> 1:04:30 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:06:54 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 24 sec</div>
+        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Closing</span><<div class="meta-strip"><span class="cat-tag">Transparency & Dark Money</span><div class="time-row"><strong>Start:</strong> 1:04:30 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:06:54 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 24 sec</div></div>rong> 1:06:54 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 24 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
           <p class="summary">Sam Bankman-Fried and FTX routed $100 million in stolen corporate funds into the 2020 and 2022 elections—publicly to Democrats and secretly ("dark") to Republicans. Without clear public attribution, voters and regulators only uncover scandals after elections end.</p>
@@ -684,8 +679,7 @@
       </article>
 
       <article class="card" data-round="closing" data-category="3" data-key="false" data-start="3873" data-end="4014">
-        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><span class="stance-badge badge-against">AGAINST — UNDERMINED</span></div>
-        <div class="meta-strip"><strong>Closing Arguments</strong> &nbsp;|&nbsp; <span class="cat-tag">Corruption & Foreign Influence</span> &nbsp;|&nbsp; <strong>Start:</strong> 1:04:33 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:06:54 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 21 sec</div>
+        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Closing</span><<div class="meta-strip"><span class="cat-tag">Corruption & Foreign Influence</span><div class="time-row"><strong>Start:</strong> 1:04:33 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:06:54 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 21 sec</div></div>rong> 1:06:54 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 21 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
           <p class="summary">The FTX scandal reflects broader congressional dysfunction caused by opaque corporate money. When lawmakers focus on courting wealthy backers, solving urgent public problems stalls.</p>
@@ -695,8 +689,7 @@
       </article>
 
       <article class="card" data-round="closing" data-category="1" data-key="false" data-start="4037" data-end="4158">
-        <div class="card-header"><span class="speaker-name">Floyd Abrams</span><span class="stance-badge badge-for">FOR — PROTECTED SPEECH</span></div>
-        <div class="meta-strip"><strong>Closing Arguments</strong> &nbsp;|&nbsp; <span class="cat-tag">Core Principle</span> &nbsp;|&nbsp; <strong>Start:</strong> 1:07:17 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:09:18 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 1 sec</div>
+        <div class="card-header"><span class="speaker-name">Floyd Abrams</span><div class="header-right"><span class="round-pill">Closing</s<div class="meta-strip"><span class="cat-tag">Core Principle</span><div class="time-row"><strong>Start:</strong> 1:07:17 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:09:18 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 1 sec</div></div>trong> 1:09:18 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 1 sec</div>
         <div class="card-body">
           <div class="media-box"><img src="Floyd_Abrams.jpg" alt="Floyd Abrams" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FA</div></div>
           <p class="summary">America's uniquely broad First Amendment protections remain its greatest democratic strength. Despite real frustration over money in politics, those protections should not be weakened to suppress core electoral advocacy.</p>
@@ -731,19 +724,21 @@
       // Track available counts per category within the currentRound (ignoring currentCategory)
       const catCounts = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
       let roundTotal = 0;
-      let keyInRound = 0;
+      let keyInSelection = 0;
 
       cards.forEach(card => {
         const r = card.dataset.round;
         const c = card.dataset.category;
         const isKey = card.dataset.key === "true";
         const inRound = (currentRound === "all" || r === currentRound);
+        const inCat = (currentCategory === "all" || c === currentCategory);
         if (inRound) {
           roundTotal++;
           if (catCounts[c] !== undefined) catCounts[c]++;
-          if (isKey) keyInRound++;
         }
-        const inCat = (currentCategory === "all" || c === currentCategory);
+        if (inRound && inCat && isKey) {
+          keyInSelection++;
+        }
         const inKey = (!keyOnly || isKey);
         const visible = inRound && inCat && inKey;
         card.classList.toggle("hidden", !visible);
@@ -762,7 +757,7 @@
       });
       const keyBtn = document.getElementById("key-filter-btn");
       if (keyBtn) {
-        keyBtn.textContent = `★ Key Clips Only (${keyInRound})`;
+        keyBtn.textContent = `★ Key Clips Only (${keyInSelection})`;
       }
 
       const countEl = document.getElementById("clip-count");
