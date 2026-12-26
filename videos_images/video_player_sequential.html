@@ -138,14 +138,25 @@
       border-color:var(--btn-dark);
     }
     .sub-btn.key-btn {
-      background-color:var(--star-bg);
-      color:var(--star-gold);
-      border-color:var(--star-gold);
+      background-color:#FFFFFF;
+      color:#8C3B3B;
+      border-color:#8C3B3B;
+    }
+    .sub-btn.key-btn:hover:not(:disabled):not(.active) {
+      background-color:#FDF2F2;
+      border-color:#7A2E2E;
     }
     .sub-btn.key-btn.active {
-      background-color:var(--star-gold);
+      background-color:var(--btn-dark);
       color:#FFFFFF;
-      border-color:var(--star-gold);
+      border-color:var(--btn-dark);
+    }
+    .sub-btn.key-btn:disabled {
+      background-color:#9CA3AF;
+      color:#FFFFFF;
+      border-color:#9CA3AF;
+      opacity:1;
+      cursor:not-allowed;
     }
     .sub-btn:disabled {
       opacity:0.4;
@@ -176,8 +187,8 @@
     }
     .card.hidden { display:none; }
     .card.key-card {
-      border-color:var(--star-gold);
-      box-shadow:0 1px 5px rgba(180,83,9,0.14);
+      border-color:#8C3B3B;
+      box-shadow:0 1px 6px rgba(140,59,59,0.16);
     }
     .card-header {
       display:flex;
@@ -186,6 +197,31 @@
       gap:8px;
       padding-bottom:6px;
       border-bottom:1px solid var(--border-soft);
+    }
+    .card.key-card .card-header {
+      background-color:#8C3B3B;
+      margin:-12px -14px 0 -14px;
+      padding:8px 14px;
+      border-bottom:1px solid #7A2E2E;
+      border-radius:8px 8px 0 0;
+    }
+    .card.key-card .speaker-name {
+      color:#FFFFFF;
+    }
+    .card.key-card .round-pill {
+      background-color:rgba(255,255,255,0.18);
+      color:#FFFFFF;
+      border-color:rgba(255,255,255,0.35);
+    }
+    .card.key-card .stance-badge.badge-against {
+      background-color:#FFFFFF;
+      color:#6B1414;
+      border-color:#FFFFFF;
+    }
+    .card.key-card .stance-badge.badge-for {
+      background-color:#FFFFFF;
+      color:#14532D;
+      border-color:#FFFFFF;
     }
     .speaker-name {
       font-size:1.02rem;
@@ -380,7 +416,7 @@
           <button class="sub-btn" type="button" data-cat="3" onclick="selectCategory('3', this)">3. Corruption &amp; Foreign Influence</button>
           <button class="sub-btn" type="button" data-cat="4" onclick="selectCategory('4', this)">4. Voter Power &amp; Outcomes</button>
           <button class="sub-btn" type="button" data-cat="5" onclick="selectCategory('5', this)">5. Remedies &amp; Amendments</button>
-          <button class="sub-btn key-btn" type="button" id="key-filter-btn" aria-pressed="false" onclick="toggleKeyClips(this)">&#9733; Key Clips Only</button>
+          <button class="sub-btn key-btn" type="button" id="key-filter-btn" aria-pressed="false" onclick="toggleKeyClips(this)">Key Clips Only</button>
         </nav>
         <div class="clip-count" id="clip-count">Showing 10 of 31 clips</div>
       </div>
@@ -389,7 +425,7 @@
     <!-- All 31 cards in strict chronological order -->
     <main class="section-grid" id="cards-grid">
       <article class="card key-card" data-round="round1" data-category="1" data-key="true" data-start="189" data-end="327">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Franchesca Procaccini</span><div class="header-right"><span class="round-pill">Round 1</span><span class="stance-badge badge-against">YES</span></div></div>
+        <div class="card-header"><span class="speaker-name">Franchesca Procaccini</span><div class="header-right"><span class="round-pill">Round 1</span><span class="stance-badge badge-against">YES</span></div></div>
         <div class="meta-strip"><span class="cat-tag">Core Principle</span><div class="time-row"><strong>Start:</strong> 3:09 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 5:27 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 18 sec</div></div>
         <div class="card-body">
           <div class="media-box"><img src="Franchesca_Procaccini.jpg" alt="Franchesca Procaccini" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FP</div></div>
@@ -411,7 +447,7 @@
       </article>
 
       <article class="card key-card" data-round="round1" data-category="1" data-key="true" data-start="342" data-end="458">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Floyd Abrams</span><div class="header-right"><span class="round-pill">Round 1</span><span class="stance-badge badge-for">NO</span></div></div>
+        <div class="card-header"><span class="speaker-name">Floyd Abrams</span><div class="header-right"><span class="round-pill">Round 1</span><span class="stance-badge badge-for">NO</span></div></div>
         <div class="meta-strip"><span class="cat-tag">Core Principle</span><div class="time-row"><strong>Start:</strong> 5:42 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 7:38 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 56 sec</div></div>
         <div class="card-body">
           <div class="media-box"><img src="Floyd_Abrams.jpg" alt="Floyd Abrams" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FA</div></div>
@@ -444,7 +480,7 @@
       </article>
 
       <article class="card key-card" data-round="round1" data-category="3" data-key="true" data-start="605" data-end="718">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 1</span><span class="stance-badge badge-against">YES</span></div></div>
+        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 1</span><span class="stance-badge badge-against">YES</span></div></div>
         <div class="meta-strip"><span class="cat-tag">Corruption & Foreign Influence</span><div class="time-row"><strong>Start:</strong> 10:05 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 11:58 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 53 sec</div></div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
@@ -466,7 +502,7 @@
       </article>
 
       <article class="card key-card" data-round="round1" data-category="3" data-key="true" data-start="808" data-end="902">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Eric Wang</span><div class="header-right"><span class="round-pill">Round 1</span><span class="stance-badge badge-for">NO</span></div></div>
+        <div class="card-header"><span class="speaker-name">Eric Wang</span><div class="header-right"><span class="round-pill">Round 1</span><span class="stance-badge badge-for">NO</span></div></div>
         <div class="meta-strip"><span class="cat-tag">Corruption & Foreign Influence</span><div class="time-row"><strong>Start:</strong> 13:28 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 15:02 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 34 sec</div></div>
         <div class="card-body">
           <div class="media-box"><img src="Eric_Wang.jpg" alt="Eric Wang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">EW</div></div>
@@ -499,7 +535,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="4" data-key="true" data-start="1507" data-end="1589">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-against">YES</span></div></div>
+        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-against">YES</span></div></div>
         <div class="meta-strip"><span class="cat-tag">Voter Power & Outcomes</span><div class="time-row"><strong>Start:</strong> 25:07 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 26:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 22 sec</div></div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
@@ -521,7 +557,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="4" data-key="true" data-start="1656" data-end="1683">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Eric Wang</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-for">NO</span></div></div>
+        <div class="card-header"><span class="speaker-name">Eric Wang</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-for">NO</span></div></div>
         <div class="meta-strip"><span class="cat-tag">Voter Power & Outcomes</span><div class="time-row"><strong>Start:</strong> 27:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 28:03 &nbsp;|&nbsp; <strong>Length:</strong> 27 sec</div></div>
         <div class="card-body">
           <div class="media-box"><img src="Eric_Wang.jpg" alt="Eric Wang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">EW</div></div>
@@ -532,7 +568,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="2" data-key="true" data-start="1686" data-end="1775">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-against">YES</span></div></div>
+        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-against">YES</span></div></div>
         <div class="meta-strip"><span class="cat-tag">Transparency & Dark Money</span><div class="time-row"><strong>Start:</strong> 28:06 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 29:35 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 29 sec</div></div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
@@ -543,7 +579,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="2" data-key="true" data-start="1767" data-end="1829">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Eric Wang</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-for">NO</span></div></div>
+        <div class="card-header"><span class="speaker-name">Eric Wang</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-for">NO</span></div></div>
         <div class="meta-strip"><span class="cat-tag">Transparency & Dark Money</span><div class="time-row"><strong>Start:</strong> 29:27 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 30:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 2 sec</div></div>
         <div class="card-body">
           <div class="media-box"><img src="Eric_Wang.jpg" alt="Eric Wang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">EW</div></div>
@@ -620,7 +656,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="5" data-key="true" data-start="2124" data-end="2245">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Floyd Abrams</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-for">NO</span></div></div>
+        <div class="card-header"><span class="speaker-name">Floyd Abrams</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-for">NO</span></div></div>
         <div class="meta-strip"><span class="cat-tag">Remedies & Amendments</span><div class="time-row"><strong>Start:</strong> 35:24 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 37:25 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 1 sec</div></div>
         <div class="card-body">
           <div class="media-box"><img src="Floyd_Abrams.jpg" alt="Floyd Abrams" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FA</div></div>
@@ -631,7 +667,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="5" data-key="true" data-start="2245" data-end="2315">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Franchesca Procaccini</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-against">YES</span></div></div>
+        <div class="card-header"><span class="speaker-name">Franchesca Procaccini</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-against">YES</span></div></div>
         <div class="meta-strip"><span class="cat-tag">Remedies & Amendments</span><div class="time-row"><strong>Start:</strong> 37:25 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 38:35 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 10 sec</div></div>
         <div class="card-body">
           <div class="media-box"><img src="Franchesca_Procaccini.jpg" alt="Franchesca Procaccini" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">FP</div></div>
@@ -642,7 +678,7 @@
       </article>
 
       <article class="card key-card" data-round="round2" data-category="5" data-key="true" data-start="2316" data-end="2360">
-        <div class="card-header"><span class="speaker-name"><span class="star-icon" title="Must-Play Clip">&#9733;</span>Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-against">YES</span></div></div>
+        <div class="card-header"><span class="speaker-name">Ciara Torres-Spelliscy</span><div class="header-right"><span class="round-pill">Round 2</span><span class="stance-badge badge-against">YES</span></div></div>
         <div class="meta-strip"><span class="cat-tag">Remedies & Amendments</span><div class="time-row"><strong>Start:</strong> 38:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 39:20 &nbsp;|&nbsp; <strong>Length:</strong> 44 sec</div></div>
         <div class="card-body">
           <div class="media-box"><img src="Ciara_Torres-Spelliscy.jpg" alt="Ciara Torres-Spelliscy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="photo-fallback" style="display:none;">CT</div></div>
@@ -757,6 +793,8 @@
       let roundTotal = 0;
       let keyInSelection = 0;
 
+      const candidates = [];
+
       cards.forEach(card => {
         const r = card.dataset.round;
         const c = card.dataset.category;
@@ -771,9 +809,30 @@
           keyInSelection++;
         }
         const inKey = (!keyOnly || isKey);
-        const visible = inRound && inCat && inKey;
-        card.classList.toggle("hidden", !visible);
-        if (visible) shown++;
+        if (inRound && inCat && inKey) {
+          candidates.push(card);
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+
+      // Hide any card whose timestamps are completely inside another displayed card by the same speaker
+      candidates.forEach((card, i) => {
+        const sp = card.querySelector(".speaker-name").textContent.trim();
+        const s = Number(card.dataset.start);
+        const e = Number(card.dataset.end);
+        const dur = e - s;
+        const isNested = candidates.some((other, j) => {
+          if (i === j) return false;
+          const osp = other.querySelector(".speaker-name").textContent.trim();
+          if (osp !== sp) return false;
+          const os = Number(other.dataset.start);
+          const oe = Number(other.dataset.end);
+          const odur = oe - os;
+          return (os <= s && e <= oe && (odur > dur || (odur === dur && j < i)));
+        });
+        card.classList.toggle("hidden", isNested);
+        if (!isNested) shown++;
       });
 
       // Update sub-button labels with counts and disable empty categories
@@ -788,7 +847,8 @@
       });
       const keyBtn = document.getElementById("key-filter-btn");
       if (keyBtn) {
-        keyBtn.textContent = `★ Key Clips Only (${keyInSelection})`;
+        keyBtn.textContent = `Key Clips Only (${keyInSelection})`;
+        keyBtn.disabled = (!keyOnly && keyInSelection === 0);
       }
 
       const countEl = document.getElementById("clip-count");
