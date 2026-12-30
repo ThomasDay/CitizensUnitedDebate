@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debate Agenda Generator</title>
+  <style>
+    :root {
+      --bg-linen: #FAF0E6;
+      --bg-strip: #F6EDE2;
+      --card-bg: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --border: #27272A;
+      --border-soft: #D4CFC7;
+      --btn-tan: #EDE3D5;
+      --btn-tan-hover: #E2D5C3;
+      --btn-dark: #18181B;
+      --accent-green: #2E7D32;
+      --accent-green-soft: #EDF7EE;
+      --star-gold: #B45309;
+      --against-bg: #FDF2F2;
+      --against-text: #6B1414;
+      --against-border: #8B2626;
+      --for-bg: #EEF7EE;
+      --for-text: #14532D;
+      --for-border: #1E6B3A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-linen);
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      padding: 14px 18px 36px 18px;
+      min-height: 100vh;
+    }
+    .page-wrap {
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ===== TOP CONTROL BAR (Hidden in Projection Mode) ===== */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background-color: var(--bg-strip);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toolbar-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .source-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      color: var(--muted);
+    }
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      background-color: var(--btn-tan);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .tool-btn:hover { background-color: var(--btn-tan-hover); }
+    .tool-btn.primary {
+      background-color: var(--btn-dark);
+      color: #FFFFFF;
+      border-color: var(--btn-dark);
+    }
+    .tool-btn.primary:hover { background-color: #2D2D33; }
+    .tool-btn.green {
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+      border-color: #1E5A22;
+    }
+    .tool-btn.green:hover { background-color: #256628; }
+    .tool-btn.danger {
+      background-color: #FDF2F2;
+      color: #7A1C1C;
+      border-color: #8B2626;
+    }
+    .tool-btn.danger:hover { background-color: #FBE4E4; }
+
+    /* ===== BUILDER / EDITOR PANEL ===== */
+    .builder-panel {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .builder-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+    }
+    .builder-header h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .builder-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .title-input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .text-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 6px;
+      font-size: 0.90rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.14);
+    }
+    .text-input.title-big {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .num-input {
+      width: 82px;
+      padding: 7px 8px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      color: var(--ink);
+      text-align: right;
+    }
+    .num-input:focus {
+      outline: none;
+      border-color: var(--accent-green);
+    }
+
+    /* Card Reference Drawer */
+    .ref-drawer {
+      display: none;
+      background: var(--bg-strip);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .ref-drawer.open { display: block; }
+    .ref-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .ref-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .ref-chip:hover {
+      border-color: var(--border);
+      background: var(--btn-tan);
+    }
+    .ref-chip.is-key { border-left: 4px solid #8C3B3B; }
+    .ref-chip.is-qa { border-left: 4px solid #467AB0; }
+    .ref-chip-id { font-weight: 800; color: var(--ink); min-width: 34px; }
+    .ref-chip-sp { color: var(--muted); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ref-chip-len { font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+    /* Agenda Item Form Cards */
+    .editor-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .editor-item {
+      background: var(--bg-strip);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .editor-item.has-content {
+      border-color: var(--accent-green);
+      background: #FCF9F4;
+    }
+    .editor-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .editor-item-num {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .item-status-pill {
+      font-size: 0.70rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #E5E7EB;
+      color: #374151;
+    }
+    .editor-item.has-content .item-status-pill {
+      background: var(--accent-green-soft);
+      color: #14532D;
+      border: 1px solid #86EFAC;
+    }
+    .item-mini-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mini-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .mini-btn:hover:not(:disabled) { background: var(--btn-tan); border-color: var(--border); }
+    .mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .editor-grid-top {
+      display: grid;
+      grid-template-columns: 1.2fr 1.5fr;
+      gap: 10px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-validation {
+      font-size: 0.74rem;
+      min-height: 16px;
+      color: var(--muted);
+    }
+    .card-validation .bad-id {
+      color: #991B1B;
+      font-weight: 700;
+    }
+    .card-validation .ok-id {
+      color: #14532D;
+      font-weight: 700;
+    }
+    .url-inputs-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .url-input-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .url-row-fields {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 86px;
+      gap: 6px;
+      align-items: center;
+    }
+    @media (max-width: 980px) {
+      .editor-grid-top, .url-inputs-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .url-row-fields { grid-template-columns: 1fr; }
+      .num-input { width: 100%; }
+    }
+
+    /* ===== AGENDA DISPLAY / PROJECTION OUTPUT ===== */
+    .agenda-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-top: 6px;
+    }
+    .agenda-main-title {
+      text-align: center;
+      font-size: 2.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.18;
+      padding: 4px 10px;
+    }
+    .agenda-empty-msg {
+      text-align: center;
+      padding: 36px 20px;
+      background: #FFFFFF;
+      border: 1.5px dashed var(--border-soft);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .agenda-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+    .agenda-block:last-of-type {
+      border-bottom: none;
+    }
+    .agenda-item-banner-row {
+      display: grid;
+      grid-template-columns: 1fr 155px;
+      gap: 16px;
+      align-items: center;
+    }
+    .agenda-item-banner {
+      background: #FFFFFF;
+      border: 2px solid var(--accent-green);
+      border-radius: 8px;
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .agenda-item-subtotal {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .agenda-content-row {
+      display: grid;
+      grid-template-columns: 1fr 155px;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .time-box {
+      background: #FFFFFF;
+      border: 2px solid var(--accent-green);
+      border-radius: 8px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 3px;
+      min-height: 76px;
+    }
+    .time-box-main {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .time-box-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* URLs row inside Agenda */
+    .url-display-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .url-display-grid.single-url {
+      grid-template-columns: 1fr;
+    }
+    .url-card {
+      background: #FFFFFF;
+      border: 2px solid var(--accent-green);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    a.url-card:hover {
+      background-color: var(--accent-green-soft);
+      transform: translateY(-1px);
+    }
+    .url-card-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .url-card-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      word-break: break-all;
+      max-width: 100%;
+    }
+
+    /* Bottom Total Bar */
+    .total-row {
+      display: grid;
+      grid-template-columns: 1fr 155px;
+      gap: 16px;
+      align-items: center;
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 2.5px solid var(--border);
+    }
+    .total-label-box {
+      text-align: right;
+      padding-right: 6px;
+    }
+    .total-label-main {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .total-label-sub {
+      font-size: 0.80rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .total-time-box {
+      background: var(--btn-dark);
+      color: #FFFFFF;
+      border: 2px solid var(--btn-dark);
+      border-radius: 8px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
+    }
+    .total-time-box .time-box-main { color: #FFFFFF; font-size: 1.32rem; }
+    .total-time-box .time-box-sub { color: #D4D4D8; }
+
+    /* ===== EXACT VIDEO CARD STYLES FROM Video_Player_Sequential_v2_4.html ===== */
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .card.key-card {
+      border-color: #8C3B3B;
+      box-shadow: 0 1px 6px rgba(140,59,59,0.16);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .card.key-card .card-header {
+      background-color: #8C3B3B;
+      margin: -12px -14px 0 -14px;
+      padding: 8px 14px;
+      border-bottom: 1px solid #7A2E2E;
+      border-radius: 8px 8px 0 0;
+    }
+    .card.key-card .speaker-name { color: #FFFFFF; }
+    .card.key-card .round-pill {
+      background-color: rgba(255,255,255,0.18);
+      color: #FFFFFF;
+      border-color: rgba(255,255,255,0.35);
+    }
+    .card.key-card .stance-badge.badge-against {
+      background-color: #FFFFFF;
+      color: #6B1414;
+      border-color: #FFFFFF;
+    }
+    .card.key-card .stance-badge.badge-for {
+      background-color: #FFFFFF;
+      color: #14532D;
+      border-color: #FFFFFF;
+    }
+    .speaker-name {
+      font-size: 1.00rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .stance-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .badge-against {
+      background-color: var(--against-bg);
+      color: var(--against-text);
+      border: 1px solid var(--against-border);
+    }
+    .badge-for {
+      background-color: var(--for-bg);
+      color: var(--for-text);
+      border: 1px solid var(--for-border);
+    }
+    .badge-question {
+      background-color: #EEF2F7;
+      color: #1E3A5F;
+      border: 1px solid #3B5B84;
+    }
+    .card.audience-card {
+      border-color: #467AB0;
+      box-shadow: 0 1px 6px rgba(70,122,176,0.20);
+    }
+    .card.audience-card .card-header {
+      background-color: #B3D2F2;
+      margin: -12px -14px 0 -14px;
+      padding: 8px 14px;
+      border-bottom: 1px solid #7EA8D6;
+      border-radius: 8px 8px 0 0;
+    }
+    .card.audience-card .speaker-name { color: #0F2942; }
+    .card.audience-card .round-pill {
+      background-color: #FFFFFF;
+      color: #0F2942;
+      border-color: #7EA8D6;
+    }
+    .card.audience-card .stance-badge.badge-question {
+      background-color: #FFFFFF;
+      color: #0F2942;
+      border-color: #467AB0;
+    }
+    .card[data-round="qa"]:not(.audience-card):not(.key-card) {
+      border-color: #8FB6DC;
+      box-shadow: 0 1px 5px rgba(143,182,220,0.16);
+    }
+    .card[data-round="qa"]:not(.audience-card):not(.key-card) .card-header {
+      background-color: #E4F0FC;
+      margin: -12px -14px 0 -14px;
+      padding: 8px 14px;
+      border-bottom: 1px solid #C2DAF2;
+      border-radius: 8px 8px 0 0;
+    }
+    .card[data-round="qa"]:not(.audience-card):not(.key-card) .round-pill {
+      background-color: #FFFFFF;
+      color: #1E3A5F;
+      border-color: #B8D2EC;
+    }
+    .meta-strip {
+      background-color: var(--bg-strip);
+      border-left: 3px solid var(--ink);
+      padding: 6px 9px;
+      font-size: 0.74rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .round-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink);
+      background-color: var(--bg-strip);
+      border: 1px solid var(--border-soft);
+      padding: 3px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .cat-tag {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+    .time-row {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+    .card-body {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      flex: 1;
+      position: relative;
+      min-height: 1.85in;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .media-box {
+      width: 1.65in;
+      height: 1.85in;
+      flex: 0 0 1.65in;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      background-color: #E5DCD0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .photo-fallback {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .summary {
+      font-size: 0.78rem;
+      line-height: 1.36;
+      color: var(--ink);
+    }
+    .yt-slot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      background: #000000;
+      border-radius: 6px;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .yt-slot.visible { display: block; }
+    .yt-slot iframe { width: 100%; height: 100%; border: 0; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .btn-group { display: flex; align-items: center; gap: 6px; }
+    .btn-play {
+      background-color: var(--btn-dark);
+      color: #FFFFFF;
+      border: 1.5px solid var(--btn-dark);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-pause, .btn-yt {
+      background-color: var(--btn-tan);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .status-text {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ===== PROJECTION MODE ===== */
+    body.projection-mode .toolbar,
+    body.projection-mode .builder-panel {
+      display: none !important;
+    }
+    .exit-proj-btn {
+      display: none;
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 999;
+      background: rgba(24, 24, 27, 0.85);
+      color: #FFFFFF;
+      border: 1px solid #FFFFFF;
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
+    }
+    .exit-proj-btn:hover { opacity: 1; }
+    body.projection-mode .exit-proj-btn { display: inline-block; }
+
+    @media (max-width: 1220px) {
+      .section-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .agenda-item-banner-row,
+      .agenda-content-row,
+      .total-row {
+        grid-template-columns: 1fr;
+      }
+      .total-label-box { text-align: left; }
+      .section-grid { grid-template-columns: 1fr; }
+      .url-display-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .toolbar, .builder-panel, .exit-proj-btn { display: none !important; }
+      body { background: #FFFFFF; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <button class="exit-proj-btn" type="button" onclick="toggleProjectionMode(false)">Exit Projection (Esc)</button>
+
+  <div class="page-wrap">
+    <!-- Top Control Bar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <span class="toolbar-title">Debate Agenda Generator</span>
+        <span class="source-badge" id="source-status">Loaded 52 clips (embedded fallback)</span>
+      </div>
+      <div class="toolbar-actions">
+        <input type="file" id="player-file-input" accept=".html,.htm" style="display:none;" onchange="loadPlayerFile(event)" />
+        <button class="tool-btn" type="button" onclick="document.getElementById('player-file-input').click()" title="Load any updated Video_Player_Sequential HTML file">Load Player HTML</button>
+        <button class="tool-btn" type="button" onclick="toggleRefDrawer()">Card ID Reference</button>
+        <button class="tool-btn" type="button" onclick="saveAgendaJSON()">Save JSON</button>
+        <input type="file" id="json-file-input" accept=".json" style="display:none;" onchange="loadAgendaJSON(event)" />
+        <button class="tool-btn" type="button" onclick="document.getElementById('json-file-input').click()">Load JSON</button>
+        <button class="tool-btn green" type="button" onclick="exportStandaloneHTML()" title="Download a clean, GitHub-ready HTML agenda page">Export Agenda HTML</button>
+        <button class="tool-btn primary" type="button" onclick="toggleProjectionMode(true)">Projection View</button>
+        <button class="tool-btn danger" type="button" onclick="resetAll()">Clear All</button>
+      </div>
+    </div>
+
+    <!-- Builder / Editor Panel -->
+    <section class="builder-panel" aria-label="Agenda Builder">
+      <div class="builder-header">
+        <div>
+          <h2>Build Your Meeting Agenda (Up to 20 Items)</h2>
+          <div class="builder-hint">Enter a Debate Title and Agenda Item 1 below. Each time you fill in an item, the next blank item form appears automatically. Blank items never appear in the agenda.</div>
+        </div>
+      </div>
+
+      <div class="title-input-row">
+        <label class="field-label" for="debate-title-input">Debate Title</label>
+        <input type="text" id="debate-title-input" class="text-input title-big" placeholder="e.g., Has Citizens United Undermined Democracy?" oninput="onTitleChange(this.value)" />
+      </div>
+
+      <!-- Collapsible Card ID Reference -->
+      <div class="ref-drawer" id="ref-drawer">
+        <div class="ref-drawer-top">
+          <strong style="font-size:0.82rem;">Available Card IDs (click any chip to append to your last-focused Card IDs box)</strong>
+          <input type="text" id="ref-search" class="text-input" style="max-width:260px; padding:4px 8px; font-size:0.78rem;" placeholder="Filter by ID, speaker, or round..." oninput="renderRefDrawer()" />
+        </div>
+        <div class="ref-grid" id="ref-grid"></div>
+      </div>
+
+      <!-- Progressive Agenda Item Forms (1..20) -->
+      <div class="editor-items-list" id="editor-items-list"></div>
+    </section>
+
+    <!-- Live Agenda Output / Projection Stage -->
+    <main class="agenda-stage" id="agenda-stage" aria-label="Generated Agenda"></main>
+  </div>
+
+  <!-- Embedded Fallback Catalog from Video_Player_Sequential_v2_4.html -->
+  <script id="embedded-catalog" type="application/json">{"videoId": "OFi7TbZD3CI", "sourceFile": "Video_Player_Sequential_v2_4.html", "defaultTitle": "Has Citizens United Undermined Democracy?", "order": ["s1-1", "s4-1", "s1-2", "s2-2", "s2-1", "s3-1", "s3-2", "s3-3", "s4-2", "s4-3", "s4-4", "s1-3", "s4-5", "s2-3", "s2-4", "s4-6", "s2-5", "s2-6", "s2-7", "s2-8", "s3-4", "s1-4", "s1-5", "s1-6", "q1-0", "q1-1", "q1-2", "q1-3", "q1-4", "q1-5", "q2-0", "q2-1", "q2-2", "q3-0", "q3-1", "q3-2", "q4-0", "q4-1", "q5-0", "q5-1", "q5-2", "q5-3", "q6-0", "q6-1", "q6-2", "s1-7", "s4-7", "s4-8", "s1-8", "s2-9", "s3-5", "s1-9"], "cards": {"s1-1": {"id": "s1-1", "speaker": "Franchesca Procaccini", "round": "round1", "category": "1", "catLabel": "Core Principle", "stance": "YES", "isKey": true, "start": 189, "end": 327, "duration": 138, "html": "<article class=\"card key-card\" data-round=\"round1\" data-category=\"1\" data-key=\"true\" data-start=\"189\" data-end=\"327\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Franchesca Procaccini</span><div class=\"header-right\"><span class=\"round-pill\">Round 1</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Core Principle</span><div class=\"time-row\"><strong>Start:</strong> 3:09 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 5:27 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 18 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Franchesca_Procaccini.jpg\" alt=\"Franchesca Procaccini\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FP</div></div>\n          <p class=\"summary\">Citizens United opened the door to unlimited dark money, creating a collision between individual speech rights and equal political participation. When those twin pillars of liberal democracy conflict, democracy must take precedence—just as paper free-speech guarantees in North Korea and Russia mean nothing without real self-rule. By elevating unlimited spending above democratic equality, the ruling puts representative government at risk.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s1-1\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s1-1\" data-default-label=\"Play 3:09–5:27\" type=\"button\" onclick=\"handlePlayOrHide('s1-1', 189, 327)\">Play 3:09–5:27</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s1-1')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=189s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s1-1\">s1-1</span></div>\n      </article>"}, "s4-1": {"id": "s4-1", "speaker": "Franchesca Procaccini", "round": "round1", "category": "4", "catLabel": "Voter Power &amp; Outcomes", "stance": "YES", "isKey": true, "start": 240, "end": 255, "duration": 15, "html": "<article class=\"card key-card\" data-round=\"round1\" data-category=\"4\" data-key=\"true\" data-start=\"240\" data-end=\"255\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Franchesca Procaccini</span><div class=\"header-right\"><span class=\"round-pill\">Round 1</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Voter Power &amp; Outcomes</span><div class=\"time-row\"><strong>Start:</strong> 4:00 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 4:15 &nbsp;|&nbsp; <strong>Length:</strong> 15 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Franchesca_Procaccini.jpg\" alt=\"Franchesca Procaccini\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FP</div></div>\n          <p class=\"summary\">Unlimited money produces unequal political influence, crowding out the average citizen's voice in elections. It also grants mega-donors outsized access to elected officials, weakening the bond between voters and their representatives.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s4-1\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s4-1\" data-default-label=\"Play 4:00–4:15\" type=\"button\" onclick=\"handlePlayOrHide('s4-1', 240, 255)\">Play 4:00–4:15</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s4-1')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=240s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s4-1\">s4-1</span></div>\n      </article>"}, "s1-2": {"id": "s1-2", "speaker": "Floyd Abrams", "round": "round1", "category": "1", "catLabel": "Core Principle", "stance": "NO", "isKey": true, "start": 342, "end": 458, "duration": 116, "html": "<article class=\"card key-card\" data-round=\"round1\" data-category=\"1\" data-key=\"true\" data-start=\"342\" data-end=\"458\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Floyd Abrams</span><div class=\"header-right\"><span class=\"round-pill\">Round 1</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Core Principle</span><div class=\"time-row\"><strong>Start:</strong> 5:42 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 7:38 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 56 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Floyd_Abrams.jpg\" alt=\"Floyd Abrams\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FA</div></div>\n          <p class=\"summary\">The 2010 Citizens United case centered on a critical documentary about Hillary Clinton that federal law barred from airing on pay-per-view during her presidential run. No expression is more central to democracy than advocating for or against a presidential candidate, yet legislation passed in democracy's name deliberately stifled it.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s1-2\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s1-2\" data-default-label=\"Play 5:42–7:38\" type=\"button\" onclick=\"handlePlayOrHide('s1-2', 342, 458)\">Play 5:42–7:38</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s1-2')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=342s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s1-2\">s1-2</span></div>\n      </article>"}, "s2-2": {"id": "s2-2", "speaker": "Floyd Abrams", "round": "round1", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "NO", "isKey": true, "start": 458, "end": 527, "duration": 69, "html": "<article class=\"card key-card\" data-round=\"round1\" data-category=\"2\" data-key=\"true\" data-start=\"458\" data-end=\"527\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Floyd Abrams</span><div class=\"header-right\"><span class=\"round-pill\">Round 1</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 7:38 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 8:47 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 9 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Floyd_Abrams.jpg\" alt=\"Floyd Abrams\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FA</div></div>\n          <p class=\"summary\">Lawmakers designed the pre-2010 spending ban out of fear that big corporations would flood elections and drown out other voices. Looking back more than a decade after Citizens United, the feared wave of direct big-money corporate treasury speech never materialized and proved to be a myth.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s2-2\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s2-2\" data-default-label=\"Play 7:38–8:47\" type=\"button\" onclick=\"handlePlayOrHide('s2-2', 458, 527)\">Play 7:38–8:47</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s2-2')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=458s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s2-2\">s2-2</span></div>\n      </article>"}, "s2-1": {"id": "s2-1", "speaker": "Ciara Torres-Spelliscy", "round": "round1", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "YES", "isKey": true, "start": 551, "end": 631, "duration": 80, "html": "<article class=\"card key-card\" data-round=\"round1\" data-category=\"2\" data-key=\"true\" data-start=\"551\" data-end=\"631\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Ciara Torres-Spelliscy</span><div class=\"header-right\"><span class=\"round-pill\">Round 1</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 9:11 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 10:31 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 20 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Ciara_Torres-Spelliscy.jpg\" alt=\"Ciara Torres-Spelliscy\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">CT</div></div>\n          <p class=\"summary\">In his 2010 State of the Union, President Obama warned Citizens United reversed a century of law and would open floodgates for special interests and foreign corporations, while Justice Alito mouthed 'not true.' Although the opinion itself supported disclosure, many misread it as 100% deregulatory—resulting in over $2 billion in dark money spent in federal elections since 2010.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s2-1\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s2-1\" data-default-label=\"Play 9:11–10:31\" type=\"button\" onclick=\"handlePlayOrHide('s2-1', 551, 631)\">Play 9:11–10:31</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s2-1')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=551s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s2-1\">s2-1</span></div>\n      </article>"}, "s3-1": {"id": "s3-1", "speaker": "Ciara Torres-Spelliscy", "round": "round1", "category": "3", "catLabel": "Corruption &amp; Foreign Influence", "stance": "YES", "isKey": true, "start": 605, "end": 718, "duration": 113, "html": "<article class=\"card key-card\" data-round=\"round1\" data-category=\"3\" data-key=\"true\" data-start=\"605\" data-end=\"718\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Ciara Torres-Spelliscy</span><div class=\"header-right\"><span class=\"round-pill\">Round 1</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Corruption &amp; Foreign Influence</span><div class=\"time-row\"><strong>Start:</strong> 10:05 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 11:58 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 53 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Ciara_Torres-Spelliscy.jpg\" alt=\"Ciara Torres-Spelliscy\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">CT</div></div>\n          <p class=\"summary\">With over $2 billion in federal dark money since Citizens United and dead ends in FEC filings, researchers trace hidden spending through bankruptcy records—like for-profit college Corinthian funding Crossroads GPS—and criminal prosecutions. In Ohio's FirstEnergy scandal, a publicly traded utility paid roughly $60 million in bribes to House Speaker Larry Householder, with wiretaps showing conspirators citing Citizens United to justify hiding corporate money before Householder went to prison.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s3-1\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s3-1\" data-default-label=\"Play 10:05–11:58\" type=\"button\" onclick=\"handlePlayOrHide('s3-1', 605, 718)\">Play 10:05–11:58</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s3-1')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=605s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s3-1\">s3-1</span></div>\n      </article>"}, "s3-2": {"id": "s3-2", "speaker": "Ciara Torres-Spelliscy", "round": "round1", "category": "3", "catLabel": "Corruption &amp; Foreign Influence", "stance": "YES", "isKey": false, "start": 723, "end": 766, "duration": 43, "html": "<article class=\"card\" data-round=\"round1\" data-category=\"3\" data-key=\"false\" data-start=\"723\" data-end=\"766\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Ciara Torres-Spelliscy</span><div class=\"header-right\"><span class=\"round-pill\">Round 1</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Corruption &amp; Foreign Influence</span><div class=\"time-row\"><strong>Start:</strong> 12:03 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 12:46 &nbsp;|&nbsp; <strong>Length:</strong> 43 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Ciara_Torres-Spelliscy.jpg\" alt=\"Ciara Torres-Spelliscy\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">CT</div></div>\n          <p class=\"summary\">The criminal prosecution of rapper Pras Michel of the Fugees exposed how money stolen from a Malaysian sovereign wealth fund was routed through corporate structures and American straw donors into a U.S. entity supporting Obama's 2012 reelection. The scheme demonstrated that Obama's 2010 warning about foreign money even reached his own campaign.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s3-2\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s3-2\" data-default-label=\"Play 12:03–12:46\" type=\"button\" onclick=\"handlePlayOrHide('s3-2', 723, 766)\">Play 12:03–12:46</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s3-2')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=723s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s3-2\">s3-2</span></div>\n      </article>"}, "s3-3": {"id": "s3-3", "speaker": "Eric Wang", "round": "round1", "category": "3", "catLabel": "Corruption &amp; Foreign Influence", "stance": "NO", "isKey": true, "start": 808, "end": 902, "duration": 94, "html": "<article class=\"card key-card\" data-round=\"round1\" data-category=\"3\" data-key=\"true\" data-start=\"808\" data-end=\"902\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Round 1</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Corruption &amp; Foreign Influence</span><div class=\"time-row\"><strong>Start:</strong> 13:28 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 15:02 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 34 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Questions whether election spending is truly excessive by comparing the record $16.4 billion spent on the 2020 elections with the $17.3 billion spent on a single Super Bowl Sunday. Campaign spending outpaced inflation long before Citizens United—spiking in 2008 during the financial crisis, dipping in 2012 right after the ruling, and spiking again in 2020 amid the pandemic—because donors give more when the stakes feel highest.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s3-3\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s3-3\" data-default-label=\"Play 13:28–15:02\" type=\"button\" onclick=\"handlePlayOrHide('s3-3', 808, 902)\">Play 13:28–15:02</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s3-3')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=808s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s3-3\">s3-3</span></div>\n      </article>"}, "s4-2": {"id": "s4-2", "speaker": "Eric Wang", "round": "round1", "category": "4", "catLabel": "Voter Power &amp; Outcomes", "stance": "NO", "isKey": false, "start": 898, "end": 936, "duration": 38, "html": "<article class=\"card\" data-round=\"round1\" data-category=\"4\" data-key=\"false\" data-start=\"898\" data-end=\"936\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Round 1</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Voter Power &amp; Outcomes</span><div class=\"time-row\"><strong>Start:</strong> 14:58 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 15:36 &nbsp;|&nbsp; <strong>Length:</strong> 38 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Donald Trump's political rise undercuts the claim that unlimited campaign spending buys elections. In 2016, Hillary Clinton's campaign and allied Super PACs outspent Trump's side by a 2-to-1 margin—a spending advantage that continued in 2020 and 2024—yet voters still made the decisive call at the ballot box.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s4-2\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s4-2\" data-default-label=\"Play 14:58–15:36\" type=\"button\" onclick=\"handlePlayOrHide('s4-2', 898, 936)\">Play 14:58–15:36</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s4-2')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=898s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s4-2\">s4-2</span></div>\n      </article>"}, "s4-3": {"id": "s4-3", "speaker": "Eric Wang", "round": "round1", "category": "4", "catLabel": "Voter Power &amp; Outcomes", "stance": "NO", "isKey": true, "start": 936, "end": 972, "duration": 36, "html": "<article class=\"card key-card\" data-round=\"round1\" data-category=\"4\" data-key=\"true\" data-start=\"936\" data-end=\"972\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Round 1</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Voter Power &amp; Outcomes</span><div class=\"time-row\"><strong>Start:</strong> 15:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 16:12 &nbsp;|&nbsp; <strong>Length:</strong> 36 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Political polarization is driven primarily by small-dollar donors rather than corporate Super PACs unleashed by Citizens United. Cites NYU election law scholar Richard Pildes's finding that small donors give disproportionately to ideologically extreme candidates and that the most extreme incumbents raise dramatically more from small donors than moderate incumbents do.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s4-3\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s4-3\" data-default-label=\"Play 15:36–16:12\" type=\"button\" onclick=\"handlePlayOrHide('s4-3', 936, 972)\">Play 15:36–16:12</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s4-3')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=936s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s4-3\">s4-3</span></div>\n      </article>"}, "s4-4": {"id": "s4-4", "speaker": "Ciara Torres-Spelliscy", "round": "round2", "category": "4", "catLabel": "Voter Power &amp; Outcomes", "stance": "YES", "isKey": true, "start": 1507, "end": 1589, "duration": 82, "html": "<article class=\"card key-card\" data-round=\"round2\" data-category=\"4\" data-key=\"true\" data-start=\"1507\" data-end=\"1589\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Ciara Torres-Spelliscy</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Voter Power &amp; Outcomes</span><div class=\"time-row\"><strong>Start:</strong> 25:07 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 26:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 22 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Ciara_Torres-Spelliscy.jpg\" alt=\"Ciara Torres-Spelliscy\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">CT</div></div>\n          <p class=\"summary\">In the 2020 presidential election, direct Citizens United-style corporate spending reached $100 million—separate from corporate PACs. Contrasted with the average American's median income of roughly $31,000 a year, that scale of corporate and billionaire spending demoralizes ordinary voters and convinces them the system is rigged.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s4-4\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s4-4\" data-default-label=\"Play 25:07–26:29\" type=\"button\" onclick=\"handlePlayOrHide('s4-4', 1507, 1589)\">Play 25:07–26:29</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s4-4')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1507s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s4-4\">s4-4</span></div>\n      </article>"}, "s1-3": {"id": "s1-3", "speaker": "Floyd Abrams", "round": "round2", "category": "1", "catLabel": "Core Principle", "stance": "NO", "isKey": false, "start": 1589, "end": 1656, "duration": 67, "html": "<article class=\"card\" data-round=\"round2\" data-category=\"1\" data-key=\"false\" data-start=\"1589\" data-end=\"1656\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Floyd Abrams</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Core Principle</span><div class=\"time-row\"><strong>Start:</strong> 26:29 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 27:36 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 7 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Floyd_Abrams.jpg\" alt=\"Floyd Abrams\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FA</div></div>\n          <p class=\"summary\">Contends there was no massive post-Citizens United surge in corporate spending, noting that national campaigns inherently require vast sums that both parties raise from wealthy and working-class donors alike. Regardless of how campaigns are funded, suppressing political speech can never be the constitutional remedy under the First Amendment.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s1-3\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s1-3\" data-default-label=\"Play 26:29–27:36\" type=\"button\" onclick=\"handlePlayOrHide('s1-3', 1589, 1656)\">Play 26:29–27:36</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s1-3')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1589s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s1-3\">s1-3</span></div>\n      </article>"}, "s4-5": {"id": "s4-5", "speaker": "Eric Wang", "round": "round2", "category": "4", "catLabel": "Voter Power &amp; Outcomes", "stance": "NO", "isKey": true, "start": 1656, "end": 1683, "duration": 27, "html": "<article class=\"card key-card\" data-round=\"round2\" data-category=\"4\" data-key=\"true\" data-start=\"1656\" data-end=\"1683\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Voter Power &amp; Outcomes</span><div class=\"time-row\"><strong>Start:</strong> 27:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 28:03 &nbsp;|&nbsp; <strong>Length:</strong> 27 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Places the $100 million in direct corporate spending during the 2020 election into broader statistical perspective. Against total 2020 federal election spending, that $100 million accounted for just 0.6% (six-tenths of 1%)—a drop in the bucket.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s4-5\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s4-5\" data-default-label=\"Play 27:36–28:03\" type=\"button\" onclick=\"handlePlayOrHide('s4-5', 1656, 1683)\">Play 27:36–28:03</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s4-5')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1656s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s4-5\">s4-5</span></div>\n      </article>"}, "s2-3": {"id": "s2-3", "speaker": "Ciara Torres-Spelliscy", "round": "round2", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "YES", "isKey": true, "start": 1686, "end": 1775, "duration": 89, "html": "<article class=\"card key-card\" data-round=\"round2\" data-category=\"2\" data-key=\"true\" data-start=\"1686\" data-end=\"1775\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Ciara Torres-Spelliscy</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 28:06 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 29:35 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 29 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Ciara_Torres-Spelliscy.jpg\" alt=\"Ciara Torres-Spelliscy\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">CT</div></div>\n          <p class=\"summary\">Adds that $1 billion in dark money—routed through 501(c)(4) social welfare nonprofits and 501(c)(6) trade associations—flowed into the 2020 election with no public donor trail. Because an under-enforcing FEC interacts poorly with tax law, outside groups can legally report $1 million in election spending alongside zero disclosed donors.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s2-3\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s2-3\" data-default-label=\"Play 28:06–29:35\" type=\"button\" onclick=\"handlePlayOrHide('s2-3', 1686, 1775)\">Play 28:06–29:35</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s2-3')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1686s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s2-3\">s2-3</span></div>\n      </article>"}, "s2-4": {"id": "s2-4", "speaker": "Eric Wang", "round": "round2", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "NO", "isKey": true, "start": 1767, "end": 1829, "duration": 62, "html": "<article class=\"card key-card\" data-round=\"round2\" data-category=\"2\" data-key=\"true\" data-start=\"1767\" data-end=\"1829\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 29:27 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 30:29 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 2 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Notes that $1 billion in dark money is a small fraction of the $16.4 billion spent in 2020, and in the 14 years since Citizens United, dark money has never exceeded 5% of total federal election spending. Major advocacy groups on both sides—including NARAL, National Right to Life, Everytown, and the NRA—rely on these nonprofits so citizens can support issue advocacy without being outed.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s2-4\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s2-4\" data-default-label=\"Play 29:27–30:29\" type=\"button\" onclick=\"handlePlayOrHide('s2-4', 1767, 1829)\">Play 29:27–30:29</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s2-4')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1767s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s2-4\">s2-4</span></div>\n      </article>"}, "s4-6": {"id": "s4-6", "speaker": "Franchesca Procaccini", "round": "round2", "category": "4", "catLabel": "Voter Power &amp; Outcomes", "stance": "YES", "isKey": false, "start": 1839, "end": 1872, "duration": 33, "html": "<article class=\"card\" data-round=\"round2\" data-category=\"4\" data-key=\"false\" data-start=\"1839\" data-end=\"1872\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Franchesca Procaccini</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Voter Power &amp; Outcomes</span><div class=\"time-row\"><strong>Start:</strong> 30:39 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 31:12 &nbsp;|&nbsp; <strong>Length:</strong> 33 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Franchesca_Procaccini.jpg\" alt=\"Franchesca Procaccini\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FP</div></div>\n          <p class=\"summary\">An election can suffer from multiple threats simultaneously—both dark money and massive disclosed spending can undermine democracy at the same time. Even when money does not single-handedly flip an election result, it still produces corrosive harms in access, agenda-setting, and voter alienation.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s4-6\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s4-6\" data-default-label=\"Play 30:39–31:12\" type=\"button\" onclick=\"handlePlayOrHide('s4-6', 1839, 1872)\">Play 30:39–31:12</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s4-6')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1839s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s4-6\">s4-6</span></div>\n      </article>"}, "s2-5": {"id": "s2-5", "speaker": "Franchesca Procaccini", "round": "round2", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "YES", "isKey": false, "start": 1872, "end": 1924, "duration": 52, "html": "<article class=\"card\" data-round=\"round2\" data-category=\"2\" data-key=\"false\" data-start=\"1872\" data-end=\"1924\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Franchesca Procaccini</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 31:12 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 32:04 &nbsp;|&nbsp; <strong>Length:</strong> 52 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Franchesca_Procaccini.jpg\" alt=\"Franchesca Procaccini\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FP</div></div>\n          <p class=\"summary\">Draws a sharp line between speech regulation and speech suppression, noting that the pre-Citizens United rule never banned the Hillary documentary from being made or shown—only limited when, where, and with what corporate funds it could air. Reasonable, neutral guardrails do not halt public political dialogue.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s2-5\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s2-5\" data-default-label=\"Play 31:12–32:04\" type=\"button\" onclick=\"handlePlayOrHide('s2-5', 1872, 1924)\">Play 31:12–32:04</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s2-5')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1872s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s2-5\">s2-5</span></div>\n      </article>"}, "s2-6": {"id": "s2-6", "speaker": "Eric Wang", "round": "round2", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "NO", "isKey": false, "start": 1924, "end": 1977, "duration": 53, "html": "<article class=\"card\" data-round=\"round2\" data-category=\"2\" data-key=\"false\" data-start=\"1924\" data-end=\"1977\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 32:04 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 32:57 &nbsp;|&nbsp; <strong>Length:</strong> 53 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Mandatory donor disclosure operates in practice as speech suppression on contentious issues like abortion. Donors routinely cite fear of public threats, harassment, or retaliation from powerful incumbent officials as their number-one reason for seeking anonymity.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s2-6\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s2-6\" data-default-label=\"Play 32:04–32:57\" type=\"button\" onclick=\"handlePlayOrHide('s2-6', 1924, 1977)\">Play 32:04–32:57</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s2-6')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1924s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s2-6\">s2-6</span></div>\n      </article>"}, "s2-7": {"id": "s2-7", "speaker": "Ciara Torres-Spelliscy", "round": "round2", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "YES", "isKey": false, "start": 1977, "end": 2026, "duration": 49, "html": "<article class=\"card\" data-round=\"round2\" data-category=\"2\" data-key=\"false\" data-start=\"1977\" data-end=\"2026\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Ciara Torres-Spelliscy</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 32:57 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 33:46 &nbsp;|&nbsp; <strong>Length:</strong> 49 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Ciara_Torres-Spelliscy.jpg\" alt=\"Ciara Torres-Spelliscy\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">CT</div></div>\n          <p class=\"summary\">Buckley v. Valeo already provides a legal exemption from donor disclosure for groups that can demonstrate a genuine risk of harassment. In Citizens United, the Supreme Court rejected the group's harassment claim 8–1, affirming voters' compelling informational interest in knowing who funds political ads.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s2-7\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s2-7\" data-default-label=\"Play 32:57–33:46\" type=\"button\" onclick=\"handlePlayOrHide('s2-7', 1977, 2026)\">Play 32:57–33:46</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s2-7')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=1977s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s2-7\">s2-7</span></div>\n      </article>"}, "s2-8": {"id": "s2-8", "speaker": "Floyd Abrams", "round": "round2", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "NO", "isKey": false, "start": 2023, "end": 2055, "duration": 32, "html": "<article class=\"card\" data-round=\"round2\" data-category=\"2\" data-key=\"false\" data-start=\"2023\" data-end=\"2055\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Floyd Abrams</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 33:43 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 34:15 &nbsp;|&nbsp; <strong>Length:</strong> 32 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Floyd_Abrams.jpg\" alt=\"Floyd Abrams\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FA</div></div>\n          <p class=\"summary\">Agrees that voters are better served by knowing who is speaking and how much they pay, emphasizing that robust public disclosure is fully consistent with Citizens United. Clarifies that the 2010 ruling protected political speech rather than mandating donor secrecy.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s2-8\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s2-8\" data-default-label=\"Play 33:43–34:15\" type=\"button\" onclick=\"handlePlayOrHide('s2-8', 2023, 2055)\">Play 33:43–34:15</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s2-8')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2023s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s2-8\">s2-8</span></div>\n      </article>"}, "s3-4": {"id": "s3-4", "speaker": "Eric Wang", "round": "round2", "category": "3", "catLabel": "Corruption &amp; Foreign Influence", "stance": "NO", "isKey": false, "start": 2055, "end": 2122, "duration": 67, "html": "<article class=\"card\" data-round=\"round2\" data-category=\"3\" data-key=\"false\" data-start=\"2055\" data-end=\"2122\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Corruption &amp; Foreign Influence</span><div class=\"time-row\"><strong>Start:</strong> 34:15 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 35:22 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 7 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Parts ways with Abrams on transparency, arguing that knowledge of who spent money—not the spending itself—enables corruption by handing elected officials ready-made 'friends and enemies' lists. Cites Yale scholars Bruce Ackerman and Ian Ayres's proposal for mandatory donor anonymity to sever contributions from official favors.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s3-4\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s3-4\" data-default-label=\"Play 34:15–35:22\" type=\"button\" onclick=\"handlePlayOrHide('s3-4', 2055, 2122)\">Play 34:15–35:22</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s3-4')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2055s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s3-4\">s3-4</span></div>\n      </article>"}, "s1-4": {"id": "s1-4", "speaker": "Floyd Abrams", "round": "round2", "category": "5", "catLabel": "Remedies &amp; Amendments", "stance": "NO", "isKey": true, "start": 2124, "end": 2245, "duration": 121, "html": "<article class=\"card key-card\" data-round=\"round2\" data-category=\"5\" data-key=\"true\" data-start=\"2124\" data-end=\"2245\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Floyd Abrams</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Remedies &amp; Amendments</span><div class=\"time-row\"><strong>Start:</strong> 35:24 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 37:25 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 1 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Floyd_Abrams.jpg\" alt=\"Floyd Abrams\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FA</div></div>\n          <p class=\"summary\">Opposes amending the Constitution to overturn Citizens United because such an amendment rests on distrust of speech and invites lawmakers to suppress expression. While libel and other narrow statutes address specific harms, American liberty depends on the premise that limiting speech causes far greater damage than speech itself.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s1-4\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s1-4\" data-default-label=\"Play 35:24–37:25\" type=\"button\" onclick=\"handlePlayOrHide('s1-4', 2124, 2245)\">Play 35:24–37:25</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s1-4')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2124s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s1-4\">s1-4</span></div>\n      </article>"}, "s1-5": {"id": "s1-5", "speaker": "Franchesca Procaccini", "round": "round2", "category": "5", "catLabel": "Remedies &amp; Amendments", "stance": "YES", "isKey": true, "start": 2245, "end": 2315, "duration": 70, "html": "<article class=\"card key-card\" data-round=\"round2\" data-category=\"5\" data-key=\"true\" data-start=\"2245\" data-end=\"2315\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Franchesca Procaccini</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Remedies &amp; Amendments</span><div class=\"time-row\"><strong>Start:</strong> 37:25 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 38:35 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 10 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Franchesca_Procaccini.jpg\" alt=\"Franchesca Procaccini\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FP</div></div>\n          <p class=\"summary\">Supports Senator Jeanne Shaheen's proposed constitutional amendment to roll back the strict scrutiny Citizens United imposed on campaign finance regulations. Cautions, however, that constitutional text alone is insufficient—sustaining democracy also requires shifting America's free-speech, political, and judicial culture.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s1-5\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s1-5\" data-default-label=\"Play 37:25–38:35\" type=\"button\" onclick=\"handlePlayOrHide('s1-5', 2245, 2315)\">Play 37:25–38:35</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s1-5')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2245s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s1-5\">s1-5</span></div>\n      </article>"}, "s1-6": {"id": "s1-6", "speaker": "Ciara Torres-Spelliscy", "round": "round2", "category": "5", "catLabel": "Remedies &amp; Amendments", "stance": "YES", "isKey": true, "start": 2316, "end": 2360, "duration": 44, "html": "<article class=\"card key-card\" data-round=\"round2\" data-category=\"5\" data-key=\"true\" data-start=\"2316\" data-end=\"2360\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Ciara Torres-Spelliscy</span><div class=\"header-right\"><span class=\"round-pill\">Round 2</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Remedies &amp; Amendments</span><div class=\"time-row\"><strong>Start:</strong> 38:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 39:20 &nbsp;|&nbsp; <strong>Length:</strong> 44 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Ciara_Torres-Spelliscy.jpg\" alt=\"Ciara Torres-Spelliscy\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">CT</div></div>\n          <p class=\"summary\">Any constitutional amendment must overturn both Citizens United and Buckley v. Valeo so Congress can enact campaign expenditure limits similar to other thriving democracies. Notes growing grassroots momentum, with roughly 17 states already signaling support for an amendment.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s1-6\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s1-6\" data-default-label=\"Play 38:36–39:20\" type=\"button\" onclick=\"handlePlayOrHide('s1-6', 2316, 2360)\">Play 38:36–39:20</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s1-6')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2316s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s1-6\">s1-6</span></div>\n      </article>"}, "q1-0": {"id": "q1-0", "speaker": "Audience", "round": "qa", "category": "4", "catLabel": "Voter Power &amp; Outcomes", "stance": "QUESTION", "isKey": false, "start": 2362, "end": 2420, "duration": 58, "html": "<article class=\"card audience-card\" data-round=\"qa\" data-category=\"4\" data-key=\"false\" data-start=\"2362\" data-end=\"2420\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Audience</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-question\">QUESTION</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Voter Power &amp; Outcomes</span><div class=\"time-row\"><strong>Start:</strong> 39:22 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 40:20 &nbsp;|&nbsp; <strong>Length:</strong> 58 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Audience.jpg\" alt=\"Audience\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">AQ</div></div>\n          <p class=\"summary\">Challenges Eric Wang's $17.3 billion Super Bowl spending analogy, asking whether fans would still watch or view the game as fair if unknown outside groups spent unlimited money to influence the outcome. Connects the public perception of fairness directly to democratic legitimacy, contrasting it with authoritarian systems like North Korea and Russia.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q1-0\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q1-0\" data-default-label=\"Play 39:22–40:20\" type=\"button\" onclick=\"handlePlayOrHide('q1-0', 2362, 2420)\">Play 39:22–40:20</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q1-0')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2362s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q1-0\">q1-0</span></div>\n      </article>"}, "q1-1": {"id": "q1-1", "speaker": "Eric Wang", "round": "qa", "category": "4", "catLabel": "Voter Power &amp; Outcomes", "stance": "NO", "isKey": false, "start": 2420, "end": 2447, "duration": 27, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"4\" data-key=\"false\" data-start=\"2420\" data-end=\"2447\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Voter Power &amp; Outcomes</span><div class=\"time-row\"><strong>Start:</strong> 40:20 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 40:47 &nbsp;|&nbsp; <strong>Length:</strong> 27 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Rejects the Super Bowl analogy because spending does not decide either a football game or an election unless someone is literally paying players to rig the outcome. Maintains that elections remain one person, one vote—noting that even Mike Bloomberg spending $1 billion of his own money still only gets a single vote.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q1-1\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q1-1\" data-default-label=\"Play 40:20–40:47\" type=\"button\" onclick=\"handlePlayOrHide('q1-1', 2420, 2447)\">Play 40:20–40:47</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q1-1')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2420s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q1-1\">q1-1</span></div>\n      </article>"}, "q1-2": {"id": "q1-2", "speaker": "Franchesca Procaccini", "round": "qa", "category": "4", "catLabel": "Voter Power &amp; Outcomes", "stance": "YES", "isKey": false, "start": 2447, "end": 2503, "duration": 56, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"4\" data-key=\"false\" data-start=\"2447\" data-end=\"2503\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Franchesca Procaccini</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Voter Power &amp; Outcomes</span><div class=\"time-row\"><strong>Start:</strong> 40:47 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 41:43 &nbsp;|&nbsp; <strong>Length:</strong> 56 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Franchesca_Procaccini.jpg\" alt=\"Franchesca Procaccini\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FP</div></div>\n          <p class=\"summary\">Agrees that eroding public faith in electoral fairness is deeply harmful and adds that the flood of money makes it nearly impossible for ordinary citizens to run for office. Argues that democracy requires not only one person, one vote, but the practical ability to seek office—and shrinking the viable candidate pool to wealthy insiders shifts democracy toward oligarchy.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q1-2\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q1-2\" data-default-label=\"Play 40:47–41:43\" type=\"button\" onclick=\"handlePlayOrHide('q1-2', 2447, 2503)\">Play 40:47–41:43</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q1-2')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2447s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q1-2\">q1-2</span></div>\n      </article>"}, "q1-3": {"id": "q1-3", "speaker": "Eric Wang", "round": "qa", "category": "4", "catLabel": "Voter Power &amp; Outcomes", "stance": "NO", "isKey": false, "start": 2503, "end": 2544, "duration": 41, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"4\" data-key=\"false\" data-start=\"2503\" data-end=\"2544\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Voter Power &amp; Outcomes</span><div class=\"time-row\"><strong>Start:</strong> 41:43 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 42:24 &nbsp;|&nbsp; <strong>Length:</strong> 41 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Counters the loss-of-faith premise with participation data: in the 14 years since Citizens United, voter turnout has actually increased, hitting a record 67% turnout rate in 2020. Reiterates that both campaign spending and turnout rise when voters believe the stakes are high, rather than spending causing disengagement.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q1-3\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q1-3\" data-default-label=\"Play 41:43–42:24\" type=\"button\" onclick=\"handlePlayOrHide('q1-3', 2503, 2544)\">Play 41:43–42:24</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q1-3')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2503s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q1-3\">q1-3</span></div>\n      </article>"}, "q1-4": {"id": "q1-4", "speaker": "Floyd Abrams", "round": "qa", "category": "1", "catLabel": "Core Principle", "stance": "NO", "isKey": false, "start": 2544, "end": 2636, "duration": 92, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"1\" data-key=\"false\" data-start=\"2544\" data-end=\"2636\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Floyd Abrams</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Core Principle</span><div class=\"time-row\"><strong>Start:</strong> 42:24 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 43:56 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 32 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Floyd_Abrams.jpg\" alt=\"Floyd Abrams\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FA</div></div>\n          <p class=\"summary\">Concedes that wealthy people enjoy greater access and influence, and suggests criminal enforcement or tax reforms—such as curbing inherited wealth—as legitimate ways to pursue a more egalitarian society. Insists, however, that economic inequality should not lead to restricting America's uniquely broad First Amendment speech protections.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q1-4\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q1-4\" data-default-label=\"Play 42:24–43:56\" type=\"button\" onclick=\"handlePlayOrHide('q1-4', 2544, 2636)\">Play 42:24–43:56</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q1-4')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2544s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q1-4\">q1-4</span></div>\n      </article>"}, "q1-5": {"id": "q1-5", "speaker": "Franchesca Procaccini", "round": "qa", "category": "1", "catLabel": "Core Principle", "stance": "YES", "isKey": false, "start": 2636, "end": 2658, "duration": 22, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"1\" data-key=\"false\" data-start=\"2636\" data-end=\"2658\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Franchesca Procaccini</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Core Principle</span><div class=\"time-row\"><strong>Start:</strong> 43:56 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 44:18 &nbsp;|&nbsp; <strong>Length:</strong> 22 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Franchesca_Procaccini.jpg\" alt=\"Franchesca Procaccini\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FP</div></div>\n          <p class=\"summary\">Replies that while 'Justice Floyd' might uphold criminal or tax regulations aimed at curbing political inequality, she is skeptical the current Supreme Court would. Warns that precedents flowing from Citizens United make it far harder for such regulatory guardrails to survive First Amendment scrutiny.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q1-5\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q1-5\" data-default-label=\"Play 43:56–44:18\" type=\"button\" onclick=\"handlePlayOrHide('q1-5', 2636, 2658)\">Play 43:56–44:18</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q1-5')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2636s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q1-5\">q1-5</span></div>\n      </article>"}, "q2-0": {"id": "q2-0", "speaker": "Audience", "round": "qa", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "QUESTION", "isKey": false, "start": 2660, "end": 2701, "duration": 41, "html": "<article class=\"card audience-card\" data-round=\"qa\" data-category=\"2\" data-key=\"false\" data-start=\"2660\" data-end=\"2701\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Audience</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-question\">QUESTION</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 44:20 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 45:01 &nbsp;|&nbsp; <strong>Length:</strong> 41 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Audience.jpg\" alt=\"Audience\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">AQ</div></div>\n          <p class=\"summary\">Points out that Citizens United framed corporations as associations of people, yet shareholders have no say over—and often no visibility into—corporate political contributions that may conflict with their own views. Asks the 'No' side whether it supports stronger disclosure to shareholders and giving them the ability to limit corporate political spending.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q2-0\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q2-0\" data-default-label=\"Play 44:20–45:01\" type=\"button\" onclick=\"handlePlayOrHide('q2-0', 2660, 2701)\">Play 44:20–45:01</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q2-0')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2660s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q2-0\">q2-0</span></div>\n      </article>"}, "q2-1": {"id": "q2-1", "speaker": "Eric Wang", "round": "qa", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "NO", "isKey": false, "start": 2701, "end": 2768, "duration": 67, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"2\" data-key=\"false\" data-start=\"2701\" data-end=\"2768\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 45:01 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 46:08 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 7 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Explains that corporate contributions to PACs and to candidates (permitted in more than half of U.S. states) are already disclosed by law, leaving only 501(c) 'dark/gray money' and trade groups like the Business Roundtable and Chamber of Commerce. Notes those groups must operate primarily for non-political purposes and argues that corporate disclosure to them should remain voluntary.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q2-1\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q2-1\" data-default-label=\"Play 45:01–46:08\" type=\"button\" onclick=\"handlePlayOrHide('q2-1', 2701, 2768)\">Play 45:01–46:08</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q2-1')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2701s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q2-1\">q2-1</span></div>\n      </article>"}, "q2-2": {"id": "q2-2", "speaker": "Ciara Torres-Spelliscy", "round": "qa", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "YES", "isKey": false, "start": 2768, "end": 2857, "duration": 89, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"2\" data-key=\"false\" data-start=\"2768\" data-end=\"2857\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Ciara Torres-Spelliscy</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 46:08 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 47:37 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 29 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Ciara_Torres-Spelliscy.jpg\" alt=\"Ciara Torres-Spelliscy\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">CT</div></div>\n          <p class=\"summary\">Highlights a decade-long push for an SEC rule requiring disclosure of corporate political spending to shareholders, which was blocked by a federal budget rider added by Senator Mitch McConnell. Notes that McCain-Feingold (BCRA) targeted broadcast ads via the FCC, leaving online political ads on Facebook and Twitter in an unregulated disclosure loophole.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q2-2\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q2-2\" data-default-label=\"Play 46:08–47:37\" type=\"button\" onclick=\"handlePlayOrHide('q2-2', 2768, 2857)\">Play 46:08–47:37</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q2-2')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2768s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q2-2\">q2-2</span></div>\n      </article>"}, "q3-0": {"id": "q3-0", "speaker": "Audience", "round": "qa", "category": "3", "catLabel": "Corruption &amp; Foreign Influence", "stance": "QUESTION", "isKey": false, "start": 2859, "end": 2885, "duration": 26, "html": "<article class=\"card audience-card\" data-round=\"qa\" data-category=\"3\" data-key=\"false\" data-start=\"2859\" data-end=\"2885\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Audience</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-question\">QUESTION</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Corruption &amp; Foreign Influence</span><div class=\"time-row\"><strong>Start:</strong> 47:39 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 48:05 &nbsp;|&nbsp; <strong>Length:</strong> 26 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Audience.jpg\" alt=\"Audience\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">AQ</div></div>\n          <p class=\"summary\">Recalls President Obama's 2010 State of the Union warning about foreign corporations spending money in American elections. Asks to what extent foreign corporate spending has actually occurred since Citizens United and how U.S. elections can be defended against foreign influence.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q3-0\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q3-0\" data-default-label=\"Play 47:39–48:05\" type=\"button\" onclick=\"handlePlayOrHide('q3-0', 2859, 2885)\">Play 47:39–48:05</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q3-0')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2859s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q3-0\">q3-0</span></div>\n      </article>"}, "q3-1": {"id": "q3-1", "speaker": "Floyd Abrams", "round": "qa", "category": "3", "catLabel": "Corruption &amp; Foreign Influence", "stance": "NO", "isKey": false, "start": 2885, "end": 2965, "duration": 80, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"3\" data-key=\"false\" data-start=\"2885\" data-end=\"2965\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Floyd Abrams</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Corruption &amp; Foreign Influence</span><div class=\"time-row\"><strong>Start:</strong> 48:05 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 49:25 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 20 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Floyd_Abrams.jpg\" alt=\"Floyd Abrams\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FA</div></div>\n          <p class=\"summary\">Emphasizes that foreign corporate spending was already illegal when President Obama spoke in 2010 and remains strictly illegal today, though he shares skepticism about whether enforcement is rigorous enough. Calls for stronger law enforcement and functioning agencies like the FEC and FCC rather than abandoning First Amendment protections.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q3-1\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q3-1\" data-default-label=\"Play 48:05–49:25\" type=\"button\" onclick=\"handlePlayOrHide('q3-1', 2885, 2965)\">Play 48:05–49:25</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q3-1')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2885s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q3-1\">q3-1</span></div>\n      </article>"}, "q3-2": {"id": "q3-2", "speaker": "Ciara Torres-Spelliscy", "round": "qa", "category": "3", "catLabel": "Corruption &amp; Foreign Influence", "stance": "YES", "isKey": false, "start": 2965, "end": 3039, "duration": 74, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"3\" data-key=\"false\" data-start=\"2965\" data-end=\"3039\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Ciara Torres-Spelliscy</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Corruption &amp; Foreign Influence</span><div class=\"time-row\"><strong>Start:</strong> 49:25 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 50:39 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 14 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Ciara_Torres-Spelliscy.jpg\" alt=\"Ciara Torres-Spelliscy\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">CT</div></div>\n          <p class=\"summary\">Notes that while foreign individuals are banned from spending in U.S. elections, the FEC has failed to issue a clear rule defining what makes a corporation 'foreign' and has been sued repeatedly for non-enforcement. Cites a Los Angeles election where a foreign pornographer spent illegally—the FEC did nothing while California regulators issued a fine.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q3-2\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q3-2\" data-default-label=\"Play 49:25–50:39\" type=\"button\" onclick=\"handlePlayOrHide('q3-2', 2965, 3039)\">Play 49:25–50:39</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q3-2')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=2965s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q3-2\">q3-2</span></div>\n      </article>"}, "q4-0": {"id": "q4-0", "speaker": "Audience", "round": "qa", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "QUESTION", "isKey": false, "start": 3040, "end": 3063, "duration": 23, "html": "<article class=\"card audience-card\" data-round=\"qa\" data-category=\"2\" data-key=\"false\" data-start=\"3040\" data-end=\"3063\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Audience</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-question\">QUESTION</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 50:40 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 51:03 &nbsp;|&nbsp; <strong>Length:</strong> 23 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Audience.jpg\" alt=\"Audience\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">AQ</div></div>\n          <p class=\"summary\">Presses Eric Wang on how defending anonymous political speech squares with the classic First Amendment premise that the remedy for harmful speech is 'more speech.' Asks whether speakers seeking to influence the political process should have to identify themselves and defend their positions openly.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q4-0\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q4-0\" data-default-label=\"Play 50:40–51:03\" type=\"button\" onclick=\"handlePlayOrHide('q4-0', 3040, 3063)\">Play 50:40–51:03</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q4-0')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3040s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q4-0\">q4-0</span></div>\n      </article>"}, "q4-1": {"id": "q4-1", "speaker": "Eric Wang", "round": "qa", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "NO", "isKey": false, "start": 3063, "end": 3198, "duration": 135, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"2\" data-key=\"false\" data-start=\"3063\" data-end=\"3198\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 51:03 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 53:18 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 15 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Advocates a mutually voluntary system where organizations choose whether to disclose donors and voters decide how much credibility to assign anonymous speech. Argues that bad actors like Russian troll farms ignore disclosure laws anyway, while mandatory rules expose lawful companies—such as firms opposing trade tariffs through the U.S. Chamber of Commerce—to government retaliation.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q4-1\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q4-1\" data-default-label=\"Play 51:03–53:18\" type=\"button\" onclick=\"handlePlayOrHide('q4-1', 3063, 3198)\">Play 51:03–53:18</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q4-1')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3063s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q4-1\">q4-1</span></div>\n      </article>"}, "q5-0": {"id": "q5-0", "speaker": "Audience", "round": "qa", "category": "3", "catLabel": "Corruption &amp; Foreign Influence", "stance": "QUESTION", "isKey": false, "start": 3207, "end": 3260, "duration": 53, "html": "<article class=\"card audience-card\" data-round=\"qa\" data-category=\"3\" data-key=\"false\" data-start=\"3207\" data-end=\"3260\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Audience</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-question\">QUESTION</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Corruption &amp; Foreign Influence</span><div class=\"time-row\"><strong>Start:</strong> 53:27 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 54:20 &nbsp;|&nbsp; <strong>Length:</strong> 53 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Audience.jpg\" alt=\"Audience\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">AQ</div></div>\n          <p class=\"summary\">Cites former South Carolina Rep. Bob Inglis, who reported that corporate donors threatened to fund a primary challenger after he changed his position on climate change—and then backed Trey Gowdy to oust him. Asks how that episode squares with Justice Kennedy's claim in Citizens United that corporate spending does not create even the appearance of corruption.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q5-0\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q5-0\" data-default-label=\"Play 53:27–54:20\" type=\"button\" onclick=\"handlePlayOrHide('q5-0', 3207, 3260)\">Play 53:27–54:20</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q5-0')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3207s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q5-0\">q5-0</span></div>\n      </article>"}, "q5-1": {"id": "q5-1", "speaker": "Floyd Abrams", "round": "qa", "category": "3", "catLabel": "Corruption &amp; Foreign Influence", "stance": "NO", "isKey": false, "start": 3260, "end": 3334, "duration": 74, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"3\" data-key=\"false\" data-start=\"3260\" data-end=\"3334\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Floyd Abrams</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Corruption &amp; Foreign Influence</span><div class=\"time-row\"><strong>Start:</strong> 54:20 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 55:34 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 14 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Floyd_Abrams.jpg\" alt=\"Floyd Abrams\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FA</div></div>\n          <p class=\"summary\">Concedes that episodes like the Inglis primary challenge do create an appearance of impropriety and says he favors greater public disclosure rather than less. Cites an anonymous conservative foundation's giant anti-ACA sign in New York's Grand Central Station as an example where voters deserved to know who was speaking, urging greater Supreme Court tolerance for disclosure laws.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q5-1\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q5-1\" data-default-label=\"Play 54:20–55:34\" type=\"button\" onclick=\"handlePlayOrHide('q5-1', 3260, 3334)\">Play 54:20–55:34</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q5-1')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3260s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q5-1\">q5-1</span></div>\n      </article>"}, "q5-2": {"id": "q5-2", "speaker": "Franchesca Procaccini", "round": "qa", "category": "3", "catLabel": "Corruption &amp; Foreign Influence", "stance": "YES", "isKey": false, "start": 3334, "end": 3377, "duration": 43, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"3\" data-key=\"false\" data-start=\"3334\" data-end=\"3377\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Franchesca Procaccini</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Corruption &amp; Foreign Influence</span><div class=\"time-row\"><strong>Start:</strong> 55:34 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 56:17 &nbsp;|&nbsp; <strong>Length:</strong> 43 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Franchesca_Procaccini.jpg\" alt=\"Franchesca Procaccini\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FP</div></div>\n          <p class=\"summary\">Agrees with Abrams's concession and argues that the line between actual corruption and the appearance of corruption is paper-thin when judging whether Citizens United undermines democracy. While legally distinct, both equally erode citizen faith and participation in democratic institutions.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q5-2\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q5-2\" data-default-label=\"Play 55:34–56:17\" type=\"button\" onclick=\"handlePlayOrHide('q5-2', 3334, 3377)\">Play 55:34–56:17</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q5-2')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3334s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q5-2\">q5-2</span></div>\n      </article>"}, "q5-3": {"id": "q5-3", "speaker": "Eric Wang", "round": "qa", "category": "3", "catLabel": "Corruption &amp; Foreign Influence", "stance": "NO", "isKey": false, "start": 3377, "end": 3412, "duration": 35, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"3\" data-key=\"false\" data-start=\"3377\" data-end=\"3412\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Corruption &amp; Foreign Influence</span><div class=\"time-row\"><strong>Start:</strong> 56:17 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 56:52 &nbsp;|&nbsp; <strong>Length:</strong> 35 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Counters that pro-choice advocacy groups used a similar pressure tactic against Senator Susan Collins over a Supreme Court nomination, though she withstood the pressure. Asks whether it is inherently improper for issue-advocacy groups to pressure elected officials over their votes.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q5-3\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q5-3\" data-default-label=\"Play 56:17–56:52\" type=\"button\" onclick=\"handlePlayOrHide('q5-3', 3377, 3412)\">Play 56:17–56:52</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q5-3')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3377s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q5-3\">q5-3</span></div>\n      </article>"}, "q6-0": {"id": "q6-0", "speaker": "Audience", "round": "qa", "category": "1", "catLabel": "Core Principle", "stance": "QUESTION", "isKey": false, "start": 3424, "end": 3460, "duration": 36, "html": "<article class=\"card audience-card\" data-round=\"qa\" data-category=\"1\" data-key=\"false\" data-start=\"3424\" data-end=\"3460\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Audience</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-question\">QUESTION</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Core Principle</span><div class=\"time-row\"><strong>Start:</strong> 57:04 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 57:40 &nbsp;|&nbsp; <strong>Length:</strong> 36 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Audience.jpg\" alt=\"Audience\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">AQ</div></div>\n          <p class=\"summary\">Observes that U.S. law already protects individuals and groups from certain narrow categories of harmful speech, while Procaccini frames free speech as serving democracy. Asks where society should draw the limiting principle between protected expression and speech broad enough to damage democracy itself.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q6-0\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q6-0\" data-default-label=\"Play 57:04–57:40\" type=\"button\" onclick=\"handlePlayOrHide('q6-0', 3424, 3460)\">Play 57:04–57:40</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q6-0')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3424s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q6-0\">q6-0</span></div>\n      </article>"}, "q6-1": {"id": "q6-1", "speaker": "Franchesca Procaccini", "round": "qa", "category": "1", "catLabel": "Core Principle", "stance": "YES", "isKey": false, "start": 3460, "end": 3544, "duration": 84, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"1\" data-key=\"false\" data-start=\"3460\" data-end=\"3544\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Franchesca Procaccini</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Core Principle</span><div class=\"time-row\"><strong>Start:</strong> 57:40 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 59:04 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 24 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Franchesca_Procaccini.jpg\" alt=\"Franchesca Procaccini\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FP</div></div>\n          <p class=\"summary\">Calls the limiting principle the hardest crux of Citizens United and argues first that some reasonable boundary must exist to prevent democratic corrosion. Explains that a functioning democracy discovers that line through experimentation, popular input, and constitutional values—noting money in politics is item number one on a list of roughly ten democratic challenges.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q6-1\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q6-1\" data-default-label=\"Play 57:40–59:04\" type=\"button\" onclick=\"handlePlayOrHide('q6-1', 3460, 3544)\">Play 57:40–59:04</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q6-1')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3460s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q6-1\">q6-1</span></div>\n      </article>"}, "q6-2": {"id": "q6-2", "speaker": "Floyd Abrams", "round": "qa", "category": "1", "catLabel": "Core Principle", "stance": "NO", "isKey": false, "start": 3544, "end": 3558, "duration": 14, "html": "<article class=\"card\" data-round=\"qa\" data-category=\"1\" data-key=\"false\" data-start=\"3544\" data-end=\"3558\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Floyd Abrams</span><div class=\"header-right\"><span class=\"round-pill\">Audience Q&amp;A</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Core Principle</span><div class=\"time-row\"><strong>Start:</strong> 59:04 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 59:18 &nbsp;|&nbsp; <strong>Length:</strong> 14 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Floyd_Abrams.jpg\" alt=\"Floyd Abrams\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FA</div></div>\n          <p class=\"summary\">Offered the final, pithy word of the Audience Questions round by moderator John Donvan, Abrams declines a legal rebuttal in favor of a warm quip about his former co-teacher: 'My answer is that that's why I taught with her.'</p>\n          <div class=\"yt-slot\" id=\"yt-slot-q6-2\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-q6-2\" data-default-label=\"Play 59:04–59:18\" type=\"button\" onclick=\"handlePlayOrHide('q6-2', 3544, 3558)\">Play 59:04–59:18</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('q6-2')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3544s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-q6-2\">q6-2</span></div>\n      </article>"}, "s1-7": {"id": "s1-7", "speaker": "Franchesca Procaccini", "round": "closing", "category": "1", "catLabel": "Core Principle", "stance": "YES", "isKey": true, "start": 3576, "end": 3613, "duration": 37, "html": "<article class=\"card key-card\" data-round=\"closing\" data-category=\"1\" data-key=\"true\" data-start=\"3576\" data-end=\"3613\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Franchesca Procaccini</span><div class=\"header-right\"><span class=\"round-pill\">Closing</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Core Principle</span><div class=\"time-row\"><strong>Start:</strong> 59:36 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:00:13 &nbsp;|&nbsp; <strong>Length:</strong> 37 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Franchesca_Procaccini.jpg\" alt=\"Franchesca Procaccini\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FP</div></div>\n          <p class=\"summary\">Unlimited money has severed the link between citizens and democratic accountability, with nearly $17 billion spent in 2020—more than the GDP of 90 countries and $10 billion above pre-Citizens United levels. Free speech means little if ordinary Americans cannot meaningfully influence politics, run for office, or hold officials accountable.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s1-7\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s1-7\" data-default-label=\"Play 59:36–1:00:13\" type=\"button\" onclick=\"handlePlayOrHide('s1-7', 3576, 3613)\">Play 59:36–1:00:13</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s1-7')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3576s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s1-7\">s1-7</span></div>\n      </article>"}, "s4-7": {"id": "s4-7", "speaker": "Franchesca Procaccini", "round": "closing", "category": "4", "catLabel": "Voter Power &amp; Outcomes", "stance": "YES", "isKey": false, "start": 3594, "end": 3707, "duration": 113, "html": "<article class=\"card\" data-round=\"closing\" data-category=\"4\" data-key=\"false\" data-start=\"3594\" data-end=\"3707\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Franchesca Procaccini</span><div class=\"header-right\"><span class=\"round-pill\">Closing</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Voter Power &amp; Outcomes</span><div class=\"time-row\"><strong>Start:</strong> 59:54 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:01:47 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 53 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Franchesca_Procaccini.jpg\" alt=\"Franchesca Procaccini\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FP</div></div>\n          <p class=\"summary\">Cites stark post-Citizens United metrics: nearly $17 billion spent in 2020 ($10 billion more than before the ruling), midterm spending up 30%, $4.5 million to win a House seat and $17.5 million for a Senate seat, a 95% incumbency reelection rate, white men holding over 60% of elected offices despite being 30% of the population, and only 4% of Americans believing politics works—fueling deep voter disillusionment.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s4-7\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s4-7\" data-default-label=\"Play 59:54–1:01:47\" type=\"button\" onclick=\"handlePlayOrHide('s4-7', 3594, 3707)\">Play 59:54–1:01:47</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s4-7')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3594s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s4-7\">s4-7</span></div>\n      </article>"}, "s4-8": {"id": "s4-8", "speaker": "Eric Wang", "round": "closing", "category": "4", "catLabel": "Voter Power &amp; Outcomes", "stance": "NO", "isKey": false, "start": 3737, "end": 3767, "duration": 30, "html": "<article class=\"card\" data-round=\"closing\" data-category=\"4\" data-key=\"false\" data-start=\"3737\" data-end=\"3767\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Closing</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Voter Power &amp; Outcomes</span><div class=\"time-row\"><strong>Start:</strong> 1:02:17 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:02:47 &nbsp;|&nbsp; <strong>Length:</strong> 30 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Rebuts claims of declining representation with Congressional diversity figures since Citizens United: women in Congress rose from 82 to 151 (an 84% increase), racial minorities grew from 73 to 137 (an 88% increase), and openly LGBT members jumped from 3 to 13 (a more than 300% increase).</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s4-8\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s4-8\" data-default-label=\"Play 1:02:17–1:02:47\" type=\"button\" onclick=\"handlePlayOrHide('s4-8', 3737, 3767)\">Play 1:02:17–1:02:47</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s4-8')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3737s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s4-8\">s4-8</span></div>\n      </article>"}, "s1-8": {"id": "s1-8", "speaker": "Eric Wang", "round": "closing", "category": "1", "catLabel": "Core Principle", "stance": "NO", "isKey": false, "start": 3767, "end": 3860, "duration": 93, "html": "<article class=\"card\" data-round=\"closing\" data-category=\"1\" data-key=\"false\" data-start=\"3767\" data-end=\"3860\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Eric Wang</span><div class=\"header-right\"><span class=\"round-pill\">Closing</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Core Principle</span><div class=\"time-row\"><strong>Start:</strong> 1:02:47 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:04:20 &nbsp;|&nbsp; <strong>Length:</strong> 1 min 33 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Eric_Wang.jpg\" alt=\"Eric Wang\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">EW</div></div>\n          <p class=\"summary\">Money isn't speech, but it takes money to reach voters—noting that End Citizens United itself operates as a 501(c)(4) dark-money group raising millions alongside affiliated PACs. Before Citizens United, 501(c) nonprofits were barred from advocating against candidates and PACs were capped at $5,000 per donor, restricting who could participate in public debate.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s1-8\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s1-8\" data-default-label=\"Play 1:02:47–1:04:20\" type=\"button\" onclick=\"handlePlayOrHide('s1-8', 3767, 3860)\">Play 1:02:47–1:04:20</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s1-8')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3767s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s1-8\">s1-8</span></div>\n      </article>"}, "s2-9": {"id": "s2-9", "speaker": "Ciara Torres-Spelliscy", "round": "closing", "category": "2", "catLabel": "Transparency &amp; Dark Money", "stance": "YES", "isKey": false, "start": 3870, "end": 4014, "duration": 144, "html": "<article class=\"card\" data-round=\"closing\" data-category=\"2\" data-key=\"false\" data-start=\"3870\" data-end=\"4014\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Ciara Torres-Spelliscy</span><div class=\"header-right\"><span class=\"round-pill\">Closing</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Transparency &amp; Dark Money</span><div class=\"time-row\"><strong>Start:</strong> 1:04:30 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:06:54 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 24 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Ciara_Torres-Spelliscy.jpg\" alt=\"Ciara Torres-Spelliscy\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">CT</div></div>\n          <p class=\"summary\">Two FTX executives pleaded guilty to funneling $100 million in stolen customer and corporate funds into the 2020 and 2022 elections—publicly to Democrats and secretly ('dark') to Republicans. Only U.S. Marshals clawbacks exposed the recipients, with Sam Bankman-Fried himself linking Citizens United to why his dark Republican donations went unnoticed.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s2-9\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s2-9\" data-default-label=\"Play 1:04:30–1:06:54\" type=\"button\" onclick=\"handlePlayOrHide('s2-9', 3870, 4014)\">Play 1:04:30–1:06:54</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s2-9')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3870s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s2-9\">s2-9</span></div>\n      </article>"}, "s3-5": {"id": "s3-5", "speaker": "Ciara Torres-Spelliscy", "round": "closing", "category": "3", "catLabel": "Corruption &amp; Foreign Influence", "stance": "YES", "isKey": false, "start": 3873, "end": 4014, "duration": 141, "html": "<article class=\"card\" data-round=\"closing\" data-category=\"3\" data-key=\"false\" data-start=\"3873\" data-end=\"4014\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Ciara Torres-Spelliscy</span><div class=\"header-right\"><span class=\"round-pill\">Closing</span><span class=\"stance-badge badge-against\">YES</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Corruption &amp; Foreign Influence</span><div class=\"time-row\"><strong>Start:</strong> 1:04:33 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:06:54 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 21 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Ciara_Torres-Spelliscy.jpg\" alt=\"Ciara Torres-Spelliscy\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">CT</div></div>\n          <p class=\"summary\">Connects the $100 million FTX dark-money scheme to Washington gridlock, arguing that a crypto firm seeking deregulation benefits from a split, dysfunctional House of Representatives. Warns that dark-money-fueled legislative paralysis produces serious national consequences, including federal budget cliffs and stalled aid to Ukraine.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s3-5\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s3-5\" data-default-label=\"Play 1:04:33–1:06:54\" type=\"button\" onclick=\"handlePlayOrHide('s3-5', 3873, 4014)\">Play 1:04:33–1:06:54</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s3-5')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=3873s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s3-5\">s3-5</span></div>\n      </article>"}, "s1-9": {"id": "s1-9", "speaker": "Floyd Abrams", "round": "closing", "category": "1", "catLabel": "Core Principle", "stance": "NO", "isKey": true, "start": 4037, "end": 4158, "duration": 121, "html": "<article class=\"card key-card\" data-round=\"closing\" data-category=\"1\" data-key=\"true\" data-start=\"4037\" data-end=\"4158\">\n        <div class=\"card-header\"><span class=\"speaker-name\">Floyd Abrams</span><div class=\"header-right\"><span class=\"round-pill\">Closing</span><span class=\"stance-badge badge-for\">NO</span></div></div>\n        <div class=\"meta-strip\"><span class=\"cat-tag\">Core Principle</span><div class=\"time-row\"><strong>Start:</strong> 1:07:17 &nbsp;|&nbsp; <strong>Auto-pause:</strong> 1:09:18 &nbsp;|&nbsp; <strong>Length:</strong> 2 min 1 sec</div></div>\n        <div class=\"card-body\">\n          <div class=\"media-box\"><img src=\"Floyd_Abrams.jpg\" alt=\"Floyd Abrams\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block';\" /><div class=\"photo-fallback\" style=\"display:none;\">FA</div></div>\n          <p class=\"summary\">Acknowledges that American society has real flaws, wealth disparities, and periodic paralysis across Congress and federal agencies. Concludes, however, that America's uniquely broad First Amendment—protected by both conservatives and liberals on the Supreme Court—remains its greatest democratic strength and should not be weakened.</p>\n          <div class=\"yt-slot\" id=\"yt-slot-s1-9\"></div>\n        </div>\n        <div class=\"card-footer\"><div class=\"btn-group\"><button class=\"btn-play\" id=\"btn-play-s1-9\" data-default-label=\"Play 1:07:17–1:09:18\" type=\"button\" onclick=\"handlePlayOrHide('s1-9', 4037, 4158)\">Play 1:07:17–1:09:18</button><button class=\"btn-pause\" type=\"button\" onclick=\"handlePause('s1-9')\">Pause</button><a class=\"btn-yt\" href=\"https://www.youtube.com/watch?v=OFi7TbZD3CI&t=4037s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube &rarr;</a></div><span class=\"status-text\" id=\"status-s1-9\">s1-9</span></div>\n      </article>"}}}</script>
+
+  <script>
+    const MAX_ITEMS = 20;
+    const STORAGE_KEY = "debate_agenda_generator_v1";
+
+    let catalog = JSON.parse(document.getElementById("embedded-catalog").textContent);
+    let VIDEO_ID = catalog.videoId || "OFi7TbZD3CI";
+    let apiReady = false;
+    let activeInstanceId = null;
+    let activePlayer = null;
+    let activeIsPaused = false;
+    let endCheckTimer = null;
+    let lastFocusedCardsIndex = 0;
+
+    function createEmptyItem() {
+      return {
+        title: "",
+        cardIds: "",
+        url1Text: "",
+        url1Href: "",
+        url1Mins: "",
+        url2Text: "",
+        url2Href: "",
+        url2Mins: ""
+      };
+    }
+
+    let state = {
+      debateTitle: catalog.defaultTitle || "Has Citizens United Undermined Democracy?",
+      items: Array.from({ length: MAX_ITEMS }, () => createEmptyItem())
+    };
+
+    function isItemFilled(item) {
+      if (!item) return false;
+      return Boolean(
+        item.title.trim() ||
+        item.cardIds.trim() ||
+        item.url1Text.trim() ||
+        item.url1Href.trim() ||
+        String(item.url1Mins).trim() ||
+        item.url2Text.trim() ||
+        item.url2Href.trim() ||
+        String(item.url2Mins).trim()
+      );
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.debateTitle === "string" && Array.isArray(parsed.items)) {
+          state.debateTitle = parsed.debateTitle;
+          state.items = Array.from({ length: MAX_ITEMS }, (_, i) => Object.assign(createEmptyItem(), parsed.items[i] || {}));
+        }
+      } catch (e) {}
+    }
+
+    // Automatically attempt to fetch Video_Player_Sequential_v2_4.html when hosted on GitHub Pages / HTTP(S)
+    async function tryFetchLivePlayer() {
+      if (location.protocol === "file:") {
+        setSourceStatus(`Loaded ${catalog.order.length} clips (built-in v2_4)`);
+        return;
+      }
+      try {
+        const res = await fetch("Video_Player_Sequential_v2_4.html", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const text = await res.text();
+        parsePlayerHTML(text, "Video_Player_Sequential_v2_4.html (live)");
+      } catch (e) {
+        setSourceStatus(`Loaded ${catalog.order.length} clips (built-in v2_4)`);
+      }
+    }
+
+    function setSourceStatus(msg) {
+      const el = document.getElementById("source-status");
+      if (el) el.textContent = msg;
+    }
+
+    function parsePlayerHTML(htmlText, label) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, "text/html");
+      const vidMatch = htmlText.match(/const\s+VIDEO_ID\s*=\s*"([^"]+)"/);
+      const vid = vidMatch ? vidMatch[1] : VIDEO_ID;
+      const articles = doc.querySelectorAll("article.card");
+      if (!articles.length) {
+        alert("No video cards (<article class='card'>) were found in that HTML file.");
+        return;
+      }
+      const newCards = {};
+      const newOrder = [];
+      articles.forEach(art => {
+        const statusEl = art.querySelector(".status-text");
+        if (!statusEl) return;
+        const cid = statusEl.id.replace(/^status-/, "").trim() || statusEl.textContent.trim();
+        const start = Number(art.dataset.start || 0);
+        const end = Number(art.dataset.end || 0);
+        const speakerEl = art.querySelector(".speaker-name");
+        const catTagEl = art.querySelector(".cat-tag");
+        const stanceEl = art.querySelector(".stance-badge");
+        newOrder.push(cid);
+        newCards[cid] = {
+          id: cid,
+          speaker: speakerEl ? speakerEl.textContent.trim() : "",
+          round: art.dataset.round || "",
+          category: art.dataset.category || "",
+          catLabel: catTagEl ? catTagEl.textContent.trim() : "",
+          stance: stanceEl ? stanceEl.textContent.trim() : "",
+          isKey: art.dataset.key === "true",
+          start: start,
+          end: end,
+          duration: Math.max(0, end - start),
+          html: art.outerHTML
+        };
+      });
+      catalog = {
+        videoId: vid,
+        sourceFile: label,
+        defaultTitle: (doc.querySelector("h1") ? doc.querySelector("h1").textContent.trim() : state.debateTitle),
+        order: newOrder,
+        cards: newCards
+      };
+      VIDEO_ID = vid;
+      setSourceStatus(`Loaded ${newOrder.length} clips from ${label}`);
+      renderRefDrawer();
+      renderEditor();
+      renderAgenda();
+    }
+
+    function loadPlayerFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => parsePlayerHTML(reader.result, file.name);
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function parseCardIdList(raw) {
+      if (!raw || !raw.trim()) return { valid: [], invalid: [] };
+      const tokens = raw.split(/[\s,;]+/).map(t => t.trim()).filter(Boolean);
+      const valid = [];
+      const invalid = [];
+      const lookup = {};
+      Object.keys(catalog.cards).forEach(k => { lookup[k.toLowerCase()] = k; });
+      tokens.forEach(tok => {
+        const matchKey = lookup[tok.toLowerCase()];
+        if (matchKey) valid.push(matchKey);
+        else invalid.push(tok);
+      });
+      return { valid, invalid };
+    }
+
+    function formatMins(totalMinutes) {
+      const rounded = Math.round(totalMinutes * 10) / 10;
+      const str = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+      return `${str} ${rounded === 1 ? "min" : "mins"}`;
+    }
+
+    function formatHMS(totalSeconds) {
+      const secs = Math.max(0, Math.round(totalSeconds));
+      const h = Math.floor(secs / 3600);
+      const m = Math.floor((secs % 3600) / 60);
+      const s = secs % 60;
+      if (h > 0) return `${h}h ${m}m ${s}s`;
+      if (m > 0) return `${m}m ${s}s`;
+      return `${s}s`;
+    }
+
+    function normalizeHref(url) {
+      const trimmed = (url || "").trim();
+      if (!trimmed) return "";
+      if (/^https?:\/\//i.test(trimmed) || /^mailto:/i.test(trimmed)) return trimmed;
+      return "https://" + trimmed;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getVisibleEditorCount() {
+      let lastFilled = -1;
+      for (let i = 0; i < MAX_ITEMS; i++) {
+        if (isItemFilled(state.items[i])) lastFilled = i;
+      }
+      return Math.min(MAX_ITEMS, lastFilled + 2);
+    }
+
+    function onTitleChange(val) {
+      state.debateTitle = val;
+      saveState();
+      renderAgenda();
+    }
+
+    function onItemFieldChange(idx, field, val) {
+      const prevVisible = getVisibleEditorCount();
+      state.items[idx][field] = val;
+      saveState();
+      const newVisible = getVisibleEditorCount();
+      if (newVisible !== prevVisible) {
+        renderEditor();
+        // Restore focus to the active input
+        const el = document.querySelector(`[data-item-idx="${idx}"][data-field="${field}"]`);
+        if (el) {
+          el.focus();
+          if (typeof el.setSelectionRange === "function" && el.type === "text") {
+            const len = el.value.length;
+            el.setSelectionRange(len, len);
+          }
+        }
+      } else {
+        updateSingleEditorMeta(idx);
+      }
+      renderAgenda();
+    }
+
+    function updateSingleEditorMeta(idx) {
+      const cardEl = document.getElementById(`editor-item-${idx}`);
+      if (!cardEl) return;
+      const item = state.items[idx];
+      const filled = isItemFilled(item);
+      cardEl.classList.toggle("has-content", filled);
+      const pill = cardEl.querySelector(".item-status-pill");
+      if (pill) pill.textContent = filled ? "Shown in Agenda" : "Empty (Hidden)";
+
+      const valEl = document.getElementById(`card-val-${idx}`);
+      if (valEl) {
+        const { valid, invalid } = parseCardIdList(item.cardIds);
+        const totalSec = valid.reduce((acc, id) => acc + (catalog.cards[id]?.duration || 0), 0);
+        let parts = [];
+        if (valid.length) parts.push(`<span class="ok-id">${valid.length} clip${valid.length === 1 ? "" : "s"} (${formatMins(totalSec / 60)} &middot; ${formatHMS(totalSec)})</span>`);
+        if (invalid.length) parts.push(`<span class="bad-id">Unknown ID: ${escapeHtml(invalid.join(", "))}</span>`);
+        valEl.innerHTML = parts.join(" &nbsp;|&nbsp; ");
+      }
+    }
+
+    function moveItem(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= MAX_ITEMS) return;
+      const tmp = state.items[idx];
+      state.items[idx] = state.items[target];
+      state.items[target] = tmp;
+      saveState();
+      renderEditor();
+      renderAgenda();
+    }
+
+    function clearItem(idx) {
+      state.items[idx] = createEmptyItem();
+      saveState();
+      renderEditor();
+      renderAgenda();
+    }
+
+    function renderEditor() {
+      const titleInput = document.getElementById("debate-title-input");
+      if (titleInput && titleInput.value !== state.debateTitle) {
+        titleInput.value = state.debateTitle;
+      }
+      const container = document.getElementById("editor-items-list");
+      const visibleCount = getVisibleEditorCount();
+      let html = "";
+
+      for (let i = 0; i < visibleCount; i++) {
+        const item = state.items[i];
+        const filled = isItemFilled(item);
+        html += `
+          <div class="editor-item ${filled ? "has-content" : ""}" id="editor-item-${i}">
+            <div class="editor-item-head">
+              <div class="editor-item-num">
+                <span>Agenda Item ${i + 1}</span>
+                <span class="item-status-pill">${filled ? "Shown in Agenda" : "Empty (Hidden)"}</span>
+              </div>
+              <div class="item-mini-actions">
+                <button class="mini-btn" type="button" onclick="moveItem(${i}, -1)" ${i === 0 ? "disabled" : ""} title="Move Up">&uarr;</button>
+                <button class="mini-btn" type="button" onclick="moveItem(${i}, 1)" ${i === MAX_ITEMS - 1 ? "disabled" : ""} title="Move Down">&darr;</button>
+                <button class="mini-btn" type="button" onclick="clearItem(${i})" ${!filled ? "disabled" : ""}>Clear</button>
+              </div>
+            </div>
+
+            <div class="editor-grid-top">
+              <div class="field-group">
+                <label class="field-label">Agenda Item ${i + 1} Heading</label>
+                <input type="text" class="text-input" data-item-idx="${i}" data-field="title"
+                  value="${escapeHtml(item.title)}"
+                  placeholder="e.g., Dark Money &amp; Transparency"
+                  oninput="onItemFieldChange(${i}, 'title', this.value)" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Card IDs (comma or space separated)</label>
+                <input type="text" class="text-input" data-item-idx="${i}" data-field="cardIds"
+                  value="${escapeHtml(item.cardIds)}"
+                  placeholder="e.g., s4-4, s1-3, s4-5"
+                  onfocus="lastFocusedCardsIndex = ${i}"
+                  oninput="onItemFieldChange(${i}, 'cardIds', this.value)" />
+                <div class="card-validation" id="card-val-${i}"></div>
+              </div>
+            </div>
+
+            <div class="url-inputs-wrap">
+              <div class="url-input-box">
+                <span class="field-label">URL ${i + 1}-1 (Optional)</span>
+                <div class="url-row-fields">
+                  <input type="text" class="text-input" data-item-idx="${i}" data-field="url1Text"
+                    value="${escapeHtml(item.url1Text)}"
+                    placeholder="Link text / label"
+                    oninput="onItemFieldChange(${i}, 'url1Text', this.value)" />
+                  <input type="text" class="text-input" data-item-idx="${i}" data-field="url1Href"
+                    value="${escapeHtml(item.url1Href)}"
+                    placeholder="https://..."
+                    oninput="onItemFieldChange(${i}, 'url1Href', this.value)" />
+                  <input type="number" min="0" step="0.5" class="num-input" data-item-idx="${i}" data-field="url1Mins"
+                    value="${escapeHtml(item.url1Mins)}"
+                    placeholder="Mins"
+                    title="Time in minutes"
+                    oninput="onItemFieldChange(${i}, 'url1Mins', this.value)" />
+                </div>
+              </div>
+
+              <div class="url-input-box">
+                <span class="field-label">URL ${i + 1}-2 (Optional)</span>
+                <div class="url-row-fields">
+                  <input type="text" class="text-input" data-item-idx="${i}" data-field="url2Text"
+                    value="${escapeHtml(item.url2Text)}"
+                    placeholder="Link text / label"
+                    oninput="onItemFieldChange(${i}, 'url2Text', this.value)" />
+                  <input type="text" class="text-input" data-item-idx="${i}" data-field="url2Href"
+                    value="${escapeHtml(item.url2Href)}"
+                    placeholder="https://..."
+                    oninput="onItemFieldChange(${i}, 'url2Href', this.value)" />
+                  <input type="number" min="0" step="0.5" class="num-input" data-item-idx="${i}" data-field="url2Mins"
+                    value="${escapeHtml(item.url2Mins)}"
+                    placeholder="Mins"
+                    title="Time in minutes"
+                    oninput="onItemFieldChange(${i}, 'url2Mins', this.value)" />
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      for (let i = 0; i < visibleCount; i++) {
+        updateSingleEditorMeta(i);
+      }
+    }
+
+    function buildCardInstanceHTML(cardId, instanceId) {
+      const cardObj = catalog.cards[cardId];
+      if (!cardObj) return "";
+      const wrapper = document.createElement("div");
+      wrapper.innerHTML = cardObj.html.trim();
+      const art = wrapper.firstElementChild;
+      if (!art) return "";
+      art.classList.remove("hidden");
+
+      const slot = art.querySelector(".yt-slot");
+      if (slot) slot.id = "yt-slot-" + instanceId;
+
+      const playBtn = art.querySelector(".btn-play");
+      if (playBtn) {
+        playBtn.id = "btn-play-" + instanceId;
+        playBtn.setAttribute("onclick", `handlePlayOrHide('${instanceId}', ${cardObj.start}, ${cardObj.end})`);
+      }
+
+      const pauseBtn = art.querySelector(".btn-pause");
+      if (pauseBtn) {
+        pauseBtn.setAttribute("onclick", `handlePause('${instanceId}')`);
+      }
+
+      const statusEl = art.querySelector(".status-text");
+      if (statusEl) {
+        statusEl.id = "status-" + instanceId;
+        statusEl.dataset.cardId = cardId;
+        statusEl.textContent = cardId;
+      }
+
+      return art.outerHTML;
+    }
+
+    function renderAgendaHTMLString() {
+      const titleText = state.debateTitle.trim() || "Debate Agenda";
+      const filledItems = state.items
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => isItemFilled(item));
+
+      if (!filledItems.length) {
+        return `
+          <h1 class="agenda-main-title">${escapeHtml(titleText)}</h1>
+          <div class="agenda-empty-msg">
+            Your meeting agenda preview will appear here as soon as you fill in Agenda Item 1 above.
+          </div>
+        `;
+      }
+
+      let grandTotalMins = 0;
+      let grandClipCount = 0;
+      let grandUrlCount = 0;
+      let blocksHTML = "";
+
+      filledItems.forEach(({ item, idx }, displayIndex) => {
+        const { valid } = parseCardIdList(item.cardIds);
+        const cardsSec = valid.reduce((sum, cid) => sum + (catalog.cards[cid]?.duration || 0), 0);
+        const cardsMins = cardsSec / 60;
+
+        const urls = [];
+        const hasUrl1 = Boolean(item.url1Text.trim() || item.url1Href.trim() || String(item.url1Mins).trim());
+        const hasUrl2 = Boolean(item.url2Text.trim() || item.url2Href.trim() || String(item.url2Mins).trim());
+        if (hasUrl1) {
+          urls.push({
+            text: item.url1Text.trim() || item.url1Href.trim() || `URL ${displayIndex + 1}-1`,
+            href: normalizeHref(item.url1Href),
+            mins: Math.max(0, parseFloat(item.url1Mins) || 0)
+          });
+        }
+        if (hasUrl2) {
+          urls.push({
+            text: item.url2Text.trim() || item.url2Href.trim() || `URL ${displayIndex + 1}-2`,
+            href: normalizeHref(item.url2Href),
+            mins: Math.max(0, parseFloat(item.url2Mins) || 0)
+          });
+        }
+
+        const urlsMins = urls.reduce((sum, u) => sum + u.mins, 0);
+        const itemTotalMins = cardsMins + urlsMins;
+        grandTotalMins += itemTotalMins;
+        grandClipCount += valid.length;
+        grandUrlCount += urls.length;
+
+        const headingText = item.title.trim() || `Agenda Item ${displayIndex + 1}`;
+
+        let cardsRowHTML = "";
+        if (valid.length > 0) {
+          const cardsMarkup = valid
+            .map((cid, cIdx) => buildCardInstanceHTML(cid, `ag-${idx}-${cIdx}-${cid}`))
+            .join("");
+          cardsRowHTML = `
+            <div class="agenda-content-row">
+              <div class="section-grid">${cardsMarkup}</div>
+              <div class="time-box">
+                <div class="time-box-main">${formatMins(cardsMins)}</div>
+                <div class="time-box-sub">${valid.length} clip${valid.length === 1 ? "" : "s"} &middot; ${formatHMS(cardsSec)}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        let urlsRowHTML = "";
+        if (urls.length > 0) {
+          const urlCardsMarkup = urls.map(u => {
+            const minsTag = u.mins > 0 ? ` (${formatMins(u.mins)})` : "";
+            if (u.href) {
+              return `
+                <a class="url-card" href="${escapeHtml(u.href)}" target="_blank" rel="noopener noreferrer">
+                  <div class="url-card-title">${escapeHtml(u.text)} <span aria-hidden="true">&#8599;</span></div>
+                  <div class="url-card-meta">${escapeHtml(u.href)}${minsTag}</div>
+                </a>
+              `;
+            } else {
+              return `
+                <div class="url-card">
+                  <div class="url-card-title">${escapeHtml(u.text)}</div>
+                  ${u.mins > 0 ? `<div class="url-card-meta">${formatMins(u.mins)}</div>` : ""}
+                </div>
+              `;
+            }
+          }).join("");
+
+          urlsRowHTML = `
+            <div class="agenda-content-row">
+              <div class="url-display-grid ${urls.length === 1 ? "single-url" : ""}">${urlCardsMarkup}</div>
+              <div class="time-box">
+                <div class="time-box-main">${formatMins(urlsMins)}</div>
+                <div class="time-box-sub">URL / Activity Time</div>
+              </div>
+            </div>
+          `;
+        }
+
+        blocksHTML += `
+          <section class="agenda-block">
+            <div class="agenda-item-banner-row">
+              <div class="agenda-item-banner">${escapeHtml(headingText)}</div>
+              <div class="agenda-item-subtotal">${itemTotalMins > 0 ? `Item Total: ${formatMins(itemTotalMins)}` : ""}</div>
+            </div>
+            ${cardsRowHTML}
+            ${urlsRowHTML}
+          </section>
+        `;
+      });
+
+      const totalRowHTML = `
+        <div class="total-row">
+          <div class="total-label-box">
+            <div class="total-label-main">Total Agenda Time</div>
+            <div class="total-label-sub">${filledItems.length} agenda item${filledItems.length === 1 ? "" : "s"} &middot; ${grandClipCount} video clip${grandClipCount === 1 ? "" : "s"} &middot; ${grandUrlCount} URL / activity entr${grandUrlCount === 1 ? "y" : "ies"}</div>
+          </div>
+          <div class="total-time-box">
+            <div class="time-box-main">${formatMins(grandTotalMins)}</div>
+            <div class="time-box-sub">${formatHMS(grandTotalMins * 60)}</div>
+          </div>
+        </div>
+      `;
+
+      return `<h1 class="agenda-main-title">${escapeHtml(titleText)}</h1>${blocksHTML}${totalRowHTML}`;
+    }
+
+    function renderAgenda() {
+      destroyActivePlayer();
+      const stage = document.getElementById("agenda-stage");
+      stage.innerHTML = renderAgendaHTMLString();
+    }
+
+    /* ===== CARD ID REFERENCE DRAWER ===== */
+    function toggleRefDrawer() {
+      const drawer = document.getElementById("ref-drawer");
+      drawer.classList.toggle("open");
+      if (drawer.classList.contains("open")) renderRefDrawer();
+    }
+
+    function renderRefDrawer() {
+      const grid = document.getElementById("ref-grid");
+      if (!grid) return;
+      const q = (document.getElementById("ref-search")?.value || "").trim().toLowerCase();
+      let html = "";
+      catalog.order.forEach(cid => {
+        const c = catalog.cards[cid];
+        const hay = `${c.id} ${c.speaker} ${c.round} ${c.catLabel}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+        const cls = c.isKey ? "is-key" : (c.round === "qa" ? "is-qa" : "");
+        html += `
+          <button type="button" class="ref-chip ${cls}" onclick="appendCardId('${c.id}')" title="${escapeHtml(c.speaker)} — ${escapeHtml(c.catLabel)} (${formatHMS(c.duration)})">
+            <span class="ref-chip-id">${escapeHtml(c.id)}</span>
+            <span class="ref-chip-sp">${escapeHtml(c.speaker)}</span>
+            <span class="ref-chip-len">${formatHMS(c.duration)}</span>
+          </button>
+        `;
+      });
+      grid.innerHTML = html || `<div style="font-size:0.78rem; color:var(--muted);">No matching cards.</div>`;
+    }
+
+    function appendCardId(cid) {
+      const visible = getVisibleEditorCount();
+      const idx = Math.min(lastFocusedCardsIndex, visible - 1);
+      const cur = state.items[idx].cardIds.trim();
+      const updated = cur ? `${cur}, ${cid}` : cid;
+      onItemFieldChange(idx, "cardIds", updated);
+      const el = document.querySelector(`[data-item-idx="${idx}"][data-field="cardIds"]`);
+      if (el) el.value = updated;
+    }
+
+    /* ===== PROJECTION MODE ===== */
+    function toggleProjectionMode(enable) {
+      document.body.classList.toggle("projection-mode", enable);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && document.body.classList.contains("projection-mode")) {
+        toggleProjectionMode(false);
+      }
+    });
+
+    /* ===== SAVE / LOAD JSON & EXPORT STANDALONE HTML ===== */
+    function saveAgendaJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const slug = (state.debateTitle || "debate_agenda").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "debate_agenda";
+      triggerDownload(blob, `${slug}_agenda.json`);
+    }
+
+    function loadAgendaJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && typeof parsed.debateTitle === "string" && Array.isArray(parsed.items)) {
+            state.debateTitle = parsed.debateTitle;
+            state.items = Array.from({ length: MAX_ITEMS }, (_, i) => Object.assign(createEmptyItem(), parsed.items[i] || {}));
+            saveState();
+            renderEditor();
+            renderAgenda();
+          } else {
+            alert("That JSON file does not match the Agenda Generator format.");
+          }
+        } catch (e) {
+          alert("Could not parse JSON file.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function exportStandaloneHTML() {
+      const filledCount = state.items.filter(isItemFilled).length;
+      if (!filledCount) {
+        alert("Please fill in at least one Agenda Item before exporting.");
+        return;
+      }
+      const styleTag = document.querySelector("head style").innerHTML;
+      const agendaMarkup = renderAgendaHTMLString();
+      const safeTitle = escapeHtml(state.debateTitle.trim() || "Debate Agenda");
+
+      const exportedDoc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${safeTitle} — Meeting Agenda</title>
+  <style>${styleTag}</style>
+</head>
+<body>
+  <div class="page-wrap">
+    <main class="agenda-stage">${agendaMarkup}</main>
+  </div>
+  <script>
+    const VIDEO_ID = "${VIDEO_ID}";
+    let apiReady = false, activeInstanceId = null, activePlayer = null, activeIsPaused = false, endCheckTimer = null;
+    function resetCardUI(id) {
+      const slot = document.getElementById("yt-slot-" + id),
+            btn = document.getElementById("btn-play-" + id),
+            status = document.getElementById("status-" + id);
+      if (slot) { slot.classList.remove("visible"); slot.innerHTML = ""; }
+      if (btn) btn.textContent = btn.dataset.defaultLabel;
+      if (status) status.textContent = status.dataset.cardId || id;
+    }
+    function destroyActivePlayer() {
+      clearInterval(endCheckTimer);
+      endCheckTimer = null;
+      if (activePlayer && typeof activePlayer.destroy === "function") {
+        try { activePlayer.destroy(); } catch (e) {}
+      }
+      activePlayer = null;
+      if (activeInstanceId) resetCardUI(activeInstanceId);
+      activeInstanceId = null;
+      activeIsPaused = false;
+    }
+    function handlePlayOrHide(id, start, end) {
+      if (activeInstanceId === id && activeIsPaused) { destroyActivePlayer(); return; }
+      if (activeInstanceId && activeInstanceId !== id) destroyActivePlayer();
+      else if (activeInstanceId === id && activePlayer && typeof activePlayer.playVideo === "function") {
+        activePlayer.seekTo(start, true);
+        activePlayer.playVideo();
+        activeIsPaused = false;
+        return;
+      }
+      const slot = document.getElementById("yt-slot-" + id),
+            btn = document.getElementById("btn-play-" + id),
+            status = document.getElementById("status-" + id);
+      if (!slot) return;
+      activeInstanceId = id;
+      activeIsPaused = false;
+      slot.classList.add("visible");
+      const frameId = "yt-frame-active";
+      slot.innerHTML = '<div id="' + frameId + '"></div>';
+      if (status) status.textContent = "Playing…";
+      if (!apiReady || typeof YT === "undefined" || !YT.Player) {
+        slot.innerHTML = '<iframe src="https://www.youtube.com/embed/' + VIDEO_ID + '?start=' + start + '&end=' + end + '&autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+        if (btn) btn.textContent = "Hide";
+        activeIsPaused = true;
+        return;
+      }
+      activePlayer = new YT.Player(frameId, {
+        width: "100%",
+        height: "100%",
+        videoId: VIDEO_ID,
+        playerVars: { start, end, autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+        events: {
+          onReady: e => {
+            e.target.playVideo();
+            clearInterval(endCheckTimer);
+            endCheckTimer = setInterval(() => {
+              if (activePlayer && typeof activePlayer.getCurrentTime === "function" && activePlayer.getCurrentTime() >= end) {
+                activePlayer.pauseVideo();
+                clearInterval(endCheckTimer);
+                activeIsPaused = true;
+                if (btn) btn.textContent = "Hide";
+                if (status) status.textContent = "Paused";
+              }
+            }, 500);
+          },
+          onStateChange: e => {
+            if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+              activeIsPaused = true;
+              if (btn) btn.textContent = "Hide";
+              if (status) status.textContent = e.data === YT.PlayerState.ENDED ? "Ended" : "Paused";
+            } else if (e.data === YT.PlayerState.PLAYING) {
+              activeIsPaused = false;
+              if (btn) btn.textContent = btn.dataset.defaultLabel;
+              if (status) status.textContent = "Playing…";
+            }
+          }
+        }
+      });
+    }
+    function handlePause(id) {
+      if (activeInstanceId !== id || !activePlayer) return;
+      if (typeof activePlayer.pauseVideo === "function") activePlayer.pauseVideo();
+      clearInterval(endCheckTimer);
+      activeIsPaused = true;
+      const btn = document.getElementById("btn-play-" + id),
+            status = document.getElementById("status-" + id);
+      if (btn) btn.textContent = "Hide";
+      if (status) status.textContent = "Paused";
+    }
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+    window.onYouTubeIframeAPIReady = () => { apiReady = true; };
+  <\/script>
+</body>
+</html>`;
+
+      const slug = (state.debateTitle || "debate_agenda").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "debate_agenda";
+      triggerDownload(new Blob([exportedDoc], { type: "text/html;charset=utf-8" }), `${slug}_agenda.html`);
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function resetAll() {
+      if (!confirm("Clear all agenda items and reset the form?")) return;
+      state = {
+        debateTitle: catalog.defaultTitle || "Has Citizens United Undermined Democracy?",
+        items: Array.from({ length: MAX_ITEMS }, () => createEmptyItem())
+      };
+      saveState();
+      renderEditor();
+      renderAgenda();
+    }
+
+    /* ===== YOUTUBE IFRAME API PLAYBACK ===== */
+    function resetCardUI(id) {
+      const slot = document.getElementById("yt-slot-" + id),
+            btn = document.getElementById("btn-play-" + id),
+            status = document.getElementById("status-" + id);
+      if (slot) { slot.classList.remove("visible"); slot.innerHTML = ""; }
+      if (btn) btn.textContent = btn.dataset.defaultLabel;
+      if (status) status.textContent = status.dataset.cardId || id;
+    }
+
+    function destroyActivePlayer() {
+      clearInterval(endCheckTimer);
+      endCheckTimer = null;
+      if (activePlayer && typeof activePlayer.destroy === "function") {
+        try { activePlayer.destroy(); } catch (e) {}
+      }
+      activePlayer = null;
+      if (activeInstanceId) resetCardUI(activeInstanceId);
+      activeInstanceId = null;
+      activeIsPaused = false;
+    }
+
+    function handlePlayOrHide(id, start, end) {
+      if (activeInstanceId === id && activeIsPaused) { destroyActivePlayer(); return; }
+      if (activeInstanceId && activeInstanceId !== id) destroyActivePlayer();
+      else if (activeInstanceId === id && activePlayer && typeof activePlayer.playVideo === "function") {
+        activePlayer.seekTo(start, true);
+        activePlayer.playVideo();
+        activeIsPaused = false;
+        return;
+      }
+      const slot = document.getElementById("yt-slot-" + id),
+            btn = document.getElementById("btn-play-" + id),
+            status = document.getElementById("status-" + id);
+      if (!slot) return;
+      activeInstanceId = id;
+      activeIsPaused = false;
+      slot.classList.add("visible");
+      const frameId = "yt-frame-active";
+      slot.innerHTML = '<div id="' + frameId + '"></div>';
+      if (status) status.textContent = "Playing…";
+      if (!apiReady || typeof YT === "undefined" || !YT.Player) {
+        slot.innerHTML = '<iframe src="https://www.youtube.com/embed/' + VIDEO_ID + '?start=' + start + '&end=' + end + '&autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+        if (btn) btn.textContent = "Hide";
+        activeIsPaused = true;
+        return;
+      }
+      activePlayer = new YT.Player(frameId, {
+        width: "100%",
+        height: "100%",
+        videoId: VIDEO_ID,
+        playerVars: { start, end, autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+        events: {
+          onReady: e => {
+            e.target.playVideo();
+            clearInterval(endCheckTimer);
+            endCheckTimer = setInterval(() => {
+              if (activePlayer && typeof activePlayer.getCurrentTime === "function" && activePlayer.getCurrentTime() >= end) {
+                activePlayer.pauseVideo();
+                clearInterval(endCheckTimer);
+                activeIsPaused = true;
+                if (btn) btn.textContent = "Hide";
+                if (status) status.textContent = "Paused";
+              }
+            }, 500);
+          },
+          onStateChange: e => {
+            if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+              activeIsPaused = true;
+              if (btn) btn.textContent = "Hide";
+              if (status) status.textContent = e.data === YT.PlayerState.ENDED ? "Ended" : "Paused";
+            } else if (e.data === YT.PlayerState.PLAYING) {
+              activeIsPaused = false;
+              if (btn) btn.textContent = btn.dataset.defaultLabel;
+              if (status) status.textContent = "Playing…";
+            }
+          }
+        }
+      });
+    }
+
+    function handlePause(id) {
+      if (activeInstanceId !== id || !activePlayer) return;
+      if (typeof activePlayer.pauseVideo === "function") activePlayer.pauseVideo();
+      clearInterval(endCheckTimer);
+      activeIsPaused = true;
+      const btn = document.getElementById("btn-play-" + id),
+            status = document.getElementById("status-" + id);
+      if (btn) btn.textContent = "Hide";
+      if (status) status.textContent = "Paused";
+    }
+
+    const ytTag = document.createElement("script");
+    ytTag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(ytTag);
+    window.onYouTubeIframeAPIReady = () => { apiReady = true; };
+
+    loadState();
+    renderEditor();
+    renderAgenda();
+    tryFetchLivePlayer();
+  </script>
+</body>
+</html>
