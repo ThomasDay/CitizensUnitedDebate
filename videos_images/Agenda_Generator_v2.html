@@ -501,6 +501,7 @@
       grid-template-columns: 1fr;
     }
     .url-card {
+      position: relative;
       background: #FFFFFF;
       border: 2px solid var(--accent-green);
       border-radius: 8px;
@@ -511,13 +512,54 @@
       justify-content: center;
       text-align: center;
       gap: 4px;
-      text-decoration: none;
       color: var(--ink);
-      transition: background-color 0.15s ease, transform 0.1s ease;
     }
-    a.url-card:hover {
-      background-color: var(--accent-green-soft);
-      transform: translateY(-1px);
+    .url-link-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+    }
+    .url-link {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #0B3D91;
+      text-decoration: underline;
+      text-decoration-color: #0B3D91;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      cursor: pointer;
+    }
+    .url-link:hover,
+    .url-link:focus-visible {
+      color: #072A66;
+      text-decoration-color: #072A66;
+    }
+    .url-hover-tip {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 6px);
+      transform: translateX(-50%);
+      background: #18181B;
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      max-width: 420px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.14s ease, visibility 0.14s ease;
+      z-index: 30;
+    }
+    .url-link-wrap:hover .url-hover-tip,
+    .url-link:focus-visible + .url-hover-tip {
+      opacity: 1;
+      visibility: visible;
     }
     .url-card-title {
       font-size: 1.04rem;
@@ -1489,13 +1531,15 @@
         let urlsRowHTML = "";
         if (urls.length > 0) {
           const urlCardsMarkup = urls.map(u => {
-            const minsTag = u.mins > 0 ? ` (${formatMins(u.mins)})` : "";
             if (u.href) {
               return `
-                <a class="url-card" href="${escapeHtml(u.href)}" target="_blank" rel="noopener noreferrer">
-                  <div class="url-card-title">${escapeHtml(u.text)} <span aria-hidden="true">&#8599;</span></div>
-                  <div class="url-card-meta">${escapeHtml(u.href)}${minsTag}</div>
-                </a>
+                <div class="url-card">
+                  <div class="url-link-wrap">
+                    <a class="url-link" href="${escapeHtml(u.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(u.text)}</a>
+                    <div class="url-hover-tip">${escapeHtml(u.href)}</div>
+                  </div>
+                  ${u.mins > 0 ? `<div class="url-card-meta">${formatMins(u.mins)}</div>` : ""}
+                </div>
               `;
             } else {
               return `
